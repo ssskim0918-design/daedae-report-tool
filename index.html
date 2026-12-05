@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>대대본부 보고서 작성기</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--line:#2b3a50;--txt:#edf3fb;--muted:#aab8ca;--accent:#6ca8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 50px}h1{font-size:24px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:14px;color:#c9d5e5;margin:14px 0 7px}select,input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1727;color:var(--txt);padding:12px;font:inherit}
+textarea{min-height:108px;resize:vertical}button{border:0;border-radius:11px;padding:12px 15px;background:var(--accent);color:#071426;font-weight:700;font-size:15px;margin:8px 6px 0 0}
+button.secondary{background:#293a52;color:var(--txt)}button:active{opacity:.75}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:var(--muted);font-size:13px;line-height:1.5}.field{margin:0 0 4px}.hidden{display:none}.output{min-height:180px}.tag{display:inline-block;background:#213552;color:#b9d7ff;padding:5px 9px;border-radius:99px;font-size:12px;margin-bottom:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}main{padding:20px 13px 40px}}
+</style>
+</head>
+<body>
+<main>
+<h1>대대본부 보고서 작성기</h1>
+<p class="sub">중대에서 올라온 보고 내용을 정리해 본부보고 형식으로 만들어 줍니다.</p>
+
+<section class="panel">
+<span class="tag">1단계 · 보고 종류</span>
+<label for="type">보고서 종류</label>
+<select id="type">
+<option value="discharge">전역보고서</option>
+<option value="leave">휴가보고서</option>
+<option value="transfer">전출보고서</option>
+<option value="dual">겸직요청서</option>
+<option value="award">표창수여 보고서</option>
+<option value="nickname">닉네임 변경 보고서</option>
+<option value="account">계정 변경 보고서</option>
+</select>
+<label for="raw">원문 붙여넣기 (선택)</label>
+<textarea id="raw" placeholder="중대에서 받은 보고서 내용을 여기에 붙여넣으세요."></textarea>
+<button id="parse" type="button">원문 분석해서 입력란 채우기</button>
+<button id="clearRaw" class="secondary" type="button">원문 지우기</button>
+<p class="hint">원문 분석은 항목 이름을 기준으로 내용을 찾아 입력합니다. 인식되지 않은 내용은 아래 칸에서 직접 수정해 주세요.</p>
+</section>
+
+<section class="panel">
+<span class="tag">2단계 · 내용 확인</span>
+<div id="fields"></div>
+<div id="photoNote" class="hint"></div>
+</section>
+
+<section class="panel">
+<span class="tag">3단계 · 본부보고 생성</span>
+<label for="outputTitle">게시글 제목</label>
+<input id="outputTitle" placeholder="보고서 제목">
+<label for="output">생성된 본부보고 내용</label>
+<textarea id="output" class="output" placeholder="아래 버튼을 누르면 보고 내용이 생성됩니다."></textarea>
+<button id="generate" type="button">본부보고 생성</button>
+<button id="copy" type="button">내용 복사</button>
+<p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부해야 합니다.</p>
+</section>
+</main>
+<script>
+const templates={
+discharge:{name:"전역보고서",fields:[["nickname","닉네임 및 계급"],["reason","전역사유"],["recent","최근인사변동일"],["join","전입일"]]},
+leave:{name:"휴가보고서",fields:[["nickname","닉네임 및 계급"],["reason","휴가 사유"],["period","기간"]]},
+transfer:{name:"전출보고서",fields:[["nickname","닉네임 및 계급"],["unit","전출 부대"],["reason","전출 사유"],["recent","최근인사변동일"]]},
+dual:{name:"겸직요청서",fields:[["nickname","닉네임 및 계급"],["reason","겸직 사유"],["unit","겸직 부대"]]},
+award:{name:"표창수여 보고서",fields:[["nickname","닉네임 및 계급"],["reason","표창 사유"],["kind","표창 종류"],["join","전입일"]]},
+nickname:{name:"닉네임 변경 보고서",fields:[["nickname","닉네임 및 계급"],["change","닉네임 변동 (변경전 → 변경후)"]]},
+account:{name:"계정 변경 보고서",fields:[["nickname","닉네임 및 계급"],["account","변동 할 계정"]]}
+};
+const $=id=>document.getElementById(id);
+let values={};
+function renderFields(){
+ const t=templates[$("type").value]; $("fields").innerHTML="";
+ t.fields.forEach(([key,label])=>{
+  const wrap=document.createElement("div");wrap.className="field";
+  const l=document.createElement("label");l.htmlFor="f_"+key;l.textContent=label;
+  const input=document.createElement("input");input.id="f_"+key;input.dataset.key=key;input.placeholder=label;
+  input.value=values[key]||"";input.addEventListener("input",()=>values[key]=input.value);
+  wrap.append(l,input);$("fields").append(wrap);
+ });
+ $("photoNote").textContent=$("type").value==="transfer"?"필수 첨부: 영관급 장교 이상에게 허가받은 사진":$("type").value==="award"?"필수 첨부: 표창을 증명할 수 있는 사진":"";
+ $("outputTitle").value=t.name+" - "+(values.nickname||"대상자 닉네임").split("/")[0].trim();
+}
+function parseText(){
+ const raw=$("raw").value;if(!raw.trim()){alert("먼저 원문을 붙여넣어 주세요.");return}
+ const t=templates[$("type").value], lines=raw.split(/\r?\n/);
+ const aliases={
+ nickname:["닉네임 및 계급","닉네임","대상자"],reason:["전역사유","휴가 사유","전출 사유","겸직 사유","표창 사유","사유"],
+ recent:["최근인사변동일"],join:["전입일"],period:["기간"],unit:["전출 부대","겸직 부대"],kind:["표창 종류","표장 종류"],change:["닉네임 변동"],account:["변동 할 계정"]
+ };
+ t.fields.forEach(([key,label])=>{
+  const candidates=[label,...(aliases[key]||[])];
+  for(const line of lines){
+   const idx=line.indexOf(":");if(idx<0)continue;
+   const left=line.slice(0,idx).trim();
+   if(candidates.some(a=>left.includes(a))){values[key]=line.slice(idx+1).trim();break}
+  }
+ });
+ renderFields();
+}
+function generate(){
+ const t=templates[$("type").value];
+ const parts=t.fields.map(([key,label])=>label+" : "+(values[key]||""));
+ const typeLine=({discharge:"전역",leave:"휴가",transfer:"전출",award:"표창"})[$("type").value];
+ if(typeLine)parts.splice(1,0,"보고 종류 : "+typeLine);
+ $("output").value=parts.join("\n")+"\n\n<@&1325475647665209380>";
+ $("outputTitle").value=t.name+" - "+((values.nickname||"대상자 닉네임").split("/")[0].trim());
+}
+$("type").addEventListener("change",()=>{values={};renderFields();$("output").value=""});
+$("parse").addEventListener("click",parseText);
+$("clearRaw").addEventListener("click",()=>{$("raw").value=""});
+$("generate").addEventListener("click",generate);
+$("copy").addEventListener("click",async()=>{if(!$("output").value.trim()){generate()}try{await navigator.clipboard.writeText("**"+$("outputTitle").value+"**\n"+$("output").value);alert("게시글 제목과 본부보고 내용이 복사됐습니다.")}catch(e){$("output").focus();$("output").select();alert("복사 권한이 없어 내용을 선택했어요. 길게 눌러 복사해 주세요.")}});
+renderFields();
+</script>
+</body></html>
