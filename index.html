@@ -64,7 +64,7 @@ function parseRoster(){
   else body=body.replace(/^\d+\s*/,"").replace(/^\(/,"").replace(/\)$/,"");
   const found=[];
   for(const part of body.split(",")){
-   const m=part.trim().match(/^(?:(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*)?(.+?)\s*\(([^()]+)\)\s*$/);
+   const m=part.trim().match(/^(?:(.+?)\s*[-–—]\s*)?(.+?)\s*\(([^()]+)\)\s*$/);
    if(!m)continue;
    let status=m[1]||(label==="전입"?"전입":"퇴출");
    let name=m[2].trim().replace(/^\[/,"").replace(/\]$/,"").trim();
@@ -74,7 +74,7 @@ function parseRoster(){
   // 일부 양식은 닉네임 / 계급으로 작성됨
   if(!found.length){
    for(const part of body.split(",")){
-    const m=part.trim().match(/^(?:(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*)?(.+?)\s*\/\s*(.+?)$/);
+    const m=part.trim().match(/^(?:(.+?)\s*[-–—]\s*)?(.+?)\s*\/\s*(.+?)$/);
     if(m){const name=m[2].trim(),rank=m[3].trim();if(name&&rank)found.push({name,rank,status:m[1]||(label==="전입"?"전입":"퇴출")})}
    }
   }
