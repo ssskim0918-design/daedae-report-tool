@@ -1,134 +1,63 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>대대본부 보고서 작성기</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>대대본부 도구</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--line:#2b3a50;--txt:#edf3fb;--muted:#aab8ca;--accent:#6ca8ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:760px;margin:auto;padding:24px 16px 50px}h1{font-size:24px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-label{display:block;font-size:14px;color:#c9d5e5;margin:14px 0 7px}select,input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1727;color:var(--txt);padding:12px;font:inherit}
-textarea{min-height:108px;resize:vertical}button{border:0;border-radius:11px;padding:12px 15px;background:var(--accent);color:#071426;font-weight:700;font-size:15px;margin:8px 6px 0 0}
-button.secondary{background:#293a52;color:var(--txt)}button:active{opacity:.75}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:var(--muted);font-size:13px;line-height:1.5}.field{margin:0 0 4px}.hidden{display:none}.output{min-height:180px}.tag{display:inline-block;background:#213552;color:#b9d7ff;padding:5px 9px;border-radius:99px;font-size:12px;margin-bottom:10px}
-@media(max-width:520px){.row{grid-template-columns:1fr}main{padding:20px 13px 40px}}
-</style>
-</head>
-<body>
-<main>
-<h1>대대본부 보고서 작성기</h1>
-<p class="sub">중대 보고를 본부보고 또는 전출입 워크스페이스 형식으로 정리합니다.</p>
-<nav class="row" style="margin:12px 0 18px">
-<button id="tabReport" type="button">본부보고 작성</button>
-<button id="tabRoster" class="secondary" type="button">전출입 워크스페이스</button>
-</nav>
-
-<section class="panel">
-<span class="tag">1단계 · 보고 종류</span>
-<label for="type">보고서 종류</label>
-<select id="type">
-<option value="discharge">전역보고서</option>
-<option value="leave">휴가보고서</option>
-<option value="transfer">전출보고서</option>
-<option value="dual">겸직요청서</option>
-<option value="award">표창수여 보고서</option>
-<option value="nickname">닉네임 변경 보고서</option>
-<option value="account">계정 변경 보고서</option>
-</select>
-<label for="raw">원문 붙여넣기 (선택)</label>
-<textarea id="raw" placeholder="중대에서 받은 보고서 내용을 여기에 붙여넣으세요."></textarea>
-<button id="parse" type="button">원문 분석해서 입력란 채우기</button>
-<button id="clearRaw" class="secondary" type="button">원문 지우기</button>
-<p class="hint">원문 분석은 항목 이름을 기준으로 내용을 찾아 입력합니다. 인식되지 않은 내용은 아래 칸에서 직접 수정해 주세요.</p>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--text:#20242b;--muted:#737b87;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:720px;margin:auto;padding:26px 16px 48px}h1{font-size:23px;margin:0 0 6px}.sub{font-size:14px;color:var(--muted);margin:0 0 20px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #17203308}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:13px 0 7px}textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:12px;font:inherit}textarea{min-height:125px;resize:vertical}button{border:0;border-radius:10px;padding:12px 14px;background:var(--blue);color:white;font-weight:650;font-size:15px;cursor:pointer}button.secondary{background:#eef1f5;color:#303846}.hint{font-size:13px;color:var(--muted);line-height:1.55}.status{font-size:14px;font-weight:600;color:#166534;margin-top:10px}.output{min-height:170px}.pill{display:inline-block;padding:5px 9px;background:#eff6ff;color:#1d4ed8;border-radius:99px;font-size:12px;font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:130px}@media(max-width:480px){main{padding:20px 13px 36px}}
+</style></head><body><main>
+<h1>대대본부 도구</h1><p class="sub">보고 내용을 붙여넣으면 종류와 항목을 자동으로 인식합니다.</p>
+<div class="tabs"><button id="reportTab" type="button">본부보고</button><button id="rosterTab" class="secondary" type="button">전출입 워크스페이스</button></div>
+<section id="reportPage">
+<div class="panel"><span class="pill">자동 인식</span><label for="reportRaw">중대 보고 원문 붙여넣기</label><textarea id="reportRaw" placeholder="보고 내용을 그대로 붙여넣으세요. 보고 종류를 따로 선택할 필요가 없습니다."></textarea><div class="status" id="reportStatus">원문을 붙여넣으면 자동으로 분석합니다.</div></div>
+<div class="panel"><label for="reportTitle">본부보고 제목</label><input id="reportTitle" placeholder="보고종류 - 닉네임"><label for="reportBody">본부보고 내용</label><textarea id="reportBody" class="output" placeholder="분석된 본부보고가 여기에 표시됩니다."></textarea><div class="actions"><button id="makeReport" type="button">본부보고 생성</button><button id="copyReport" class="secondary" type="button">제목 및 내용 복사</button></div><p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부하세요.</p></div>
 </section>
-
-<section class="panel">
-<span class="tag">2단계 · 내용 확인</span>
-<div id="fields"></div>
-<div id="photoNote" class="hint"></div>
-</section>
-
-<section class="panel">
-<span class="tag">3단계 · 본부보고 생성</span>
-<label for="outputTitle">게시글 제목</label>
-<input id="outputTitle" placeholder="보고서 제목">
-<label for="output">생성된 본부보고 내용</label>
-<textarea id="output" class="output" placeholder="아래 버튼을 누르면 보고 내용이 생성됩니다."></textarea>
-<button id="generate" type="button">본부보고 생성</button>
-<button id="copy" type="button">내용 복사</button>
-<p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부해야 합니다.</p>
-</section>
-<section class="panel hidden" id="rosterPanel">
-<span class="tag">전출입 워크스페이스</span>
-<h2 style="font-size:20px;margin:4px 0 8px">중대 전출입 보고 붙여넣기</h2>
-<p class="hint">예: [3중대 전출입 인원 보고] / 날짜 : 2026-12-05 / 전입 : 1 (닉네임 / 이등병) / 퇴출 : 2 (닉네임 / 계급) 전출</p>
-<label for="rosterRaw">원본 보고 내용</label>
-<textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-05&#10;전입 : 1 (hyunuk2093 / 이등병)&#10;퇴출 : 2 (Yeerin_Kim / 일등병, Ro_ckn / 소위) 전출"></textarea>
-<button id="rosterParse" type="button">전출입 내용 분석</button>
-<button id="rosterClear" class="secondary" type="button">초기화</button>
-<div id="rosterSummary" class="hint" style="margin-top:14px"></div>
-<label for="rosterOutput">스프레드시트 붙여넣기 데이터</label>
-<textarea id="rosterOutput" class="output" placeholder="분석 결과가 여기에 표시됩니다." readonly></textarea>
-<button id="rosterCopy" type="button">시트용 데이터 복사</button>
-<p class="hint">A열은 비워두고 B~G열에 닉네임, 중대, 계급, 날짜, 변동 종류, 비고가 들어가도록 복사합니다. 스프레드시트에서 A열 첫 셀을 선택한 뒤 붙여넣으세요. 퇴출 사유가 보고에 적혀 있으면 전출·전역·해임 등으로 반영합니다.</p>
-</section>
-</main>
+<section id="rosterPage" class="hidden">
+<div class="panel"><span class="pill">워크스페이스 자동 변환</span><label for="rosterRaw">전출입 보고 원문 붙여넣기</label><textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-05&#10;전입 : 1 (hyunuk2093 / 이등병)&#10;퇴출 : 2 (Yeerin_Kim / 일등병, Ro_ckn / 소위) 전출"></textarea><div class="status" id="rosterStatus">붙여넣으면 자동으로 분석합니다.</div></div>
+<div class="panel"><label for="rosterOutput">스프레드시트 붙여넣기 데이터</label><textarea id="rosterOutput" class="output" placeholder="분석 결과가 여기에 자동으로 표시됩니다." readonly></textarea><div class="actions"><button id="copyRoster" type="button">시트용 데이터 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div><p class="hint">A열은 비워두고 B~G열 순서로 닉네임, 중대, 계급, 날짜, 변동 종류, 비고(N/A)가 들어갑니다. 시트에서 A열의 첫 빈 행을 선택한 뒤 붙여넣으세요.</p></div>
+</section></main>
 <script>
-const templates={
-discharge:{name:"전역보고서",fields:[["nickname","닉네임 및 계급"],["reason","전역사유"],["recent","최근인사변동일"],["join","전입일"]]},
-leave:{name:"휴가보고서",fields:[["nickname","닉네임 및 계급"],["reason","휴가 사유"],["period","기간"]]},
-transfer:{name:"전출보고서",fields:[["nickname","닉네임 및 계급"],["unit","전출 부대"],["reason","전출 사유"],["recent","최근인사변동일"]]},
-dual:{name:"겸직요청서",fields:[["nickname","닉네임 및 계급"],["reason","겸직 사유"],["unit","겸직 부대"]]},
-award:{name:"표창수여 보고서",fields:[["nickname","닉네임 및 계급"],["reason","표창 사유"],["kind","표창 종류"],["join","전입일"]]},
-nickname:{name:"닉네임 변경 보고서",fields:[["nickname","닉네임 및 계급"],["change","닉네임 변동 (변경전 → 변경후)"]]},
-account:{name:"계정 변경 보고서",fields:[["nickname","닉네임 및 계급"],["account","변동 할 계정"]]}
-};
 const $=id=>document.getElementById(id);
-let values={};
-function renderFields(){
- const t=templates[$("type").value]; $("fields").innerHTML="";
- t.fields.forEach(([key,label])=>{
-  const wrap=document.createElement("div");wrap.className="field";
-  const l=document.createElement("label");l.htmlFor="f_"+key;l.textContent=label;
-  const input=document.createElement("input");input.id="f_"+key;input.dataset.key=key;input.placeholder=label;
-  input.value=values[key]||"";input.addEventListener("input",()=>values[key]=input.value);
-  wrap.append(l,input);$("fields").append(wrap);
- });
- $("photoNote").textContent=$("type").value==="transfer"?"필수 첨부: 영관급 장교 이상에게 허가받은 사진":$("type").value==="award"?"필수 첨부: 표창을 증명할 수 있는 사진":"";
- $("outputTitle").value=t.name+" - "+(values.nickname||"대상자 닉네임").split("/")[0].trim();
+const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
+function tab(which){const r=which==="report";$("reportPage").classList.toggle("hidden",!r);$("rosterPage").classList.toggle("hidden",r);$("reportTab").classList.toggle("secondary",!r);$("rosterTab").classList.toggle("secondary",r)}
+$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));
+function clean(s){return s.replace(/<@&\d+>/g,"").trim()}
+function getLine(raw,labels){for(const line of raw.split(/\r?\n/)){const m=line.match(/^\s*([^:：]+)\s*[:：]\s*(.*)$/);if(m&&labels.some(x=>m[1].trim().includes(x)))return clean(m[2]);}return ""}
+function detectReport(raw){
+ const low=raw.toLowerCase();
+ const types=[["전역",/전역사유|보고 종류\s*[:：]\s*전역/],["휴가",/휴가 사유|보고 종류\s*[:：]\s*휴가/],["전출",/전출 부대|전출 사유|보고 종류\s*[:：]\s*전출/],["겸직",/겸직 사유|겸직 부대|겸직요청/],["표창",/표창 사유|표창 종류|보고 종류\s*[:：]\s*표창/],["닉네임 변경",/닉네임 변동|변경전/],["계정 변경",/변동 할 계정/]];
+ for(const [n,re] of types)if(re.test(raw))return n;
+ const kind=getLine(raw,["보고 종류"]);return kind||"보고";
 }
-function parseText(){
- const raw=$("raw").value;if(!raw.trim()){alert("먼저 원문을 붙여넣어 주세요.");return}
- const t=templates[$("type").value], lines=raw.split(/\r?\n/);
- const aliases={
- nickname:["닉네임 및 계급","닉네임","대상자"],reason:["전역사유","휴가 사유","전출 사유","겸직 사유","표창 사유","사유"],
- recent:["최근인사변동일"],join:["전입일"],period:["기간"],unit:["전출 부대","겸직 부대"],kind:["표창 종류","표장 종류"],change:["닉네임 변동"],account:["변동 할 계정"]
- };
- t.fields.forEach(([key,label])=>{
-  const candidates=[label,...(aliases[key]||[])];
-  for(const line of lines){
-   const idx=line.indexOf(":");if(idx<0)continue;
-   const left=line.slice(0,idx).trim();
-   if(candidates.some(a=>left.includes(a))){values[key]=line.slice(idx+1).trim();break}
-  }
- });
- renderFields();
+function parseReport(){
+ const raw=$("reportRaw").value.trim();if(!raw)return;
+ const kind=detectReport(raw), identity=getLine(raw,["닉네임 및 계급","이름 및 계급","이름 & 계급","닉네임"]);
+ const nick=identity.split(/[\/|]/)[0].trim()||"대상자";
+ const title=kind+" - "+nick;
+ const body=raw.split(/\r?\n/).map(clean).filter(x=>x&&!/^\s*<@&\d+>\s*$/.test(x)).join("\n");
+ $("reportTitle").value=title;$("reportBody").value=body+"\n\n"+mentions;
+ $("reportStatus").textContent="자동 인식 완료 · "+kind+" · "+nick;
 }
-function generate(){
- const t=templates[$("type").value];
- const parts=t.fields.map(([key,label])=>label+" : "+(values[key]||""));
- const typeLine=({discharge:"전역",leave:"휴가",transfer:"전출",award:"표창"})[$("type").value];
- if(typeLine)parts.splice(1,0,"보고 종류 : "+typeLine);
- $("output").value=parts.join("\n")+"\n\n<@&1325475647665209380>";
- $("outputTitle").value=t.name+" - "+((values.nickname||"대상자 닉네임").split("/")[0].trim());
+$("reportRaw").addEventListener("input",parseReport);
+$("makeReport").addEventListener("click",()=>{parseReport();if(!$("reportRaw").value.trim())alert("보고 원문을 먼저 붙여넣어 주세요.")});
+async function copyText(text,area){try{await navigator.clipboard.writeText(text);alert("복사했습니다.")}catch(e){area.focus();area.select();alert("자동 복사가 제한됐어요. 선택된 내용을 길게 눌러 복사해 주세요.")}}
+$("copyReport").addEventListener("click",()=>{const title=$("reportTitle").value,body=$("reportBody").value;if(!body){alert("먼저 원문을 붙여넣어 주세요.");return}copyText(title+"\n"+body,$("reportBody"))});
+function parseRoster(){
+ const raw=$("rosterRaw").value.trim();if(!raw){$("rosterOutput").value="";$("rosterStatus").textContent="전출입 보고를 붙여넣어 주세요.";return}
+ const unitM=raw.match(/\[(\s*\d+\s*중대)\s*전출입\s*인원\s*보고\s*\]/),unit=unitM?unitM[1].replace(/\s/g,""):"";
+ const dateM=raw.match(/날짜\s*[:：]\s*(\d{4}-\d{1,2}-\d{1,2})/),date=dateM?dateM[1]:"";
+ const rows=[];
+ function peopleFrom(line,kind){
+   const m=line.match(/^\s*(전입|퇴출)\s*[:：]\s*(.*)$/);if(!m)return;
+   const label=m[1],content=m[2].replace(/<@&\d+>/g,"");
+   const tail=content.match(/\)\s*(전출|전역|해임|무단이탈|직위해제|기타)\s*$/);
+   const status=label==="전입"?"전입":(tail?tail[1]:"퇴출");
+   const matches=[...content.matchAll(/([^(),\n]+?)\s*\/\s*([^(),\n]+?)\s*(?=,|\)|$)/g)];
+   for(const x of matches){const nick=x[1].trim(),rank=x[2].trim();if(nick&&rank)rows.push(["",nick,unit,rank,date,status,"N/A"].join("\t"));}
+ }
+ raw.split(/\r?\n/).forEach(line=>peopleFrom(line));
+ $("rosterOutput").value=rows.join("\n");
+ $("rosterStatus").textContent=rows.length?"분석 완료 · "+(unit||"중대 미확인")+" · "+(date||"날짜 미확인")+" · "+rows.length+"명":"인원을 찾지 못했습니다. '닉네임 / 계급' 형식을 확인해 주세요.";
 }
-$("type").addEventListener("change",()=>{values={};renderFields();$("output").value=""});
-$("parse").addEventListener("click",parseText);
-$("clearRaw").addEventListener("click",()=>{$("raw").value=""});
-$("generate").addEventListener("click",generate);
-$("copy").addEventListener("click",async()=>{if(!$("output").value.trim()){generate()}try{await navigator.clipboard.writeText("**"+$("outputTitle").value+"**\n"+$("output").value);alert("게시글 제목과 본부보고 내용이 복사됐습니다.")}catch(e){$("output").focus();$("output").select();alert("복사 권한이 없어 내용을 선택했어요. 길게 눌러 복사해 주세요.")}});
-renderFields();
-</script>
-</body></html>
+$("rosterRaw").addEventListener("input",parseRoster);
+$("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
+$("clearRoster").addEventListener("click",()=>{$("rosterRaw").value="";$("rosterOutput").value="";$("rosterStatus").textContent="붙여넣으면 자동으로 분석합니다."});
+</script></body></html>
