@@ -56,47 +56,36 @@ function parseRoster(){
   const lines=raw.split(/\r?\n/);
   const idx=lines.findIndex(x=>new RegExp("^\\s*"+label+"\\s*[:：]").test(x));
   if(idx<0)return [];
-  let body=lines[idx].replace(/^.*?[:：]/,"");
-  if(label==="퇴출"){
-   body=body.replace(/\s+(전출|전역|해임|무단이탈|직위해제|기타)\s*$/,"");
-  }
-  body=body.replace(/<@&\d+>/g,"").replace(/<@!?\d+>/g,"").trim();
+  let body=lines[idx].replace(/^.*?[:：]/,"").trim();
+  body=body.replace(/<@&\d+>/g,"").replace(/<@!?\\d+>/g,"").trim();
+  // 인원 목록의 대괄호 안쪽만 사용: "5 [닉네임 (계급), ...]"
+  const bracket=body.match(/\d+\s*\[([\s\S]*)\]/);
+  if(bracket)body=bracket[1];
+  else body=body.replace(/^\d+\s*/,"").replace(/^\(/,"").replace(/\)$/,"");
   const found=[];
-  // 형식 A: 닉네임 (계급), 여러 명은 쉼표로 구분
-  for(const m of body.matchAll(/([^,()[\]、]+?)\s*\(([^()/]+?)\)/g)){
-   let name=m[1].trim().replace(/^\d+\s*\[?/,"").replace(/^\[/,"").trim();
-   let rank=m[2].trim();
-   if(name&&rank&&!name.includes("/")&&!rank.includes("/")&&!/^\d+$/.test(name))found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
+  for(const part of body.split(",")){
+   const m=part.trim().match(/^(?:(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*)?(.+?)\s*\(([^()]+)\)\s*$/);
+   if(!m)continue;
+   let status=m[1]||(label==="전입"?"전입":"퇴출");
+   let name=m[2].trim().replace(/^\[/,"").replace(/\]$/,"").trim();
+   let rank=m[3].trim();
+   if(name&&rank)found.push({name,rank,status});
   }
-  // 형식 B: 인원수 (닉네임 / 계급, 닉네임 / 계급)
+  // 일부 양식은 닉네임 / 계급으로 작성됨
   if(!found.length){
-   const inside=body.replace(/^\s*\d+\s*/,"").replace(/^\[/,"").replace(/\]\s*$/,"").replace(/^\(/,"").replace(/\)\s*$/,"");
-   for(const part of inside.split(",")){
-    const m=part.trim().match(/^(.*?)\s*\/\s*(.*?)$/);
-    if(m){
-     let name=m[1].trim().replace(/^\[/,"").trim();
-     let rank=m[2].trim().replace(/\]$/,"").trim();
-     if(name&&rank)found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
-    }
+   for(const part of body.split(",")){
+    const m=part.trim().match(/^(?:(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*)?(.+?)\s*\/\s*(.+?)$/);
+    if(m){const name=m[2].trim(),rank=m[3].trim();if(name&&rank)found.push({name,rank,status:m[1]||(label==="전입"?"전입":"퇴출")})}
    }
   }
-  if(label==="퇴출"){
-   const suffix=lines[idx].match(/\]\s*(전출|전역|해임|무단이탈|직위해제|기타)\s*$/);
-   const lineStatus=suffix?suffix[1]:"퇴출";
-   found.forEach(x=>x.status=lineStatus);
-   found.forEach(x=>{
-    const p=x.name.match(/^(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*(.*)$/);
-    if(p){x.status=p[1];x.name=p[2].trim()}
-   });
-  }
-  return found.filter(x=>x.name&&x.rank);
+  return found;
  }
  const incoming=extract("전입"),outgoing=extract("퇴출");
  const rows=[...incoming,...outgoing].map(x=>[x.name,unit,x.rank,date,x.status,"N/A"].join("\t"));
  $("rosterOutput").value=rows.join("\n");
  $("rosterStatus").textContent=rows.length
   ?"분석 완료 · "+rows.length+"행 생성 · 전입 "+incoming.length+"명 / 퇴출 "+outgoing.length+"명"
-  :"인원을 찾지 못했습니다. 전입·퇴출 줄의 닉네임과 계급 형식을 확인해 주세요.";
+  :"인원을 찾지 못했습니다. '[닉네임 (계급)]' 형식인지 확인해 주세요.";
 }
 $("rosterRaw").addEventListener("input",parseRoster);
 $("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
