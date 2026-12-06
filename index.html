@@ -18,9 +18,9 @@
 <div style="height:24px"></div><div style="font-weight:650">신규전입자</div><div id="wsNew" style="border:1px solid var(--line);border-radius:9px;padding:10px;white-space:pre-wrap">-</div>
 <div style="height:18px"></div><div style="font-weight:650">퇴출자</div><div id="wsRemoved" style="border:1px solid var(--line);border-radius:9px;padding:10px;white-space:pre-wrap">-</div>
 </div>
-<label for="rosterOutput">시트/워크스페이스 복사용 양식</label><textarea id="rosterOutput" class="output" placeholder="분석 결과가 여기에 표시됩니다." readonly></textarea>
-<div class="actions"><button id="copyRoster" type="button">양식 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div>
-<p class="hint">사진과 같은 순서로 날짜, 전입, 퇴출, 신규전입자, 퇴출자를 정리합니다. 새 전입·퇴출 명단은 붙여넣은 보고 내용에서 자동으로 가져옵니다.</p></div>
+<label for="rosterOutput">스프레드시트에 붙여넣을 데이터</label><textarea id="rosterOutput" class="output" placeholder="분석 결과가 여기에 표시됩니다." readonly></textarea>
+<div class="actions"><button id="copyRoster" type="button">시트용 데이터 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div>
+<p class="hint">복사한 데이터는 탭으로 구분된 6개 열입니다: B 닉네임, C 중대, D 계급, E 날짜, F 변동 종류, G 비고. 스프레드시트에서 A열을 비워두고 B열의 첫 빈 행을 선택해 붙여넣으세요.</p></div>
 </section></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -54,34 +54,37 @@ function parseRoster(){
  const unitM=raw.match(/\[(\s*\d+\s*중대)\s*전출입\s*인원\s*보고\s*\]/);
  const unit=unitM?unitM[1].replace(/\s/g,""):"";
  const dateM=raw.match(/날짜\s*[:：]\s*(\d{4}-\d{1,2}-\d{1,2})/);
- const date=dateM?dateM[1]:"날짜 미입력";
+ const date=dateM?dateM[1]:"";
  function extract(label){
   const line=raw.split(/\r?\n/).find(x=>new RegExp("^\\s*"+label+"\\s*[:：]").test(x));
   if(!line)return [];
-  const body=line.replace(/^.*?[:：]/,"").replace(/<@&\d+>/g,"");
+  let body=line.replace(/^.*?[:：]/,"").replace(/<@&\d+>/g,"").trim();
+  let lineReason="";
+  if(label==="퇴출"){
+   const tail=body.match(/\]\s*(전출|전역|해임|무단이탈|직위해제|기타)\s*$/);
+   if(tail){lineReason=tail[1];body=body.slice(0,tail.index).trim()}
+  }
   const matches=[...body.matchAll(/([^,()[\]、]+?)\s*\(([^()]+)\)/g)];
   return matches.map(m=>{
    let name=m[1].trim().replace(/^\d+\s*\[?/,"").replace(/^\[/,"").trim();
    let rank=m[2].trim();
-   let reason="전입";
+   let status=label==="전입"?"전입":(lineReason||"퇴출");
    if(label==="퇴출"){
     const prefix=name.match(/^(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*(.*)$/);
-    if(prefix){reason=prefix[1];name=prefix[2].trim()}else reason="퇴출";
+    if(prefix){status=prefix[1];name=prefix[2].trim()}
    }
-   return {name,rank,reason};
+   return {name,rank,status};
   }).filter(x=>x.name&&x.rank);
  }
  const incoming=extract("전입"),outgoing=extract("퇴출");
- const inText=incoming.length?incoming.map(x=>x.name+" ("+x.rank+")").join(", "):"없음";
- const outText=outgoing.length?outgoing.map(x=>x.reason+" - "+x.name+" ("+x.rank+")").join(", "):"없음";
- $("wsDate").textContent="날짜 : "+date;
- $("wsIn").textContent="전입 : "+incoming.length+" ["+inText+"]";
- $("wsOut").textContent="퇴출 : "+outgoing.length+" ["+outText+"]";
- $("wsNew").textContent=inText;
- $("wsRemoved").textContent=outText;
- const output=["날짜 : "+date,"전입 : "+incoming.length+" ["+inText+"]","퇴출 : "+outgoing.length+" ["+outText+"]","","신규전입자 : "+incoming.length+" ["+inText+"]","","퇴출자 : "+outgoing.length+" ["+outText+"]"].join("\n");
- $("rosterOutput").value=output;
- $("rosterStatus").textContent=(unit?unit+" · ":"")+"분석 완료 · 전입 "+incoming.length+"명 · 퇴출 "+outgoing.length+"명";
+ const rows=[...incoming,...outgoing].map(x=>[x.name,unit,x.rank,date,x.status,"N/A"].join("\t"));
+ $("wsDate").textContent="날짜 : "+(date||"미입력");
+ $("wsIn").textContent="전입 : "+incoming.length+"명";
+ $("wsOut").textContent="퇴출 : "+outgoing.length+"명";
+ $("wsNew").textContent=incoming.length?incoming.map(x=>x.name+" ("+x.rank+")").join(", "):"없음";
+ $("wsRemoved").textContent=outgoing.length?outgoing.map(x=>x.status+" - "+x.name+" ("+x.rank+")").join(", "):"없음";
+ $("rosterOutput").value=rows.join("\n");
+ $("rosterStatus").textContent=rows.length?"분석 완료 · 시트에 붙여넣을 "+rows.length+"행 생성 · B~G열 순서":"인원을 찾지 못했습니다. 닉네임 (계급) 형식을 확인해 주세요.";
 }
 $("rosterRaw").addEventListener("input",parseRoster);
 $("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
