@@ -12,13 +12,10 @@
 </section>
 <section id="rosterPage" class="hidden">
 <div class="panel"><span class="pill">워크스페이스 자동 변환</span><label for="rosterRaw">중대 전출입 보고 원문 붙여넣기</label><textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-05&#10;전입 : 1 (hyunuk2093 / 이등병)&#10;퇴출 : 2 (Yeerin_Kim / 일등병, Ro_ckn / 소위) 전출"></textarea><div class="status" id="rosterStatus">원문을 붙여넣으면 아래 양식이 자동으로 채워집니다.</div></div>
-<div class="panel"><span class="pill">워크스페이스 양식 미리보기</span>
-<div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;line-height:1.8;background:#fbfcfe">
-<div id="wsDate">날짜 : -</div><div id="wsIn">전입 : 0</div><div id="wsOut">퇴출 : 0</div>
-<div style="height:24px"></div><div style="font-weight:650">신규전입자</div><div id="wsNew" style="border:1px solid var(--line);border-radius:9px;padding:10px;white-space:pre-wrap">-</div>
-<div style="height:18px"></div><div style="font-weight:650">퇴출자</div><div id="wsRemoved" style="border:1px solid var(--line);border-radius:9px;padding:10px;white-space:pre-wrap">-</div>
-</div>
-<label for="rosterOutput">스프레드시트에 붙여넣을 데이터</label><textarea id="rosterOutput" class="output" placeholder="분석 결과가 여기에 표시됩니다." readonly></textarea>
+<div class="panel">
+<span class="pill">시트 붙여넣기 데이터</span>
+<p class="hint">분석 결과는 보고서 모양이 아니라 스프레드시트에 바로 붙여넣는 행 데이터로만 표시됩니다.</p>
+<label for="rosterOutput">시트에 붙여넣을 데이터 (B~G열)</label><textarea id="rosterOutput" class="output" placeholder="닉네임\t중대\t계급\t날짜\t변동 종류\t비고" readonly></textarea>
 <div class="actions"><button id="copyRoster" type="button">시트용 데이터 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div>
 <p class="hint">복사한 데이터는 탭으로 구분된 6개 열입니다: B 닉네임, C 중대, D 계급, E 날짜, F 변동 종류, G 비고. 스프레드시트에서 A열을 비워두고 B열의 첫 빈 행을 선택해 붙여넣으세요.</p></div>
 </section></main>
