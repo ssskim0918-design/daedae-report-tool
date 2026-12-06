@@ -53,35 +53,50 @@ function parseRoster(){
  const dateM=raw.match(/날짜\s*[:：]\s*(\d{4}-\d{1,2}-\d{1,2})/);
  const date=dateM?dateM[1]:"";
  function extract(label){
-  const line=raw.split(/\r?\n/).find(x=>new RegExp("^\\s*"+label+"\\s*[:：]").test(x));
-  if(!line)return [];
-  let body=line.replace(/^.*?[:：]/,"").replace(/<@&\d+>/g,"").trim();
-  let lineReason="";
+  const lines=raw.split(/\r?\n/);
+  const idx=lines.findIndex(x=>new RegExp("^\\s*"+label+"\\s*[:：]").test(x));
+  if(idx<0)return [];
+  let body=lines[idx].replace(/^.*?[:：]/,"");
   if(label==="퇴출"){
-   const tail=body.match(/\]\s*(전출|전역|해임|무단이탈|직위해제|기타)\s*$/);
-   if(tail){lineReason=tail[1];body=body.slice(0,tail.index).trim()}
+   body=body.replace(/\s+(전출|전역|해임|무단이탈|직위해제|기타)\s*$/,"");
   }
-  const matches=[...body.matchAll(/([^,()[\]、]+?)\s*\(([^()]+)\)/g)];
-  return matches.map(m=>{
+  body=body.replace(/<@&\d+>/g,"").replace(/<@!?\d+>/g,"").trim();
+  const found=[];
+  // 형식 A: 닉네임 (계급), 여러 명은 쉼표로 구분
+  for(const m of body.matchAll(/([^,()[\]、]+?)\s*\(([^()/]+?)\)/g)){
    let name=m[1].trim().replace(/^\d+\s*\[?/,"").replace(/^\[/,"").trim();
    let rank=m[2].trim();
-   let status=label==="전입"?"전입":(lineReason||"퇴출");
-   if(label==="퇴출"){
-    const prefix=name.match(/^(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*(.*)$/);
-    if(prefix){status=prefix[1];name=prefix[2].trim()}
+   if(name&&rank&&!name.includes("/"))found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
+  }
+  // 형식 B: 인원수 (닉네임 / 계급, 닉네임 / 계급)
+  if(!found.length){
+   const inside=body.replace(/^\s*\d+\s*/,"").replace(/^\[/,"").replace(/\]\s*$/,"").replace(/^\(/,"").replace(/\)\s*$/,"");
+   for(const part of inside.split(",")){
+    const m=part.trim().match(/^(.*?)\s*\/\s*(.*?)$/);
+    if(m){
+     let name=m[1].trim().replace(/^\[/,"").trim();
+     let rank=m[2].trim().replace(/\]$/,"").trim();
+     if(name&&rank)found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
+    }
    }
-   return {name,rank,status};
-  }).filter(x=>x.name&&x.rank);
+  }
+  if(label==="퇴출"){
+   const suffix=lines[idx].match(/\]\s*(전출|전역|해임|무단이탈|직위해제|기타)\s*$/);
+   const lineStatus=suffix?suffix[1]:"퇴출";
+   found.forEach(x=>x.status=lineStatus);
+   found.forEach(x=>{
+    const p=x.name.match(/^(전역|전출|해임|무단이탈|직위해제|기타)\s*[-–—]\s*(.*)$/);
+    if(p){x.status=p[1];x.name=p[2].trim()}
+   });
+  }
+  return found.filter(x=>x.name&&x.rank);
  }
  const incoming=extract("전입"),outgoing=extract("퇴출");
  const rows=[...incoming,...outgoing].map(x=>[x.name,unit,x.rank,date,x.status,"N/A"].join("\t"));
- $("wsDate").textContent="날짜 : "+(date||"미입력");
- $("wsIn").textContent="전입 : "+incoming.length+"명";
- $("wsOut").textContent="퇴출 : "+outgoing.length+"명";
- $("wsNew").textContent=incoming.length?incoming.map(x=>x.name+" ("+x.rank+")").join(", "):"없음";
- $("wsRemoved").textContent=outgoing.length?outgoing.map(x=>x.status+" - "+x.name+" ("+x.rank+")").join(", "):"없음";
  $("rosterOutput").value=rows.join("\n");
- $("rosterStatus").textContent=rows.length?"분석 완료 · 시트에 붙여넣을 "+rows.length+"행 생성 · B~G열 순서":"인원을 찾지 못했습니다. 닉네임 (계급) 형식을 확인해 주세요.";
+ $("rosterStatus").textContent=rows.length
+  ?"분석 완료 · "+rows.length+"행 생성 · 전입 "+incoming.length+"명 / 퇴출 "+outgoing.length+"명"
+  :"인원을 찾지 못했습니다. 전입·퇴출 줄의 닉네임과 계급 형식을 확인해 주세요.";
 }
 $("rosterRaw").addEventListener("input",parseRoster);
 $("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
