@@ -66,7 +66,7 @@ function parseRoster(){
   for(const m of body.matchAll(/([^,()[\]、]+?)\s*\(([^()/]+?)\)/g)){
    let name=m[1].trim().replace(/^\d+\s*\[?/,"").replace(/^\[/,"").trim();
    let rank=m[2].trim();
-   if(name&&rank&&!name.includes("/"))found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
+   if(name&&rank&&!name.includes("/")&&!rank.includes("/")&&!/^\d+$/.test(name))found.push({name,rank,status:label==="전입"?"전입":"퇴출"});
   }
   // 형식 B: 인원수 (닉네임 / 계급, 닉네임 / 계급)
   if(!found.length){
