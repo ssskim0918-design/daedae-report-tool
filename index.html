@@ -233,7 +233,7 @@ $("demoLogin").addEventListener("click",()=>{
 });
 $("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");});
 $("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
-$("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
+$("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
 
 document.title="VAS | 대대행정시스템";
 const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
