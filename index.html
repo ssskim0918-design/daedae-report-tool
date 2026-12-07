@@ -89,7 +89,7 @@
 
 /* Reference-inspired dashboard layout */
 .mobile-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 0 18px;border-bottom:1px solid #e9edf3;margin-bottom:20px}
-.mobile-brand{display:flex;align-items:center;gap:8px;font-size:18px;color:#111827;letter-spacing:-.5px}
+.mobile-brand{display:flex;align-items:center;gap:9px;color:#111827;letter-spacing:-.5px}.mobile-brand-text{display:flex;flex-direction:column;gap:1px}.mobile-brand-text strong{font-size:20px;line-height:1;font-weight:900}.mobile-brand-text small{font-size:10px;line-height:1.2;color:#778295;font-weight:650;letter-spacing:0}
 .brand-symbol{display:grid;place-items:center;width:26px;height:26px;background:#1764ed;color:white;border-radius:8px;font-weight:900;font-size:17px;transform:skew(-8deg)}
 .top-actions{display:flex;align-items:center;gap:9px}.top-icon{width:36px;height:36px;padding:0;border:1px solid #edf0f4;border-radius:12px;background:#fff;color:#526071;font-size:17px}.user-dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8efff;color:#155eef;font-weight:800;font-size:13px}
 .app-header{display:none}.welcome-row{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 18px}.welcome-row h2{font-size:23px;letter-spacing:-.7px;margin:3px 0 5px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#8a94a5;font-weight:800;margin:0}.welcome-row .hint{margin:0}.date-chip{background:#fff;border:1px solid #e9edf3;padding:8px 10px;border-radius:10px;font-size:10px;color:#778295;font-weight:800;white-space:nowrap}
@@ -134,7 +134,7 @@
 <main id="appShell" class="hidden">
 <aside class="desktop-sidebar"><div class="sidebar-brand">VAS</div><div class="sidebar-caption">대대행정시스템</div><div class="sidebar-menu"><button id="sideHome" type="button" class="active">⌂ <span>대시보드</span></button><button id="sideReport" type="button">▤ <span>본부보고</span></button><button id="sideRoster" type="button">⇄ <span>전출입 관리</span></button><button type="button" onclick="backToSystems()">◈ <span>시스템 선택</span></button></div><div class="sidebar-footer">ADMIN PORTAL</div></aside>
 <div class="app-content">
-<header class="mobile-topbar"><div class="mobile-brand"><span class="brand-symbol">V</span><strong>VAS</strong></div><div class="top-actions"><button type="button" aria-label="알림" class="top-icon">♧</button><button type="button" aria-label="메뉴" class="top-icon">☰</button><span class="user-dot">A</span></div></header>
+<header class="mobile-topbar"><div class="mobile-brand"><span class="brand-symbol">V</span><div class="mobile-brand-text"><strong>VAS</strong><small>대대행정시스템</small></div></div><div class="top-actions"><button type="button" aria-label="알림" class="top-icon">♧</button><button type="button" aria-label="메뉴" class="top-icon">☰</button><span class="user-dot">A</span></div></header>
 <header class="app-header"><div><h1 id="siteHeading">VAS</h1><p class="sub">대대행정시스템</p></div><span class="header-mark">ADMIN PORTAL</span></header>
 <section id="dashboardPage">
 <div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h2>대대 행정 대시보드</h2><p class="hint">필요한 행정 업무를 선택해 주세요.</p></div><span class="date-chip">VAS PORTAL</span></div>
