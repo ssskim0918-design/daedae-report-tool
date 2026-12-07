@@ -120,6 +120,24 @@
   #appShell .tabs button span{font-size:19px!important;line-height:1!important}
   #appShell .tabs button small{font-size:9px!important}
 }
+
+/* PES evaluation workspace */
+.pes-shell{width:100%;min-height:100vh;padding:26px clamp(14px,3vw,42px) 50px;background:#f3f5f9;color:#202938}
+.pes-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #e1e7ef}
+.pes-brand{font-size:38px;line-height:1;font-weight:950;letter-spacing:-1.8px;color:#1764ed}.pes-subtitle{font-size:13px;font-weight:700;color:#657084;margin-top:7px}
+.pes-back{background:#e8eef8;color:#42516a;font-size:12px;padding:10px 13px}
+.pes-summary{max-width:1450px;margin:28px auto 20px}.pes-summary-title{display:flex;align-items:center;justify-content:space-between;gap:15px}.pes-summary h1{font-size:26px;margin:5px 0}.pes-export{background:#1764ed;font-size:12px}
+.pes-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.pes-stats>div{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:15px}.pes-stats small{display:block;color:#7c8797;font-size:11px}.pes-stats strong{display:block;font-size:23px;margin-top:6px;color:#1c2b42}
+.pes-layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:18px;align-items:start}.pes-card{background:#fff;border:1px solid #e5eaf1;border-radius:17px;padding:20px;min-width:0;box-shadow:0 5px 20px #17203308}
+.pes-card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.pes-card-heading h2{font-size:18px;margin:5px 0 0}.pes-step{font-size:12px;font-weight:800;color:#1764ed;background:#edf3ff;padding:8px 10px;border-radius:9px}
+.pes-card label{font-size:12px;margin:12px 0 6px;color:#465367}.pes-card input:not([type=checkbox]),.pes-card select{width:100%;padding:11px;border:1px solid #dfe5ed;border-radius:9px;background:#fbfcfe;font-size:14px;color:#202938}
+.pes-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pes-section-label{font-size:12px;font-weight:800;color:#1764ed;margin-top:18px;padding-top:15px;border-top:1px solid #edf0f4}
+.pes-checks{display:grid;gap:2px}.pes-checks label{display:flex;align-items:center;gap:8px;margin:8px 0}.pes-checks input{width:17px;height:17px;accent-color:#1764ed}
+.pes-form-actions{display:flex;gap:8px;margin-top:17px}.pes-form-actions button{flex:1;font-size:13px}.pes-form-actions .secondary{background:#eef1f5;color:#455064}
+.pes-table-wrap{width:100%;overflow:auto}.pes-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.pes-table th{background:#eef3fa;color:#58667b;font-weight:750;padding:11px 9px;text-align:left;border-bottom:1px solid #e1e7ef}.pes-table td{padding:11px 9px;border-bottom:1px solid #edf0f4}.pes-table td:first-child{font-weight:750}.pes-empty{text-align:center;color:#8993a2;padding:30px!important}.pes-score{font-weight:850;color:#1764ed}.pes-grade{display:inline-block;border-radius:7px;padding:5px 8px;background:#eaf2ff;color:#155eef;font-weight:850}.pes-row-actions{display:flex;gap:5px}.pes-row-actions button{padding:6px 8px;font-size:10px;background:#edf2fa;color:#475569}.pes-row-actions .delete{background:#fff0f0;color:#c24141}
+.pes-grade-key{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.pes-grade-key strong{width:100%;font-size:12px}.pes-grade-key span{padding:6px 8px;border-radius:7px;background:#f2f5f9;color:#596579;font-size:10px}
+@media(max-width:950px){.pes-layout{grid-template-columns:1fr}.pes-roster-card{order:2}}
+@media(max-width:520px){.pes-shell{padding:18px 12px 35px}.pes-brand{font-size:34px}.pes-summary{margin:22px auto 15px}.pes-summary h1{font-size:22px}.pes-stats{gap:7px}.pes-stats>div{padding:11px 9px}.pes-stats strong{font-size:19px}.pes-layout{gap:12px}.pes-card{padding:15px;border-radius:14px}.pes-table{font-size:11px}.pes-table th,.pes-table td{padding:9px 7px}.pes-grade-key{gap:5px}}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
@@ -143,11 +161,35 @@
       <button id="openVAS" type="button"><strong>VAS</strong><span>Administration System →</span></button>
     </div>
   </div>
-  <div id="pesPanel" class="entry-card hidden">
-    <div class="entry-brand">PES</div>
-    <h1>준비 중입니다</h1>
-    <p class="sub">PES 시스템은 아직 연결되지 않았습니다.</p>
-    <button id="backToSystems" class="secondary" type="button">시스템 선택으로 돌아가기</button>
+  <div id="pesPanel" class="pes-shell hidden">
+    <header class="pes-header"><div><div class="pes-brand">PES</div><div class="pes-subtitle">근무성적평정시스템</div></div><button id="backToSystems" class="pes-back" type="button">시스템 선택</button></header>
+    <section class="pes-summary">
+      <div class="pes-summary-title"><div><p class="eyebrow">PERSONNEL EVALUATION</p><h1>근무성적평정</h1><p class="hint">간부별 실적을 입력하고 종합 점수와 평어를 관리합니다.</p></div><button id="pesExport" type="button" class="pes-export">명부 내보내기</button></div>
+      <div class="pes-stats"><div><small>평정 인원</small><strong id="pesCount">0명</strong></div><div><small>평균 점수</small><strong id="pesAverage">0점</strong></div><div><small>수 등급</small><strong id="pesTopCount">0명</strong></div></div>
+    </section>
+    <section class="pes-layout">
+      <form id="pesForm" class="pes-card">
+        <div class="pes-card-heading"><div><p class="eyebrow">MEMBER RECORD</p><h2 id="pesFormTitle">인원 등록</h2></div><span class="pes-step">01</span></div>
+        <label for="pesName">닉네임</label><input id="pesName" required placeholder="간부 닉네임">
+        <div class="pes-two"><div><label for="pesRank">계급</label><input id="pesRank" required placeholder="예: 중사"></div><div><label for="pesRole">직책 / 소속</label><input id="pesRole" placeholder="예: 3중대 분대장"></div></div>
+        <label for="pesDuty">국방인사정보체계 점수</label><input id="pesDuty" type="number" min="0" max="100" step="1" value="0" required>
+        <label for="pesWorkStatus">20점 미만일 때 업무 상태</label><select id="pesWorkStatus"><option value="minimum">최소업무량 충족 (10점)</option><option value="below">최소업무량 미충족 (5점)</option><option value="none">업무 미수행 (0점)</option></select>
+        <label for="pesRecruit">모병 인원</label><input id="pesRecruit" type="number" min="0" step="1" value="0" required>
+        <div class="pes-section-label">가산점 항목</div>
+        <label for="pesRecommend">중대본부 추천 점수 (대대본부 허가 필요)</label><input id="pesRecommend" type="number" min="0" max="25" step="1" value="0">
+        <div class="pes-checks"><label><input id="pesRecruiter" type="checkbox"> 모병관 (+10점)</label><label><input id="pesPromotion" type="checkbox"> 평정 당일 주간 진급 (+20점)</label><label><input id="pesNewcomer" type="checkbox"> 신규 전입 기간 대상자 (+10점)</label></div>
+        <label for="pesDeduction">감점 (강도에 따라 직접 입력)</label><input id="pesDeduction" type="number" min="0" step="1" value="0">
+        <p class="hint">가산점 합계는 최대 25점으로 제한됩니다. 감점은 제한 없이 반영됩니다.</p>
+        <div class="pes-form-actions"><button type="submit" id="pesSave">인원 등록</button><button type="button" id="pesCancel" class="secondary hidden">수정 취소</button></div>
+        <p class="hint" id="pesFormMessage" role="status"></p>
+      </form>
+      <section class="pes-card pes-roster-card">
+        <div class="pes-card-heading"><div><p class="eyebrow">EVALUATION ROSTER</p><h2>평정 인원명부</h2></div><span class="pes-step">02</span></div>
+        <div class="pes-table-wrap"><table class="pes-table"><thead><tr><th>닉네임 / 계급</th><th>직무</th><th>모병</th><th>가산</th><th>감점</th><th>총점</th><th>평어</th><th>관리</th></tr></thead><tbody id="pesRows"><tr><td colspan="8" class="pes-empty">등록된 인원이 없습니다.</td></tr></tbody></table></div>
+        <div class="pes-grade-key"><strong>평어제 기준</strong><span>수 75점 이상</span><span>우 55점 이상</span><span>미 35점 이상</span><span>양 15점 이상</span><span>가 15점 미만</span></div>
+        <p class="hint">자료는 현재 사용 중인 브라우저에만 저장됩니다. 다른 기기와 공유하거나 장기간 보관하려면 추후 서버 연결이 필요합니다.</p>
+      </section>
+    </section>
   </div>
 </section>
 <main id="appShell" class="hidden">
@@ -189,7 +231,7 @@ $("demoLogin").addEventListener("click",()=>{
   showEntryPanel("systemPanel");
 });
 $("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");});
-$("openPES").addEventListener("click",()=>showEntryPanel("pesPanel"));
+$("openPES").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("pesPanel").classList.remove("hidden");renderPES();});
 $("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
 
 document.title="VAS | 대대행정시스템";
@@ -260,4 +302,20 @@ $("pasteRoster").addEventListener("click",async()=>{try{$("rosterRaw").value=awa
 $("clearRosterRaw").addEventListener("click",()=>{$("rosterRaw").value="";parseRoster();$("rosterStatus").textContent="원문을 초기화했습니다.";});
 $("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
 $("clearRoster").addEventListener("click",()=>{$("rosterRaw").value="";$("rosterOutput").value="";$("rosterStatus").textContent="붙여넣으면 자동으로 분석합니다.";});
+
+/* PES scoring and roster */
+let pesRecords=[],pesEditingId=null;
+try{pesRecords=JSON.parse(localStorage.getItem("vasPesRoster")||"[]");if(!Array.isArray(pesRecords))pesRecords=[];}catch(e){pesRecords=[];}
+function pesDutyPoints(score,status){score=Number(score)||0;if(score>=80)return 60;if(score>=60)return 50;if(score>=40)return 40;if(score>=30)return 30;if(score>=20)return 20;return status==="minimum"?10:status==="below"?5:0;}
+function pesRecruitPoints(n){n=Math.max(0,Number(n)||0);return n>=5?40:n===4?30:n===3?30:n===2?10:n===1?5:0;}
+function pesCalculate(x){const duty=pesDutyPoints(x.duty,x.workStatus),recruit=pesRecruitPoints(x.recruit),bonusRaw=(Number(x.recommend)||0)+(x.recruiter?10:0)+(x.promotion?20:0)+(x.newcomer?10:0),bonus=Math.min(25,bonusRaw),deduction=Math.max(0,Number(x.deduction)||0),total=Math.max(0,duty+recruit+bonus-deduction),grade=total>=75?"수":total>=55?"우":total>=35?"미":total>=15?"양":"가";return{duty,recruit,bonus,deduction,total,grade};}
+function pesSave(){try{localStorage.setItem("vasPesRoster",JSON.stringify(pesRecords));}catch(e){$("pesFormMessage").textContent="브라우저 저장 공간에 저장하지 못했습니다.";}}
+function pesEscape(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderPES(){const rows=$("pesRows");if(!rows)return;const scored=pesRecords.map(x=>({...x,...pesCalculate(x)}));$("pesCount").textContent=scored.length+"명";$("pesAverage").textContent=(scored.length?Math.round(scored.reduce((a,x)=>a+x.total,0)/scored.length):0)+"점";$("pesTopCount").textContent=scored.filter(x=>x.grade==="수").length+"명";rows.innerHTML=scored.length?scored.map(x=>'<tr><td>'+pesEscape(x.name)+'<br><span style="font-weight:500;color:#8993a2">'+pesEscape(x.rank)+' · '+pesEscape(x.role||"미지정")+'</span></td><td>'+x.duty+'</td><td>'+x.recruit+'</td><td>'+x.bonus+'</td><td>'+x.deduction+'</td><td class="pes-score">'+x.total+'</td><td><span class="pes-grade">'+x.grade+'</span></td><td><div class="pes-row-actions"><button type="button" data-edit="'+pesEscape(x.id)+'">수정</button><button type="button" class="delete" data-delete="'+pesEscape(x.id)+'">삭제</button></div></td></tr>').join(""):'<tr><td colspan="8" class="pes-empty">등록된 인원이 없습니다.</td></tr>';rows.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>pesEdit(b.dataset.edit)));rows.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>pesDelete(b.dataset.delete)));}
+function pesResetForm(){pesEditingId=null;$("pesForm").reset();$("pesDuty").value=0;$("pesRecruit").value=0;$("pesRecommend").value=0;$("pesDeduction").value=0;$("pesFormTitle").textContent="인원 등록";$("pesSave").textContent="인원 등록";$("pesCancel").classList.add("hidden");}
+function pesEdit(id){const x=pesRecords.find(r=>r.id===id);if(!x)return;pesEditingId=id;$("pesName").value=x.name;$("pesRank").value=x.rank;$("pesRole").value=x.role||"";$("pesDuty").value=x.duty;$("pesWorkStatus").value=x.workStatus;$("pesRecruit").value=x.recruit;$("pesRecommend").value=x.recommend;$("pesRecruiter").checked=x.recruiter;$("pesPromotion").checked=x.promotion;$("pesNewcomer").checked=x.newcomer;$("pesDeduction").value=x.deduction;$("pesFormTitle").textContent="인원 정보 수정";$("pesSave").textContent="수정 내용 저장";$("pesCancel").classList.remove("hidden");$("pesForm").scrollIntoView({behavior:"smooth",block:"start"});}
+function pesDelete(id){if(!confirm("이 인원 기록을 삭제할까요?"))return;pesRecords=pesRecords.filter(x=>x.id!==id);pesSave();renderPES();}
+$("pesForm").addEventListener("submit",e=>{e.preventDefault();const x={id:pesEditingId||("p"+Date.now()+Math.random().toString(16).slice(2)),name:$("pesName").value.trim(),rank:$("pesRank").value.trim(),role:$("pesRole").value.trim(),duty:Number($("pesDuty").value),workStatus:$("pesWorkStatus").value,recruit:Number($("pesRecruit").value),recommend:Number($("pesRecommend").value),recruiter:$("pesRecruiter").checked,promotion:$("pesPromotion").checked,newcomer:$("pesNewcomer").checked,deduction:Number($("pesDeduction").value)};if(!x.name||!x.rank)return;if(pesEditingId)pesRecords=pesRecords.map(r=>r.id===pesEditingId?x:r);else pesRecords.push(x);pesSave();pesResetForm();renderPES();$("pesFormMessage").textContent="인원 정보가 저장되었습니다.";});
+$("pesCancel").addEventListener("click",pesResetForm);
+$("pesExport").addEventListener("click",()=>{const head=["닉네임","계급","직책/소속","직무수행능력","모병인원","가산점","감점","총점","평어"];const lines=pesRecords.map(x=>{const s=pesCalculate(x);return[x.name,x.rank,x.role,s.duty,s.recruit,s.bonus,s.deduction,s.total,s.grade].join("\t")});const blob=new Blob(["\uFEFF"+[head.join("\t"),...lines].join("\n")],{type:"text/tab-separated-values;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PES_근무성적평정_인원명부.tsv";a.click();URL.revokeObjectURL(url);});
 </script></body></html>
