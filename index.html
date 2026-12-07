@@ -4,14 +4,14 @@
 :root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--text:#20242b;--muted:#737b87;--blue:#2563eb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:720px;margin:auto;padding:26px 16px 48px}h1{font-size:23px;margin:0 0 6px}.sub{font-size:14px;color:var(--muted);margin:0 0 20px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #17203308}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:13px 0 7px}textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:12px;font:inherit}textarea{min-height:125px;resize:vertical}button{border:0;border-radius:10px;padding:12px 14px;background:var(--blue);color:white;font-weight:650;font-size:15px;cursor:pointer}button.secondary{background:#eef1f5;color:#303846}.hint{font-size:13px;color:var(--muted);line-height:1.55}.status{font-size:14px;font-weight:600;color:#166534;margin-top:10px}.output{min-height:170px}.pill{display:inline-block;padding:5px 9px;background:#eff6ff;color:#1d4ed8;border-radius:99px;font-size:12px;font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:130px}@media(max-width:480px){main{padding:20px 13px 36px}}
 </style></head><body><main>
-<h1>대대본부 도구</h1><p class="sub">보고 내용을 붙여넣으면 종류와 항목을 자동으로 인식합니다.</p>
+<h1 id="siteHeading">대대본부 도구</h1><p class="sub">보고 내용을 붙여넣으면 종류와 항목을 자동으로 인식합니다.</p><div class="panel"><label for="siteNameInput">사이트 이름 변경</label><input id="siteNameInput" placeholder="원하는 사이트 이름 입력"><div class="actions"><button id="saveSiteName" type="button">이름 저장</button><button id="resetSiteName" class="secondary" type="button">기본 이름</button></div><p class="hint">여기서 바꾸는 이름은 화면 상단과 브라우저 탭에 표시됩니다. 사이트 주소는 그대로 유지됩니다.</p></div>
 <div class="tabs"><button id="reportTab" type="button" onclick="tab('report')">본부보고</button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')">전출입 워크스페이스</button></div>
 <section id="reportPage">
 <div class="panel"><span class="pill">자동 인식</span><label for="reportRaw">중대 보고 원문 붙여넣기</label><textarea id="reportRaw" placeholder="보고 내용을 그대로 붙여넣으세요. 보고 종류를 따로 선택할 필요가 없습니다."></textarea><div class="status" id="reportStatus">원문을 붙여넣으면 자동으로 분석합니다.</div></div>
 <div class="panel"><label for="reportTitle">본부보고 제목</label><input id="reportTitle" placeholder="보고종류 - 닉네임"><label for="reportBody">본부보고 내용</label><textarea id="reportBody" class="output" placeholder="분석된 본부보고가 여기에 표시됩니다."></textarea><div class="actions"><button id="makeReport" type="button">본부보고 생성</button><button id="copyReport" class="secondary" type="button">제목 및 내용 복사</button></div><p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부하세요.</p></div>
 </section>
 <section id="rosterPage" class="hidden">
-<div class="panel"><span class="pill">워크스페이스 자동 변환</span><label for="rosterRaw">중대 전출입 보고 원문 붙여넣기</label><textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-06&#10;전입 : 2 [donsiu5 (이등병), dlgusgml1212 (이등병)]&#10;퇴출 : 0"></textarea><div class="actions"><button id="pasteRoster" type="button">원문 붙여넣기</button><button id="clearRosterRaw" class="secondary" type="button">원문 초기화</button></div><label for="rosterUnit">중대 (제목에서 인식되지 않을 때)</label><select id="rosterUnit"><option value="">자동 인식</option><option value="3중대">3중대</option><option value="4중대">4중대</option></select><div class="status" id="rosterStatus">원문을 붙여넣으면 아래 양식이 자동으로 채워집니다.</div></div>
+<div class="panel"><span class="pill">워크스페이스 자동 변환</span><label for="rosterRaw">중대 전출입 보고 원문 붙여넣기</label><textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-06&#10;전입 : 2 [donsiu5 (이등병), dlgusgml1212 (이등병)]&#10;퇴출 : 0"></textarea><div class="actions"><button id="pasteRoster" type="button">원문 붙여넣기</button><button id="clearRosterRaw" class="secondary" type="button">원문 초기화</button></div><label for="rosterUnit">중대 선택</label><select id="rosterUnit" required><option value="">중대를 선택하세요</option><option value="3중대">3중대</option><option value="4중대">4중대</option></select><div class="status" id="rosterStatus">원문을 붙여넣으면 아래 양식이 자동으로 채워집니다.</div></div>
 <div class="panel">
 <span class="pill">시트 붙여넣기 데이터</span>
 <p class="hint">분석 결과는 보고서 모양이 아니라 스프레드시트에 바로 붙여넣는 행 데이터로만 표시됩니다.</p>
@@ -21,6 +21,13 @@
 </section></main>
 <script>
 const $=id=>document.getElementById(id);
+const defaultSiteName="대대본부 도구";
+function applySiteName(name){const v=(name||"").trim()||defaultSiteName;$("siteHeading").textContent=v;document.title=v;$("siteNameInput").value=v;}
+const savedSiteName=localStorage.getItem("daedaeToolSiteName")||defaultSiteName;
+applySiteName(savedSiteName);
+$("saveSiteName").addEventListener("click",()=>{const v=$("siteNameInput").value.trim();if(!v){alert("사이트 이름을 입력해 주세요.");return;}localStorage.setItem("daedaeToolSiteName",v);applySiteName(v);alert("사이트 이름을 저장했습니다.");});
+$("resetSiteName").addEventListener("click",()=>{localStorage.removeItem("daedaeToolSiteName");applySiteName(defaultSiteName);});
+
 const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
 function tab(which){const r=which==="report";$("reportPage").style.display=r?"block":"none";$("rosterPage").style.display=r?"none":"block";$("reportPage").classList.toggle("hidden",!r);$("rosterPage").classList.toggle("hidden",r);$("reportTab").classList.toggle("secondary",!r);$("rosterTab").classList.toggle("secondary",r)}
 $("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));
