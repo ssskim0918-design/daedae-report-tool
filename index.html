@@ -39,6 +39,7 @@
 
 /* Entry flow: demo-only login and system selection */
 .entry-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,#eef3fb,#f8fafc)}
+.entry-wrap.pes-active{display:block;padding:0;background:#f3f5f9}
 .entry-card{width:min(100%,430px);background:#fff;border:1px solid #e5eaf1;border-radius:22px;padding:28px;box-shadow:0 18px 50px #182b4a12}
 .entry-brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#2563eb;margin-bottom:14px}
 .entry-card h1{font-size:26px;margin:0 0 8px}
@@ -231,13 +232,13 @@ $("demoLogin").addEventListener("click",()=>{
   showEntryPanel("systemPanel");
 });
 $("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");});
-$("openPES").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("pesPanel").classList.remove("hidden");renderPES();});
+$("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
 $("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
 
 document.title="VAS | 대대행정시스템";
 const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
 function tab(which){const home=which==="home",report=which==="report",roster=which==="roster";$("dashboardPage").classList.toggle("hidden",!home);$("reportPage").classList.toggle("hidden",!report);$("rosterPage").classList.toggle("hidden",!roster);["homeTab","reportTab","rosterTab"].forEach((id,i)=>$(id).classList.toggle("selected",[home,report,roster][i]));$("sideHome").classList.toggle("active",home);$("sideReport").classList.toggle("active",report);$("sideRoster").classList.toggle("active",roster);}
-function backToSystems(){$("entryGate").classList.remove("hidden");showEntryPanel("systemPanel");$("appShell").classList.add("hidden");}
+function backToSystems(){$("entryGate").classList.remove("hidden","pes-active");showEntryPanel("systemPanel");$("appShell").classList.add("hidden");}
 $("homeTab").addEventListener("click",()=>tab("home"));$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));$("sideHome").addEventListener("click",()=>tab("home"));$("sideReport").addEventListener("click",()=>tab("report"));$("sideRoster").addEventListener("click",()=>tab("roster"));
 function clean(s){return s.replace(/<@&\d+>/g,"").trim()}
 function getLine(raw,labels){for(const line of raw.split(/\r?\n/)){const m=line.match(/^\s*([^:：]+)\s*[:：]\s*(.*)$/);if(m&&labels.some(x=>m[1].trim().includes(x)))return clean(m[2]);}return ""}
