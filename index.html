@@ -36,7 +36,53 @@
  .actions{gap:7px}
  .actions button{min-width:0;padding:12px 9px;font-size:14px}
 }
-</style></head><body><main>
+
+/* Entry flow: demo-only login and system selection */
+.entry-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,#eef3fb,#f8fafc)}
+.entry-card{width:min(100%,430px);background:#fff;border:1px solid #e5eaf1;border-radius:22px;padding:28px;box-shadow:0 18px 50px #182b4a12}
+.entry-brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#2563eb;margin-bottom:14px}
+.entry-card h1{font-size:26px;margin:0 0 8px}
+.entry-card .sub{margin:0 0 22px;line-height:1.6}
+.entry-card input{margin-bottom:12px}
+.entry-card button{width:100%;margin-top:8px;min-height:48px}
+.entry-note{font-size:12px;line-height:1.6;color:#7b8492;margin:16px 0 0}
+.system-choice{display:grid;gap:12px;margin-top:22px}
+.system-choice button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:18px 16px;background:#f7f9fc;color:#20242b;border:1px solid #e4e9f0}
+.system-choice button strong{font-size:19px;letter-spacing:.5px}
+.system-choice button span{font-size:12px;color:#737b87;font-weight:500}
+.system-choice button:active{background:#edf3ff;border-color:#9bb9f5}
+@media(min-width:900px){.entry-card{padding:36px}.entry-card h1{font-size:29px}}
+</style></head><body>
+<section id="entryGate" class="entry-wrap">
+  <div id="loginPanel" class="entry-card">
+    <div class="entry-brand">VAS PORTAL</div>
+    <h1>로그인</h1>
+    <p class="sub">시스템 이용을 위해 접속 정보를 입력해 주세요.</p>
+    <label for="demoUser">아이디</label>
+    <input id="demoUser" autocomplete="username" placeholder="아이디 입력">
+    <label for="demoPass">비밀번호</label>
+    <input id="demoPass" type="password" autocomplete="off" placeholder="비밀번호 입력">
+    <button id="demoLogin" type="button">로그인</button>
+    <p class="entry-note">현재는 화면 확인을 위한 시범 로그인입니다. 입력한 정보는 확인하거나 저장하지 않으며, 실제 계정 인증 기능은 아직 연결되지 않았습니다. 실제 비밀번호를 입력하지 마세요.</p>
+    <p id="loginMessage" class="hint" role="status"></p>
+  </div>
+  <div id="systemPanel" class="entry-card hidden">
+    <div class="entry-brand">VAS PORTAL</div>
+    <h1>시스템 선택</h1>
+    <p class="sub">접속할 시스템을 선택해 주세요.</p>
+    <div class="system-choice">
+      <button id="openPES" type="button"><strong>PES</strong><span>Personnel &amp; Evaluation System →</span></button>
+      <button id="openVAS" type="button"><strong>VAS</strong><span>Administration System →</span></button>
+    </div>
+  </div>
+  <div id="pesPanel" class="entry-card hidden">
+    <div class="entry-brand">PES</div>
+    <h1>준비 중입니다</h1>
+    <p class="sub">PES 시스템은 아직 연결되지 않았습니다.</p>
+    <button id="backToSystems" class="secondary" type="button">시스템 선택으로 돌아가기</button>
+  </div>
+</section>
+<main id="appShell" class="hidden">
 <h1 id="siteHeading">대대본부 도구</h1><p class="sub">보고 내용을 붙여넣으면 종류와 항목을 자동으로 인식합니다.</p><div class="panel"><label for="siteNameInput">사이트 이름 변경</label><input id="siteNameInput" placeholder="원하는 사이트 이름 입력"><div class="actions"><button id="saveSiteName" type="button">이름 저장</button><button id="resetSiteName" class="secondary" type="button">기본 이름</button></div><p class="hint">여기서 바꾸는 이름은 화면 상단과 브라우저 탭에 표시됩니다. 사이트 주소는 그대로 유지됩니다.</p></div>
 <div class="tabs"><button id="reportTab" type="button" onclick="tab('report')">본부보고</button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')">전출입 워크스페이스</button></div>
 <section id="reportPage">
@@ -53,7 +99,20 @@
 <p class="hint">복사한 데이터는 탭으로 구분된 6개 열입니다: B 닉네임, C 중대, D 계급, E 날짜, F 변동 종류, G 비고. 스프레드시트에서 A열을 비워두고 B열의 첫 빈 행을 선택해 붙여넣으세요.</p></div>
 </section></main>
 <script>
+
 const $=id=>document.getElementById(id);
+function showEntryPanel(panel){["loginPanel","systemPanel","pesPanel"].forEach(id=>$(id).classList.toggle("hidden",id!==panel));}
+$("demoLogin").addEventListener("click",()=>{
+  const user=$("demoUser").value.trim(), pass=$("demoPass").value;
+  if(!user||!pass){$("loginMessage").textContent="아이디와 시범용 비밀번호 칸을 모두 입력해 주세요.";return;}
+  $("demoPass").value="";
+  $("loginMessage").textContent="";
+  showEntryPanel("systemPanel");
+});
+$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");});
+$("openPES").addEventListener("click",()=>showEntryPanel("pesPanel"));
+$("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
+
 const defaultSiteName="대대본부 도구";
 function applySiteName(name){const v=(name||"").trim()||defaultSiteName;$("siteHeading").textContent=v;document.title=v;$("siteNameInput").value=v;}
 const savedSiteName=localStorage.getItem("daedaeToolSiteName")||defaultSiteName;
