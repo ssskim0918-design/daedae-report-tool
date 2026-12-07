@@ -52,6 +52,40 @@
 .system-choice button span{font-size:12px;color:#737b87;font-weight:500}
 .system-choice button:active{background:#edf3ff;border-color:#9bb9f5}
 @media(min-width:900px){.entry-card{padding:36px}.entry-card h1{font-size:29px}}
+
+/* VAS portal responsive redesign */
+#appShell{max-width:none;width:100%;min-height:100vh;margin:0;padding:0;display:flex;gap:0;background:#f3f5f9}
+#appShell.hidden{display:none!important}.desktop-sidebar{display:none}
+.app-content{width:100%;min-width:0;max-width:1440px;margin:0 auto;padding:22px 16px 100px}
+.app-header{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px;padding:4px 2px}
+.app-header h1{font-size:38px;font-weight:850;letter-spacing:-1.5px;color:#155eef;margin:0;line-height:1}
+.app-header .sub{font-size:13px;font-weight:650;letter-spacing:.2px;color:#657084;margin:7px 0 0}
+.header-mark{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#8993a4}
+#appShell .tabs{position:fixed;z-index:20;left:12px;right:12px;bottom:12px;margin:0;padding:8px;display:flex;gap:8px;background:#fff;border:1px solid #e6eaf0;border-radius:18px;box-shadow:0 8px 28px #1720331a}
+#appShell .tabs button{flex:1;background:transparent;color:#657084;border-radius:12px;padding:13px 8px;font-size:14px}
+#appShell .tabs button:not(.secondary){background:#155eef;color:#fff}
+#appShell .panel{margin:12px 0;border-radius:18px;border:1px solid #e8ecf2;box-shadow:0 5px 18px #17203308;padding:17px}
+#appShell textarea,#appShell input,#appShell select{border-color:#e1e6ee;background:#fbfcfe}
+#appShell .pill{background:#eaf1ff;color:#155eef}
+@media(min-width:900px){
+ #appShell{display:flex;min-height:100vh;background:#f3f5f9}
+ .desktop-sidebar{display:flex;flex:0 0 224px;min-height:100vh;flex-direction:column;padding:34px 18px;background:#1764ed;color:#fff;position:sticky;top:0;height:100vh}
+ .sidebar-brand{font-size:27px;font-weight:900;letter-spacing:1px;padding:0 12px}
+ .sidebar-caption{font-size:11px;color:#dce8ff;font-weight:600;padding:4px 12px 38px}
+ .sidebar-menu{display:grid;gap:8px}.sidebar-menu button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;color:#dce8ff;padding:14px 13px;border-radius:11px;font-size:15px}
+ .sidebar-menu button.active{background:#fff;color:#1764ed}.sidebar-menu button span{font-size:14px}
+ .sidebar-footer{margin-top:auto;padding:14px 12px;color:#dce8ff;font-size:10px;letter-spacing:1.4px;font-weight:800}
+ .app-content{padding:36px 42px 60px;max-width:none;overflow:hidden}
+ .app-header{margin:0 0 30px;padding:0 0 20px;border-bottom:1px solid #e5e9f0}
+ .app-header h1{font-size:43px}.app-header .sub{font-size:14px;margin-top:9px}
+ #appShell .tabs{display:none}
+ #appShell .panel{margin:0;padding:24px;border-radius:16px;box-shadow:0 5px 20px #17203309}
+ #reportPage,#rosterPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+ #reportPage textarea,#rosterPage textarea{min-height:280px}
+ #reportPage .output,#rosterPage .output{min-height:340px}
+}
+@media(max-width:899px){#appShell .app-content{padding-top:24px}}
+@media(max-width:480px){#appShell .app-content{padding:22px 13px 104px}.app-header{margin-bottom:20px}.app-header h1{font-size:36px}.header-mark{font-size:9px}#appShell .panel{padding:15px;border-radius:16px}#appShell .tabs button{min-height:48px}}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
@@ -83,7 +117,8 @@
   </div>
 </section>
 <main id="appShell" class="hidden">
-<h1 id="siteHeading">대대본부 도구</h1><p class="sub">보고 내용을 붙여넣으면 종류와 항목을 자동으로 인식합니다.</p><div class="panel"><label for="siteNameInput">사이트 이름 변경</label><input id="siteNameInput" placeholder="원하는 사이트 이름 입력"><div class="actions"><button id="saveSiteName" type="button">이름 저장</button><button id="resetSiteName" class="secondary" type="button">기본 이름</button></div><p class="hint">여기서 바꾸는 이름은 화면 상단과 브라우저 탭에 표시됩니다. 사이트 주소는 그대로 유지됩니다.</p></div>
+<aside class="desktop-sidebar"><div class="sidebar-brand">VAS</div><div class="sidebar-caption">대대행정시스템</div><div class="sidebar-menu"><button id="sideReport" type="button" class="active">⌂ <span>본부보고</span></button><button id="sideRoster" type="button">▤ <span>전출입 관리</span></button></div><div class="sidebar-footer">VAS PORTAL</div></aside>
+<div class="app-content"><header class="app-header"><div><h1 id="siteHeading">VAS</h1><p class="sub">대대행정시스템</p></div><span class="header-mark">VAS PORTAL</span></header>
 <div class="tabs"><button id="reportTab" type="button" onclick="tab('report')">본부보고</button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')">전출입 워크스페이스</button></div>
 <section id="reportPage">
 <div class="panel"><span class="pill">자동 인식</span><label for="reportRaw">중대 보고 원문 붙여넣기</label><textarea id="reportRaw" placeholder="보고 내용을 그대로 붙여넣으세요. 보고 종류를 따로 선택할 필요가 없습니다."></textarea><div class="status" id="reportStatus">원문을 붙여넣으면 자동으로 분석합니다.</div></div>
@@ -97,7 +132,7 @@
 <label for="rosterOutput">시트에 붙여넣을 데이터 (B~G열)</label><textarea id="rosterOutput" class="output" placeholder="닉네임\t중대\t계급\t날짜\t변동 종류\t비고" readonly></textarea>
 <div class="actions"><button id="copyRoster" type="button">시트용 데이터 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div>
 <p class="hint">복사한 데이터는 탭으로 구분된 6개 열입니다: B 닉네임, C 중대, D 계급, E 날짜, F 변동 종류, G 비고. 스프레드시트에서 A열을 비워두고 B열의 첫 빈 행을 선택해 붙여넣으세요.</p></div>
-</section></main>
+</section></div></main>
 <script>
 
 const $=id=>document.getElementById(id);
@@ -113,16 +148,10 @@ $("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden"
 $("openPES").addEventListener("click",()=>showEntryPanel("pesPanel"));
 $("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
 
-const defaultSiteName="대대본부 도구";
-function applySiteName(name){const v=(name||"").trim()||defaultSiteName;$("siteHeading").textContent=v;document.title=v;$("siteNameInput").value=v;}
-const savedSiteName=localStorage.getItem("daedaeToolSiteName")||defaultSiteName;
-applySiteName(savedSiteName);
-$("saveSiteName").addEventListener("click",()=>{const v=$("siteNameInput").value.trim();if(!v){alert("사이트 이름을 입력해 주세요.");return;}localStorage.setItem("daedaeToolSiteName",v);applySiteName(v);alert("사이트 이름을 저장했습니다.");});
-$("resetSiteName").addEventListener("click",()=>{localStorage.removeItem("daedaeToolSiteName");applySiteName(defaultSiteName);});
-
+document.title="VAS | 대대행정시스템";
 const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
-function tab(which){const r=which==="report";$("reportPage").style.display=r?"block":"none";$("rosterPage").style.display=r?"none":"block";$("reportPage").classList.toggle("hidden",!r);$("rosterPage").classList.toggle("hidden",r);$("reportTab").classList.toggle("secondary",!r);$("rosterTab").classList.toggle("secondary",r)}
-$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));
+function tab(which){const r=which==="report";$("reportPage").style.display=r?"block":"none";$("rosterPage").style.display=r?"none":"block";$("reportPage").classList.toggle("hidden",!r);$("rosterPage").classList.toggle("hidden",r);$("reportTab").classList.toggle("secondary",!r);$("rosterTab").classList.toggle("secondary",r);$("sideReport").classList.toggle("active",r);$("sideRoster").classList.toggle("active",!r)}
+$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));$("sideReport").addEventListener("click",()=>tab("report"));$("sideRoster").addEventListener("click",()=>tab("roster"));
 function clean(s){return s.replace(/<@&\d+>/g,"").trim()}
 function getLine(raw,labels){for(const line of raw.split(/\r?\n/)){const m=line.match(/^\s*([^:：]+)\s*[:：]\s*(.*)$/);if(m&&labels.some(x=>m[1].trim().includes(x)))return clean(m[2]);}return ""}
 function detectReport(raw){
