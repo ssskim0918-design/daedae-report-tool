@@ -86,6 +86,21 @@
 }
 @media(max-width:899px){#appShell .app-content{padding-top:24px}}
 @media(max-width:480px){#appShell .app-content{padding:22px 13px 104px}.app-header{margin-bottom:20px}.app-header h1{font-size:36px}.header-mark{font-size:9px}#appShell .panel{padding:15px;border-radius:16px}#appShell .tabs button{min-height:48px}}
+
+/* Reference-inspired dashboard layout */
+.mobile-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 0 18px;border-bottom:1px solid #e9edf3;margin-bottom:20px}
+.mobile-brand{display:flex;align-items:center;gap:8px;font-size:18px;color:#111827;letter-spacing:-.5px}
+.brand-symbol{display:grid;place-items:center;width:26px;height:26px;background:#1764ed;color:white;border-radius:8px;font-weight:900;font-size:17px;transform:skew(-8deg)}
+.top-actions{display:flex;align-items:center;gap:9px}.top-icon{width:36px;height:36px;padding:0;border:1px solid #edf0f4;border-radius:12px;background:#fff;color:#526071;font-size:17px}.user-dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8efff;color:#155eef;font-weight:800;font-size:13px}
+.app-header{display:none}.welcome-row{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 18px}.welcome-row h2{font-size:23px;letter-spacing:-.7px;margin:3px 0 5px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#8a94a5;font-weight:800;margin:0}.welcome-row .hint{margin:0}.date-chip{background:#fff;border:1px solid #e9edf3;padding:8px 10px;border-radius:10px;font-size:10px;color:#778295;font-weight:800;white-space:nowrap}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dash-card{position:relative;min-height:168px;text-align:left;padding:17px 15px;background:#fff;color:#1c2430;border:1px solid #e8edf4;border-radius:17px;box-shadow:0 4px 15px #182b4a08}.dash-card.primary-card{border-top:3px solid #1764ed}.dash-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#edf3ff;color:#1764ed;font-size:20px;margin-bottom:18px}.dash-title{display:block;font-size:16px;font-weight:800;margin-bottom:6px}.dash-desc{display:block;font-size:11px;line-height:1.45;color:#818b9a;font-weight:500;max-width:155px}.dash-arrow{position:absolute;right:14px;bottom:15px;color:#1764ed;font-size:20px}.dashboard-lower{display:grid;gap:12px;margin-top:14px}.dash-info{padding:18px;border-radius:17px;background:#fff;border:1px solid #e8edf4}.dash-info.pale{background:#f1f5fc}.dash-info h3{font-size:16px;margin:8px 0 5px}.dash-info p:not(.eyebrow){font-size:12px;line-height:1.5;color:#7a8494;margin:0 0 12px}.dash-info button{background:#edf3ff;color:#1764ed;padding:10px 12px;font-size:12px}.dash-info button span{margin-left:10px}
+#appShell .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#737e8e}.tabs button span{font-size:20px;line-height:1.1}.tabs button small{font-size:9px;font-weight:700}.tabs button.selected{color:#1764ed;background:#eef4ff}
+#appShell .tabs button:not(.selected){background:transparent}
+@media(min-width:900px){
+ .mobile-topbar{display:none}.app-header{display:flex}.welcome-row{margin:4px 0 24px}.welcome-row h2{font-size:27px}.dashboard-grid{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:760px;gap:18px}.dash-card{min-height:205px;padding:23px;border-radius:16px}.dash-icon{margin-bottom:28px}.dash-title{font-size:18px}.dash-desc{font-size:13px}.dashboard-lower{grid-template-columns:1fr 1fr;max-width:1000px;margin-top:20px;gap:18px}.dash-info{padding:22px;border-radius:16px}.sidebar-menu button.active{background:#fff;color:#1764ed}.sidebar-menu button:not(.active){background:transparent;color:#dce8ff}.sidebar-menu button{cursor:pointer}
+ #appShell .tabs{display:none}
+}
+@media(max-width:480px){.welcome-row h2{font-size:21px}.date-chip{font-size:9px;padding:7px 8px}.dash-card{min-height:158px;padding:14px 12px}.dash-icon{width:32px;height:32px;margin-bottom:15px}.dash-title{font-size:14px}.dash-desc{font-size:10px}.dashboard-lower{margin-top:12px}.dash-info{padding:16px}}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
@@ -117,10 +132,20 @@
   </div>
 </section>
 <main id="appShell" class="hidden">
-<aside class="desktop-sidebar"><div class="sidebar-brand">VAS</div><div class="sidebar-caption">대대행정시스템</div><div class="sidebar-menu"><button id="sideReport" type="button" class="active">⌂ <span>본부보고</span></button><button id="sideRoster" type="button">▤ <span>전출입 관리</span></button></div><div class="sidebar-footer">VAS PORTAL</div></aside>
-<div class="app-content"><header class="app-header"><div><h1 id="siteHeading">VAS</h1><p class="sub">대대행정시스템</p></div><span class="header-mark">VAS PORTAL</span></header>
-<div class="tabs"><button id="reportTab" type="button" onclick="tab('report')">본부보고</button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')">전출입 워크스페이스</button></div>
-<section id="reportPage">
+<aside class="desktop-sidebar"><div class="sidebar-brand">VAS</div><div class="sidebar-caption">대대행정시스템</div><div class="sidebar-menu"><button id="sideHome" type="button" class="active">⌂ <span>대시보드</span></button><button id="sideReport" type="button">▤ <span>본부보고</span></button><button id="sideRoster" type="button">⇄ <span>전출입 관리</span></button><button type="button" onclick="backToSystems()">◈ <span>시스템 선택</span></button></div><div class="sidebar-footer">ADMIN PORTAL</div></aside>
+<div class="app-content">
+<header class="mobile-topbar"><div class="mobile-brand"><span class="brand-symbol">V</span><strong>VAS</strong></div><div class="top-actions"><button type="button" aria-label="알림" class="top-icon">♧</button><button type="button" aria-label="메뉴" class="top-icon">☰</button><span class="user-dot">A</span></div></header>
+<header class="app-header"><div><h1 id="siteHeading">VAS</h1><p class="sub">대대행정시스템</p></div><span class="header-mark">ADMIN PORTAL</span></header>
+<section id="dashboardPage">
+<div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h2>대대 행정 대시보드</h2><p class="hint">필요한 행정 업무를 선택해 주세요.</p></div><span class="date-chip">VAS PORTAL</span></div>
+<div class="dashboard-grid">
+<button class="dash-card primary-card" type="button" onclick="tab('report')"><span class="dash-icon">▤</span><span class="dash-title">본부보고</span><span class="dash-desc">각종 보고서 자동 작성 및 복사</span><span class="dash-arrow">→</span></button>
+<button class="dash-card" type="button" onclick="tab('roster')"><span class="dash-icon">⇄</span><span class="dash-title">전출입 관리</span><span class="dash-desc">인원 변동 자료 정리 및 변환</span><span class="dash-arrow">→</span></button>
+</div>
+<div class="dashboard-lower"><div class="dash-info"><p class="eyebrow">QUICK ACCESS</p><h3>빠른 업무 시작</h3><p>보고 내용을 붙여넣고 자동으로 정리해 보세요.</p><button type="button" onclick="tab('report')">본부보고 열기 <span>→</span></button></div><div class="dash-info pale"><p class="eyebrow">WORKSPACE</p><h3>전출입 워크스페이스</h3><p>중대별 인원 변동을 스프레드시트 형식으로 변환합니다.</p><button type="button" onclick="tab('roster')">전출입 관리 열기 <span>→</span></button></div></div>
+</section>
+<div class="tabs"><button id="homeTab" class="secondary" type="button" onclick="tab('home')"><span>⌂</span><small>홈</small></button><button id="reportTab" type="button" onclick="tab('report')"><span>▤</span><small>본부보고</small></button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')"><span>⇄</span><small>전출입</small></button><button id="systemTab" class="secondary" type="button" onclick="backToSystems()"><span>◈</span><small>시스템</small></button></div>
+<section id="reportPage" class="hidden">
 <div class="panel"><span class="pill">자동 인식</span><label for="reportRaw">중대 보고 원문 붙여넣기</label><textarea id="reportRaw" placeholder="보고 내용을 그대로 붙여넣으세요. 보고 종류를 따로 선택할 필요가 없습니다."></textarea><div class="status" id="reportStatus">원문을 붙여넣으면 자동으로 분석합니다.</div></div>
 <div class="panel"><label for="reportTitle">본부보고 제목</label><input id="reportTitle" placeholder="보고종류 - 닉네임"><label for="reportBody">본부보고 내용</label><textarea id="reportBody" class="output" placeholder="분석된 본부보고가 여기에 표시됩니다."></textarea><div class="actions"><button id="makeReport" type="button">본부보고 생성</button><button id="copyReport" class="secondary" type="button">제목 및 내용 복사</button></div><p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부하세요.</p></div>
 </section>
@@ -150,8 +175,9 @@ $("backToSystems").addEventListener("click",()=>showEntryPanel("systemPanel"));
 
 document.title="VAS | 대대행정시스템";
 const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
-function tab(which){const r=which==="report";$("reportPage").classList.toggle("hidden",!r);$("rosterPage").classList.toggle("hidden",r);$("reportTab").classList.toggle("secondary",!r);$("rosterTab").classList.toggle("secondary",r);$("sideReport").classList.toggle("active",r);$("sideRoster").classList.toggle("active",!r)}
-$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));$("sideReport").addEventListener("click",()=>tab("report"));$("sideRoster").addEventListener("click",()=>tab("roster"));
+function tab(which){const home=which==="home",report=which==="report",roster=which==="roster";$("dashboardPage").classList.toggle("hidden",!home);$("reportPage").classList.toggle("hidden",!report);$("rosterPage").classList.toggle("hidden",!roster);["homeTab","reportTab","rosterTab"].forEach((id,i)=>$(id).classList.toggle("selected",[home,report,roster][i]));$("sideHome").classList.toggle("active",home);$("sideReport").classList.toggle("active",report);$("sideRoster").classList.toggle("active",roster);}
+function backToSystems(){$("entryGate").classList.remove("hidden");showEntryPanel("systemPanel");$("appShell").classList.add("hidden");}
+$("homeTab").addEventListener("click",()=>tab("home"));$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));$("sideHome").addEventListener("click",()=>tab("home"));$("sideReport").addEventListener("click",()=>tab("report"));$("sideRoster").addEventListener("click",()=>tab("roster"));
 function clean(s){return s.replace(/<@&\d+>/g,"").trim()}
 function getLine(raw,labels){for(const line of raw.split(/\r?\n/)){const m=line.match(/^\s*([^:：]+)\s*[:：]\s*(.*)$/);if(m&&labels.some(x=>m[1].trim().includes(x)))return clean(m[2]);}return ""}
 function detectReport(raw){
