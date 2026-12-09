@@ -274,16 +274,20 @@ function parseRoster(){
   if(idx<0)return [];
   let body=lines[idx].replace(/^.*?[:：]/,"").trim();
   body=body.replace(/<@&\d+>/g,"").replace(/<@!?\d+>/g,"").trim();
-  const bracket=body.match(/\d+\s*\[([\s\S]*?)\]/);
-  if(bracket)body=bracket[1];
-  else body=body.replace(/^\d+\s*/,"").replace(/^\(/,"").replace(/\)$/,"");
+  const bracket=body.match(/\d+\s*\[([\s\S]*?)\](.*)$/);
+  let trailingStatus="";
+  if(bracket){
+   body=bracket[1];
+   const tail=bracket[2].trim().match(/^[-–—]\s*(.+)$/);
+   if(tail)trailingStatus=tail[1].trim();
+  }else body=body.replace(/^\d+\s*/,"").replace(/^\(/,"").replace(/\)$/,"");
   const found=[];
   for(const part0 of body.split(",")){
    const part=part0.trim().replace(/^\[/,"").replace(/\]$/,"").trim();
    if(!part)continue;
    const m=part.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
    if(!m)continue;
-   let before=m[1].trim(),status=label==="전입"?"전입":"퇴출",name=before;
+   let before=m[1].trim(),status=trailingStatus||(label==="전입"?"전입":"퇴출"),name=before;
    const dash=before.match(/^(.+?)\s*[-–—]\s*(.+)$/);
    if(dash){status=dash[1].trim();name=dash[2].trim();}
    if(name&&m[2].trim())found.push({name,rank:m[2].trim(),status});
