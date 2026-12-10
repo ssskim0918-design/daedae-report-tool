@@ -228,7 +228,7 @@ $("demoLogin").addEventListener("click",()=>{
   $("loginMessage").textContent="";
   showEntryPanel("systemPanel");
 });
-$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");});
+$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");updateDesktopPESSummary();});
 $("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
 $("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
 
