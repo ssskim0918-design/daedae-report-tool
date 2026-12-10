@@ -257,7 +257,20 @@ $("demoLogin").addEventListener("click",()=>{
   $("loginMessage").textContent="";
   showEntryPanel("systemPanel");
 });
-$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");tab("home");updateDesktopPESSummary();window.scrollTo(0,0);});
+$("openVAS").addEventListener("click",()=>{
+  const entry=$("entryGate"),app=$("appShell"),home=$("dashboardPage"),report=$("reportPage"),roster=$("rosterPage"),pc=$("desktopDashboard");
+  entry.classList.add("hidden");app.classList.remove("hidden");
+  app.style.setProperty("display","flex","important");
+  report.classList.add("hidden");roster.classList.add("hidden");
+  report.style.setProperty("display","none","important");roster.style.setProperty("display","none","important");
+  const desktop=document.body.classList.contains("force-desktop")||window.matchMedia("(min-width: 900px)").matches;
+  if(desktop){home.classList.add("hidden");home.style.setProperty("display","none","important");pc.style.setProperty("display","block","important");}
+  else{home.classList.remove("hidden");home.style.setProperty("display","block","important");pc.style.setProperty("display","none","important");}
+  document.querySelectorAll("#appShell .tabs button").forEach(b=>b.classList.remove("selected"));
+  $("homeTab").classList.add("selected");$("sideHome").classList.add("active");
+  $("sideReport").classList.remove("active");$("sideRoster").classList.remove("active");
+  updateDesktopPESSummary();window.scrollTo(0,0);
+});
 $("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
 $("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
 
