@@ -133,6 +133,22 @@
 }
 body.force-desktop #dashboardPage{display:none!important}
 body.force-desktop #desktopDashboard{display:block!important}
+
+/* FINAL PAGE STATE FIX v30 */
+#dashboardPage.hidden{display:none!important}
+#desktopDashboard.hidden{display:none!important}
+#reportPage.hidden,#rosterPage.hidden{display:none!important}
+#appShell.hidden{display:none!important}
+@media(max-width:899px){
+  #dashboardPage:not(.hidden){display:block!important}
+  #desktopDashboard{display:none!important}
+}
+@media(min-width:900px){
+  #dashboardPage{display:none!important}
+  #desktopDashboard:not(.hidden){display:block!important}
+}
+body.force-desktop #dashboardPage{display:none!important}
+body.force-desktop #desktopDashboard:not(.hidden){display:block!important}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
@@ -241,7 +257,7 @@ $("demoLogin").addEventListener("click",()=>{
   $("loginMessage").textContent="";
   showEntryPanel("systemPanel");
 });
-$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");updateDesktopPESSummary();});
+$("openVAS").addEventListener("click",()=>{$("entryGate").classList.add("hidden");$("appShell").classList.remove("hidden");tab("home");updateDesktopPESSummary();window.scrollTo(0,0);});
 $("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
 $("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
 
