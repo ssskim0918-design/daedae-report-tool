@@ -157,6 +157,48 @@ body.force-mobile .tabs button{flex:1;min-width:0}
 body.force-mobile .dashboard-grid{grid-template-columns:1fr!important}
 body.force-mobile .dashboard-lower{grid-template-columns:1fr!important}
 body.force-mobile .panel{min-width:0!important}
+
+/* MOBILE BOTTOM NAV POSITION FIX */
+@media(max-width:899px){
+  body.force-mobile #appShell{display:block!important;min-height:100vh!important;height:auto!important}
+  body.force-mobile #appShell .app-content{display:block!important;min-height:100vh!important;height:auto!important;padding:20px 13px calc(112px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+  body.force-mobile #appShell .tabs{
+    position:fixed!important;
+    top:auto!important;
+    bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    left:12px!important;
+    right:12px!important;
+    width:auto!important;
+    height:66px!important;
+    min-height:66px!important;
+    margin:0!important;
+    padding:7px 8px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-around!important;
+    background:#fff!important;
+    border:1px solid #e6eaf0!important;
+    border-radius:18px!important;
+    box-shadow:0 8px 28px #1720331a!important;
+    z-index:9999!important;
+  }
+  body.force-mobile #appShell .tabs button{
+    position:static!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    height:50px!important;
+    min-height:50px!important;
+    margin:0!important;
+    padding:6px 4px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-direction:column!important;
+  }
+  body.force-mobile #appShell .tabs button span{font-size:20px!important}
+  body.force-mobile #appShell .tabs button small{font-size:10px!important}
+}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
