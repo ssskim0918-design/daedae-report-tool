@@ -103,24 +103,7 @@
 }
 @media(max-width:480px){.welcome-row h2{font-size:21px}.date-chip{font-size:9px;padding:7px 8px}.dash-card{min-height:158px;padding:14px 12px}.dash-icon{width:32px;height:32px;margin-bottom:15px}.dash-title{font-size:14px}.dash-desc{font-size:10px}.dashboard-lower{margin-top:12px}.dash-info{padding:16px}}
 
-/* Force compact layout on touch devices, including Safari desktop-site viewport */
-@media (hover:none) and (pointer:coarse){
-  #appShell{display:block!important;min-height:100vh!important;width:100%!important;overflow-x:hidden!important}
-  #appShell .desktop-sidebar{display:none!important}
-  #appShell .app-content{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:18px 14px 104px!important;overflow:visible!important}
-  #appShell .mobile-topbar{display:flex!important}
-  #appShell .app-header{display:none!important}
-  #appShell .welcome-row{display:flex!important}
-  #appShell .dashboard-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-  #appShell .dashboard-lower{display:grid!important;grid-template-columns:1fr!important}
-  #appShell #reportPage,#appShell #rosterPage{display:block!important}
-  #appShell #reportPage.hidden,#appShell #rosterPage.hidden,#appShell #dashboardPage.hidden{display:none!important}
-  #appShell #reportPage>.panel,#appShell #rosterPage>.panel{width:100%!important;margin:12px 0!important}
-  #appShell .tabs{display:flex!important;position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;height:auto!important;min-height:66px!important;margin:0!important;padding:7px!important;z-index:50!important;flex-direction:row!important;align-items:stretch!important;background:#fff!important;border:1px solid #e6eaf0!important;border-radius:18px!important;box-shadow:0 8px 28px #1720331a!important}
-  #appShell .tabs button{display:flex!important;flex:1 1 0!important;width:auto!important;height:52px!important;min-height:52px!important;max-height:52px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;padding:5px 4px!important;margin:0!important;border-radius:12px!important;font-size:12px!important}
-  #appShell .tabs button span{font-size:19px!important;line-height:1!important}
-  #appShell .tabs button small{font-size:9px!important}
-}
+/* Responsive mode follows viewport width, allowing Safari desktop-site requests to show the desktop layout. */
 
 /* PES evaluation workspace */
 .pes-shell{width:100%;min-height:100vh;padding:26px clamp(14px,3vw,42px) 50px;background:#f3f5f9;color:#202938}
