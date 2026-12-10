@@ -142,6 +142,21 @@
 body.force-desktop #dashboardPage{display:none!important}
 body.force-desktop #desktopDashboard{display:block!important}
 body.force-desktop #appShell:not(.hidden){min-width:1100px!important}
+
+/* PHONE ONLY LAYOUT */
+body.force-mobile{background:#eef1f5!important}
+body.force-mobile #appShell:not(.hidden){display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:100vh!important}
+body.force-mobile .desktop-sidebar{display:none!important}
+body.force-mobile #appShell .app-content{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:20px 13px 100px!important;background:#f3f5f9!important}
+body.force-mobile #dashboardPage:not(.hidden){display:block!important}
+body.force-mobile #desktopDashboard{display:none!important}
+body.force-mobile #reportPage.hidden,body.force-mobile #rosterPage.hidden{display:none!important}
+body.force-mobile .mobile-topbar{display:flex!important}
+body.force-mobile .tabs{display:flex!important;position:sticky;bottom:0;z-index:20;width:100%;max-width:none!important;margin:20px 0 0!important}
+body.force-mobile .tabs button{flex:1;min-width:0}
+body.force-mobile .dashboard-grid{grid-template-columns:1fr!important}
+body.force-mobile .dashboard-lower{grid-template-columns:1fr!important}
+body.force-mobile .panel{min-width:0!important}
 </style></head><body>
 <section id="entryGate" class="entry-wrap">
   <div id="loginPanel" class="entry-card">
@@ -251,18 +266,19 @@ $("demoLogin").addEventListener("click",()=>{
   showEntryPanel("systemPanel");
 });
 $("openVAS").addEventListener("click",()=>{
-  const entry=$("entryGate"),app=$("appShell"),home=$("dashboardPage"),report=$("reportPage"),roster=$("rosterPage"),pc=$("desktopDashboard");
-  entry.classList.add("hidden");app.classList.remove("hidden");
+  const entry=$("entryGate"),app=$("appShell");
+  document.body.classList.add("force-mobile");
+  entry.classList.add("hidden");
+  app.classList.remove("hidden");
   app.style.setProperty("display","flex","important");
-  report.classList.add("hidden");roster.classList.add("hidden");
-  report.style.setProperty("display","none","important");roster.style.setProperty("display","none","important");
-  const desktop=document.body.classList.contains("force-desktop")||window.matchMedia("(min-width: 900px)").matches;
-  if(desktop){home.classList.add("hidden");home.style.setProperty("display","none","important");pc.style.setProperty("display","block","important");}
-  else{home.classList.remove("hidden");home.style.setProperty("display","block","important");pc.style.setProperty("display","none","important");}
-  document.querySelectorAll("#appShell .tabs button").forEach(b=>b.classList.remove("selected"));
-  $("homeTab").classList.add("selected");$("sideHome").classList.add("active");
-  $("sideReport").classList.remove("active");$("sideRoster").classList.remove("active");
-  updateDesktopPESSummary();window.scrollTo(0,0);
+  $("dashboardPage").classList.remove("hidden");
+  $("desktopDashboard").style.setProperty("display","none","important");
+  $("reportPage").classList.add("hidden");
+  $("rosterPage").classList.add("hidden");
+  $("homeTab").classList.add("selected");
+  $("reportTab").classList.remove("selected");
+  $("rosterTab").classList.remove("selected");
+  window.scrollTo(0,0);
 });
 $("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
 $("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
