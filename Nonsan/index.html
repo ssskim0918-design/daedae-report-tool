@@ -1,0 +1,325 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7fa"><title>논산 행정기록시스템</title><style>html,body{margin:0;min-height:100%;background:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Malgun Gothic",sans-serif}#ntc-hr-app{min-height:100vh}.ntc-hr-back-pes{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:9px 13px;border:1px solid #dce3ea;border-radius:10px;background:#fff;color:#53667c;font-size:12px;font-weight:750;white-space:nowrap}@media(max-width:650px){.ntc-hr-back-pes{font-size:11px;padding:8px 10px}}</style><style id="v117-nonsan-hr-style">
+/* Independent Nonsan work surface, using the existing portal's monochrome visual language. */
+#ntc-hr-app[hidden],#ntc-hr-app [hidden],#login-overlay:not(.v117-authorized) #v117-guard-access{display:none!important}
+#ntc-hr-app{position:fixed;inset:0;z-index:2147482920;background:linear-gradient(110deg,#f0f0ee 0%,#f6f6f4 54%,#fbfbfa 100%);color:#14171a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:auto;overscroll-behavior:contain;}
+#ntc-hr-app *{box-sizing:border-box}
+#ntc-hr-app button,#ntc-hr-app input,#ntc-hr-app select,#ntc-hr-app textarea{font-family:inherit}
+#ntc-hr-app button{cursor:pointer}
+#ntc-hr-app button:focus-visible,#ntc-hr-app input:focus-visible,#ntc-hr-app select:focus-visible,#ntc-hr-app textarea:focus-visible{outline:3px solid #7896b5;outline-offset:2px}
+#ntc-hr-app .ntc-hr-wrap{max-width:1590px;margin:auto;padding:24px clamp(18px,3.1vw,47px) 70px}
+#ntc-hr-app .ntc-hr-top{display:flex;align-items:center;gap:18px;justify-content:space-between;min-height:56px}
+#ntc-hr-app .ntc-hr-brand{display:flex;align-items:center;gap:11px;min-width:0}
+#ntc-hr-app .ntc-hr-logo{width:39px;height:39px;border-radius:12px;background:#141617;color:#fff;display:grid;place-items:center;font-size:23px;font-weight:900}
+#ntc-hr-app .ntc-hr-brand strong{display:block;font-size:17px;font-weight:850;letter-spacing:-.45px}
+#ntc-hr-app .ntc-hr-brand small{display:block;font-size:11px;color:#7b8288;margin-top:2px}
+#ntc-hr-app .ntc-hr-menu{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;border:1px solid #e4e5e5}
+#ntc-hr-app .ntc-hr-menu button{background:transparent;border:0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:750;color:#64696d}
+#ntc-hr-app .ntc-hr-menu button[aria-current="page"]{background:#121315;color:white}
+#ntc-hr-app .ntc-hr-account{display:flex;gap:9px;align-items:center}
+#ntc-hr-app .ntc-hr-user{font-size:12px;font-weight:760;color:#535b60;max-width:155px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#ntc-hr-app .ntc-hr-outline{background:rgba(255,255,255,.8);color:#292f33;border:1px solid #b8bdc0;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:780}
+#ntc-hr-app .ntc-hr-solid{background:#151617;color:white;border:1px solid #151617;border-radius:999px;padding:11px 17px;font-size:12px;font-weight:790}
+#ntc-hr-app .ntc-hr-danger{background:#fff5f3;color:#aa3b36;border:1px solid #f0cfcc;border-radius:999px;padding:11px 17px;font-size:12px;font-weight:770}
+#ntc-hr-app .ntc-hr-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:42px 0 24px}
+#ntc-hr-app h1{margin:0 0 7px;font-weight:860;font-size:clamp(28px,3.1vw,37px);letter-spacing:-1.4px}
+#ntc-hr-app .ntc-hr-intro{font-size:13px;color:#767b80;line-height:1.6;margin:0}
+#ntc-hr-app .ntc-hr-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#ntc-hr-app .ntc-hr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+#ntc-hr-app .ntc-hr-stat{background:#fff;border:1px solid #e7e7e7;border-radius:20px;padding:21px 23px;min-height:117px;box-shadow:0 7px 20px #24242405}
+#ntc-hr-app .ntc-hr-stat small{font-size:12px;color:#72777c;font-weight:660}
+#ntc-hr-app .ntc-hr-stat strong{display:block;font-size:28px;font-weight:860;margin-top:11px;letter-spacing:-.7px}
+#ntc-hr-app .ntc-hr-stat .ntc-hr-stat-note{font-size:12px;color:#8e9398;font-weight:550;margin-left:4px}
+#ntc-hr-app .ntc-hr-card{background:#fff;border:1px solid #e2e4e5;border-radius:22px;overflow:hidden;box-shadow:0 6px 24px #12121207}
+#ntc-hr-app .ntc-hr-card-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 23px 17px}
+#ntc-hr-app .ntc-hr-card-head h2{font-size:17px;letter-spacing:-.5px;margin:0;font-weight:820}
+#ntc-hr-app .ntc-hr-card-head p{margin:5px 0 0;font-size:12px;color:#80868a}
+#ntc-hr-app .ntc-hr-filters{display:flex;align-items:center;gap:9px;padding:0 22px 19px;flex-wrap:wrap}
+#ntc-hr-app .ntc-hr-filters input,#ntc-hr-app .ntc-hr-filters select{height:41px;border-radius:12px;border:1px solid #d8dcdf;background:#f9fafb;color:#30363a;padding:0 13px;font-size:12px;outline:none;min-width:0}
+#ntc-hr-app .ntc-hr-filters input{flex:1;min-width:190px}
+#ntc-hr-app .ntc-hr-filters select{min-width:130px}
+#ntc-hr-app .ntc-hr-table-wrap{overflow:auto;border-top:1px solid #e8eaec}
+#ntc-hr-app table{border-collapse:separate;border-spacing:0;min-width:1120px;width:100%;font-size:13px}
+#ntc-hr-app th{position:sticky;top:0;background:#f5f6f6;color:#555a60;text-align:center;font-weight:800;font-size:12px;white-space:nowrap;padding:16px 12px;border-bottom:1px solid #dbe0e4}
+#ntc-hr-app td{text-align:center;border-bottom:1px solid #edf0f1;padding:13px 12px;vertical-align:middle;color:#272c2f;line-height:1.45}
+#ntc-hr-app tbody tr:nth-child(even) td{background:#fafbfb}
+#ntc-hr-app tbody tr:hover td{background:#f3f6f7}
+#ntc-hr-app tbody tr:last-child td{border-bottom:none}
+#ntc-hr-app .ntc-hr-title-cell{text-align:left;font-weight:650}
+#ntc-hr-app .ntc-hr-note-cell{text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ntc-hr-app .ntc-hr-label{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:9px;font-size:11px;font-weight:790;border:1px solid transparent;white-space:nowrap}
+#ntc-hr-app .ntc-hr-label[data-kind="부임"]{background:#e7f5ec;color:#198258;border-color:#afe5ca}
+#ntc-hr-app .ntc-hr-label[data-kind="진급"]{background:#f1e9ff;color:#713bcc;border-color:#d6c3fe}
+#ntc-hr-app .ntc-hr-label[data-kind="지원"]{background:#ddfbfa;color:#14959e;border-color:#9ee9e6}
+#ntc-hr-app .ntc-hr-label[data-kind="전입"]{background:#e5f0ff;color:#286dcc;border-color:#adceff}
+#ntc-hr-app .ntc-hr-label[data-kind="퇴출"]{background:#fff0ef;color:#c94b51;border-color:#ffc8ce}
+#ntc-hr-app .ntc-hr-label[data-kind="전역"]{background:#f0f2f4;color:#687581;border-color:#d0d6da}
+#ntc-hr-app .ntc-hr-label[data-kind="기타"]{background:#eef0f0;color:#5c6366;border-color:#d8dcdd}
+#ntc-hr-app .ntc-hr-doc{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:6px 11px;background:#187f55;border-radius:8px;border:0;color:white;font-size:11px;font-weight:800;white-space:nowrap}
+#ntc-hr-app .ntc-hr-manage{background:#345988;border:0;border-radius:8px;color:white;font-weight:800;font-size:11px;padding:7px 12px}
+#ntc-hr-app .ntc-hr-no-doc{color:#a1a6aa}
+#ntc-hr-app .ntc-hr-empty{padding:62px 15px!important;text-align:center;color:#7d858a;line-height:1.8}
+#ntc-hr-app .ntc-hr-empty strong{display:block;color:#2d3338;font-size:16px;margin:0 0 8px}
+#ntc-hr-app .ntc-hr-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;color:#7c8288;font-size:11px;border-top:1px solid #eceff0}
+#ntc-hr-app .ntc-hr-subtle{font-size:11px;color:#8b9297;line-height:1.6;margin-top:19px}
+#ntc-hr-app .ntc-hr-modal-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(14,22,28,.38);padding:18px;animation:ntcHrShade .2s both}
+#ntc-hr-app .ntc-hr-modal{background:#fff;border:1px solid #e2e5e7;border-radius:24px;box-shadow:0 28px 80px #0003;width:min(100%,640px);max-height:min(91vh,870px);overflow:auto;padding:27px 30px;animation:ntcHrRise .24s cubic-bezier(.22,.8,.28,1) both}
+#ntc-hr-app .ntc-hr-modal h2{margin:0;font-size:21px;letter-spacing:-.6px}
+#ntc-hr-app .ntc-hr-modal p{font-size:12px;color:#7c8288;line-height:1.6;margin:8px 0 20px}
+#ntc-hr-app .ntc-hr-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ntc-hr-app .ntc-hr-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+#ntc-hr-app .ntc-hr-field.wide{grid-column:1/-1}
+#ntc-hr-app .ntc-hr-field label{font-size:12px;font-weight:750;color:#424a50}
+#ntc-hr-app .ntc-hr-field input,#ntc-hr-app .ntc-hr-field select,#ntc-hr-app .ntc-hr-field textarea{background:#fbfcfd;border:1px solid #d8dde1;border-radius:11px;padding:10px 12px;font-size:13px;color:#282e33;outline:none;width:100%;min-width:0}
+#ntc-hr-app .ntc-hr-field input,#ntc-hr-app .ntc-hr-field select{height:42px}
+#ntc-hr-app .ntc-hr-field textarea{min-height:74px;resize:vertical}
+#ntc-hr-app .ntc-hr-file-hint{font-size:11px;color:#858c92;line-height:1.5}
+#ntc-hr-app .ntc-hr-modal-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:23px;padding-top:18px;border-top:1px solid #edf0f1}
+#ntc-hr-app .ntc-hr-modal-actions .ntc-hr-danger{margin-right:auto}
+#ntc-hr-app .ntc-hr-toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,8px);background:#192024;color:white;border-radius:999px;padding:12px 18px;font-size:12px;font-weight:660;box-shadow:0 14px 26px #0002;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:normal;max-width:90vw;text-align:center}
+#ntc-hr-app .ntc-hr-toast.show{opacity:1;transform:translate(-50%,0)}
+#ntc-hr-app .ntc-hr-view[hidden]{display:none!important}
+@keyframes ntcHrRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ntcHrShade{from{opacity:0}to{opacity:1}}
+#login-overlay.v117-authorized #portal-signin-fields,#login-overlay.v117-authorized #v20-signup{display:none!important}
+#login-overlay #v117-guard-access{margin:0 auto;width:min(100%,460px);text-align:center;padding:18px 15px 9px;animation:ntcHrRise .24s both}
+#login-overlay #v117-guard-access .v117-guard-check{width:56px;height:56px;margin:0 auto 13px;border-radius:50%;background:#e8f3eb;color:#207348;display:grid;place-items:center;font-size:27px;font-weight:870}
+#login-overlay #v117-guard-access strong{display:block;font-size:18px;font-weight:820;color:#182028;margin:0 0 7px}
+#login-overlay #v117-guard-access p{font-size:12px;line-height:1.6;color:#69737e;margin:0 0 24px}
+#login-overlay #v117-guard-access button{width:100%;padding:15px;background:#111518;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:830}
+@media(max-width:820px){#ntc-hr-app .ntc-hr-top{flex-wrap:wrap}#ntc-hr-app .ntc-hr-menu{order:3;width:100%;justify-content:center}#ntc-hr-app .ntc-hr-heading{margin-top:26px;align-items:flex-start;flex-direction:column}#ntc-hr-app .ntc-hr-stats{gap:8px}#ntc-hr-app .ntc-hr-stat{padding:16px;min-height:100px}#ntc-hr-app .ntc-hr-stat strong{font-size:23px}}
+@media(max-width:550px){#ntc-hr-app .ntc-hr-wrap{padding:16px 13px 35px}#ntc-hr-app .ntc-hr-brand strong{font-size:14px}#ntc-hr-app .ntc-hr-account{margin-left:auto}#ntc-hr-app .ntc-hr-user{display:none}#ntc-hr-app .ntc-hr-stats{grid-template-columns:1fr 1fr}#ntc-hr-app .ntc-hr-stat:nth-child(3){grid-column:1/-1}#ntc-hr-app .ntc-hr-filters{padding:0 12px 14px}#ntc-hr-app .ntc-hr-filters input{width:100%;min-width:100%}#ntc-hr-app .ntc-hr-card-head{padding:17px 12px 14px}#ntc-hr-app .ntc-hr-fields{grid-template-columns:1fr}#ntc-hr-app .ntc-hr-field.wide{grid-column:1}#ntc-hr-app .ntc-hr-modal{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){#ntc-hr-app *{animation:none!important;transition:none!important}}
+</style>
+<style id="v118-nonsan-hr-improvements">
+/* V118: centered distinct emblem */
+#ntc-hr-app .ntc-hr-logo{display:flex!important;align-items:center!important;justify-content:center!important;padding:0;flex:none;line-height:0}
+#ntc-hr-app .ntc-hr-logo svg{width:22px;height:22px;display:block;flex:none}
+/* Animated segmented menu */
+#ntc-hr-app .ntc-hr-menu{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate;min-width:226px;gap:0}
+#ntc-hr-app .ntc-hr-menu:before{content:"";position:absolute;z-index:0;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/2);background:#121315;border-radius:999px;transform:translateX(0);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 8px #0000001a}
+#ntc-hr-app .ntc-hr-menu.is-backups:before{transform:translateX(100%)}
+#ntc-hr-app .ntc-hr-menu button,#ntc-hr-app .ntc-hr-menu button[aria-current="page"]{position:relative;z-index:1;background:transparent!important;min-width:105px;transition:color .25s ease;color:#64696d}
+#ntc-hr-app .ntc-hr-menu button[aria-current="page"]{color:#fff}
+#ntc-hr-app .ntc-hr-view:not([hidden]){animation:ntcV118View .28s both}
+@keyframes ntcV118View{from{opacity:.48;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+/* Record rows appear in table order; year headings divide years like ranks on a roster. */
+#ntc-hr-app .ntc-hr-person-row.ntc-hr-stagger{animation:ntcV118Row .37s cubic-bezier(.2,.8,.25,1) backwards}
+@keyframes ntcV118Row{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+#ntc-hr-app tbody tr.ntc-hr-year-row td,#ntc-hr-app tbody tr.ntc-hr-year-row:nth-child(even) td,#ntc-hr-app tbody tr.ntc-hr-year-row:hover td{background:#e9ebeb!important;border-top:1px solid #d5dada;border-bottom:1px solid #d5dada;text-align:left;padding:12px 19px}
+#ntc-hr-app .ntc-hr-year-name{font-size:13px;font-weight:850;letter-spacing:-.2px}
+#ntc-hr-app .ntc-hr-year-count{font-size:11px;color:#757e80;margin-left:12px;font-weight:660}
+/* No colorful category badges: monochrome, stronger text. */
+#ntc-hr-app .ntc-hr-label,#ntc-hr-app .ntc-hr-label[data-kind]{border:0!important;background:transparent!important;color:#283035!important;padding:3px 4px!important;border-radius:0!important;font-size:12px!important;font-weight:740}
+/* Document links */
+#ntc-hr-app .ntc-hr-doc{background:#171b20;color:#fff;border-radius:999px;padding:7px 14px;transition:transform .16s,background .16s}
+#ntc-hr-app .ntc-hr-doc:hover{background:#384049;transform:translateY(-1px)}
+#ntc-hr-app .ntc-hr-reference-card{margin-top:16px}
+#ntc-hr-app .ntc-hr-reference-card .ntc-hr-card-head{align-items:center;gap:16px;flex-wrap:wrap}
+#ntc-hr-app .ntc-hr-doc-link{display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;background:#171b20;color:#fff;border-radius:999px;padding:11px 17px;font-size:12px;font-weight:780;white-space:nowrap}
+#ntc-hr-app .ntc-hr-doc-link:hover{background:#384049}
+/* Switch directly from the guard portal */
+#v49-head #v118-guard-switch{border:1px solid #c1c5c6!important;border-radius:999px!important;background:#fff!important;color:#282c30!important;padding:9px 13px!important;font-size:12px!important;font-weight:750!important;white-space:nowrap;order:0}
+#v49-head #v118-guard-switch:hover{background:#f0f1f2!important}
+@media(max-width:780px){#v49-head #v118-guard-switch{padding:8px 10px!important;font-size:11px!important}#ntc-hr-app .ntc-hr-menu{min-width:unset}}
+@media(prefers-reduced-motion:reduce){#ntc-hr-app .ntc-hr-menu:before,#ntc-hr-app .ntc-hr-person-row.ntc-hr-stagger,#ntc-hr-app .ntc-hr-view:not([hidden]){animation:none!important;transition:none!important}}
+</style>
+<style id="v119-nonsan-features">
+#ntc-hr-app .ntc119-notice-anchor{position:relative;display:flex;align-items:center}
+#ntc-hr-app .ntc119-bell{height:40px;width:40px;border-radius:50%;border:1px solid #e1e4e5;background:#fff;color:#17191a;display:grid;place-items:center;box-shadow:0 2px 10px #0000000c;position:relative;padding:0}
+#ntc-hr-app .ntc119-bell #ntc119-bell-dot:not([hidden]){position:absolute;right:7px;top:7px;width:7px;height:7px;background:#d75b45;border:2px solid white;border-radius:100%}
+#ntc-hr-app .ntc119-notice-panel{position:absolute;top:calc(100% + 13px);right:-10px;width:min(420px,calc(100vw - 28px));background:#fff;border:1px solid #e0e3e4;border-radius:23px;box-shadow:0 22px 55px #00000026;z-index:150;overflow:hidden;transform-origin:90% 0%;animation:ntc119PanelIn .26s cubic-bezier(.2,.8,.2,1)}
+#ntc-hr-app .ntc119-notice-panel.ntc119-leaving{animation:ntc119PanelOut .2s ease forwards;pointer-events:none}
+@keyframes ntc119PanelIn{from{opacity:0;transform:translateY(-11px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ntc119PanelOut{to{opacity:0;transform:translateY(-8px) scale(.97)}}
+#ntc-hr-app .ntc119-notice-tabs{display:flex;margin:16px;background:#edeff0;padding:5px;border-radius:999px;gap:4px}
+#ntc-hr-app .ntc119-notice-tabs button{border:0;border-radius:999px;background:transparent;flex:1;padding:10px 8px;color:#6a7074;font-weight:800;font-size:13px}
+#ntc-hr-app .ntc119-notice-tabs button.active{background:#fff;color:#17191b;box-shadow:0 1px 4px #00000008}
+#ntc-hr-app .ntc119-notice-list{max-height:min(370px,55vh);overflow-y:auto}
+#ntc-hr-app .ntc119-notice-item{display:flex;align-items:flex-start;gap:13px;border-top:1px solid #ebedef;padding:15px 18px}
+#ntc-hr-app .ntc119-notice-icon{background:#f1f2f2;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;flex:none;color:#1c2327;font-size:18px}
+#ntc-hr-app .ntc119-notice-text strong{font-size:13px;display:block;margin:1px 0 5px}
+#ntc-hr-app .ntc119-notice-text small{font-size:11px;color:#85898e;line-height:1.5}
+#ntc-hr-app .ntc119-notice-foot{border-top:1px solid #e5e8ea;display:grid;grid-template-columns:1fr 1fr}
+#ntc-hr-app .ntc119-notice-foot button{padding:15px 5px;background:#fff;border:0;font-weight:800;font-size:12px;color:#272e31}
+#ntc-hr-app .ntc119-notice-foot button+button{border-left:1px solid #e5e8ea}
+#ntc-hr-app .ntc119-inquiry{padding:10px 18px 18px}
+#ntc-hr-app .ntc119-inquiry p{font-size:12px;color:#6b7378;line-height:1.5;margin:5px 0 12px}
+#ntc-hr-app .ntc119-inquiry textarea{border:1px solid #d6dadd;width:100%;min-height:95px;border-radius:12px;padding:11px;resize:vertical}
+#ntc-hr-app .ntc119-inquiry button{margin-top:10px;float:right;background:#171a1c;border:none;border-radius:10px;color:white;padding:9px 15px}
+#ntc-hr-app .ntc119-inquiry:after{content:'';display:table;clear:both}
+#ntc-hr-app .ntc119-config-card,#ntc-hr-app .ntc119-manage-card,#ntc-hr-app .ntc119-log-card{margin-top:17px}
+#ntc-hr-app .ntc119-config-body{padding:4px 22px 22px}
+#ntc-hr-app .ntc119-config-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+#ntc-hr-app .ntc119-config-form label{font-size:12px;font-weight:750;display:flex;flex-direction:column;gap:6px;min-width:155px;flex:1}
+#ntc-hr-app .ntc119-config-form input,#ntc-hr-app .ntc119-config-form select,#ntc-hr-app .ntc119-manage-filter input{height:40px;border:1px solid #d7dcde;border-radius:10px;padding:0 12px;background:#fafbfb;font-size:12px;color:#303538;width:100%}
+#ntc-hr-app .ntc119-config-form button{height:40px;flex:none}
+#ntc-hr-app .ntc119-config-list{display:flex;gap:8px;flex-wrap:wrap;max-height:245px;overflow:auto}
+#ntc-hr-app .ntc119-config-chip{display:inline-flex;align-items:center;gap:8px;background:#f2f3f3;border:1px solid #e1e5e6;border-radius:999px;padding:5px 6px 5px 12px;font-size:12px;font-weight:670}
+#ntc-hr-app .ntc119-config-chip button{border:0;color:#8d4242;background:#fff;width:24px;height:24px;border-radius:50%;font-size:17px;display:grid;place-items:center;padding:0}
+#ntc-hr-app .ntc119-manage-filter{padding:0 22px 14px}
+#ntc-hr-app .ntc119-manage-table-wrap{max-height:400px;overflow:auto}
+#ntc-hr-app .ntc119-manage-table-wrap table{min-width:700px}
+#ntc-hr-app .ntc119-manage-table-wrap td{font-size:12px}
+#ntc-hr-app .ntc119-manage-table-wrap button{border:1px solid #d6dbde;border-radius:9px;background:white;padding:7px 12px;font-weight:750;margin:2px}
+#ntc-hr-app .ntc119-manage-table-wrap .ntc119-delete{color:#b84c47;border-color:#f0d0cc}
+#ntc-hr-app .ntc119-log-list{padding:0 22px 20px;max-height:240px;overflow:auto}
+#ntc-hr-app .ntc119-log-entry{font-size:12px;padding:11px 0;border-top:1px solid #eceff0;display:flex;justify-content:space-between;gap:12px}
+#ntc-hr-app .ntc119-log-entry small{color:#858b91;white-space:nowrap}
+#ntc-hr-app .ntc-hr-person-row.ntc-hr-stagger{animation:none!important;transform:none!important}
+#ntc-hr-app .ntc-hr-person-row.ntc-hr-stagger td{animation:ntc119CellIn .37s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--ntc119-delay,0ms)}
+@keyframes ntc119CellIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+#ntc-hr-app .ntc-hr-person-row td{transition:background .15s}
+#ntc-hr-app .ntc-hr-toast{display:flex;align-items:center;gap:13px;justify-content:center;padding:9px 10px 9px 17px;min-height:43px}
+#ntc-hr-app .ntc-hr-toast button{border:none;border-radius:999px;background:#f0f3f4;color:#121619;font-size:11px;font-weight:850;padding:7px 12px;pointer-events:auto}
+#ntc-hr-app .ntc-hr-toast button.ntc119-toast-close{padding:5px 9px;background:transparent;color:#dae1e4;font-size:16px}
+#ntc-hr-app .ntc-hr-toast:not(.show){pointer-events:none}
+@media(max-width:600px){#ntc-hr-app .ntc119-notice-panel{right:-85px}#ntc-hr-app .ntc119-config-form label{flex-basis:100%}#ntc-hr-app .ntc119-notice-panel{width:min(390px,calc(100vw - 22px))}}
+@media(prefers-reduced-motion:reduce){#ntc-hr-app .ntc-hr-person-row.ntc-hr-stagger td,#ntc-hr-app .ntc119-notice-panel{animation:none!important}}
+</style>
+<style id="ntc120-hris-refinements">
+/* HRIS notifications use temporary top-center toasts, not a persistent notification bell. */
+#ntc-hr-app .ntc119-notice-anchor {display:none!important}
+#ntc-hr-app .ntc119-notice-panel {display:none!important}
+#ntc-hr-app .ntc-hr-toast {
+  position:fixed!important; top:22px!important; bottom:auto!important; left:50%!important;
+  width:min(820px,calc(100vw - 34px))!important; max-width:none!important;
+  min-height:88px; padding:15px 25px 18px 20px!important;
+  display:flex;align-items:center;gap:17px;
+  transform:translate(-50%,-18px)!important;
+  background:#15191f!important;color:#fff!important;
+  border:1px solid #2c323a;border-radius:34px!important;
+  box-shadow:0 14px 45px rgba(0,0,0,.24)!important;
+  font-size:17px!important;font-weight:800!important;text-align:left!important;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .28s cubic-bezier(.2,.8,.25,1);
+  white-space:normal!important;z-index:9999!important;overflow:hidden;
+}
+#ntc-hr-app .ntc-hr-toast.show {opacity:1!important; transform:translate(-50%,0)!important;pointer-events:auto!important}
+#ntc-hr-app .ntc120-toast-mark {
+  flex:0 0 47px;width:47px;height:47px;border-radius:50%;
+  background:#009477;color:#fff;display:grid;place-items:center;
+  font-size:25px;font-weight:500;line-height:1;
+}
+#ntc-hr-app .ntc120-toast-mark.is-warning {background:#a05d23}
+#ntc-hr-app .ntc120-toast-message {flex:1;min-width:0;line-height:1.45;word-break:keep-all}
+#ntc-hr-app .ntc120-toast-progress-bg {position:absolute;bottom:3px;left:28px;right:28px;height:3px;border-radius:8px;background:#848c96;opacity:.75;overflow:hidden}
+#ntc-hr-app .ntc120-toast-progress {display:block;width:100%;height:100%;background:#0b9b79;animation:ntc120Progress 7.6s linear both}
+@keyframes ntc120Progress {from{width:100%}to{width:0}}
+#ntc-hr-app #ntc119-undo {border:1px solid #818994;background:#252e34;color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;flex-shrink:0;white-space:nowrap;cursor:pointer}
+#ntc-hr-app #ntc119-undo:hover {background:#3a454e}
+#ntc-hr-app .ntc119-toast-close {height:44px;width:44px;border:0;background:transparent!important;color:#b9c0ca!important;display:grid;place-items:center;font-size:32px!important;line-height:1;font-weight:300;flex-shrink:0;cursor:pointer;padding:0!important}
+#ntc-hr-app .ntc119-toast-close:hover {color:#fff!important}
+/* Keep the record rows white, like the rest of the portal; year dividers remain grey. */
+#ntc-hr-app .ntc-hr-table-wrap tbody tr.ntc-hr-person-row td,
+#ntc-hr-app .ntc-hr-table-wrap tbody tr.ntc-hr-person-row:nth-child(even) td,
+#ntc-hr-app .ntc-hr-table-wrap tbody tr.ntc-hr-person-row:hover td {background:#fff!important}
+#ntc-hr-app .ntc-hr-table-wrap table.ntc120-record-table {min-width:1232px;table-layout:fixed}
+#ntc-hr-app .ntc120-record-table th:nth-child(4),#ntc-hr-app .ntc120-record-table td:nth-child(4) {padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
+#ntc-hr-app .ntc120-record-table th:nth-child(2),#ntc-hr-app .ntc120-record-table td:nth-child(2) {white-space:nowrap}
+/* In registration-option management, identify exactly which assignment a unit belongs to. */
+#ntc-hr-app .ntc120-unit-parent {font-size:11px;font-weight:800;color:#64717b;white-space:nowrap}
+#ntc-hr-app .ntc120-unit-name {font-weight:750;color:#252d32}
+#ntc-hr-app .ntc120-unit-arrow {color:#8c969c;font-size:12px}
+@media(max-width:600px){
+  #ntc-hr-app .ntc-hr-toast {width:calc(100vw - 20px)!important;top:12px!important;padding:13px 13px 18px!important;gap:9px;min-height:72px;border-radius:23px!important;font-size:13px!important}
+  #ntc-hr-app .ntc120-toast-mark {width:34px;height:34px;flex-basis:34px;font-size:18px}
+  #ntc-hr-app #ntc119-undo {padding:8px;font-size:11px}
+  #ntc-hr-app .ntc119-toast-close {width:28px;height:36px;font-size:25px!important}
+  #ntc-hr-app .ntc120-toast-progress-bg {left:16px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){#ntc-hr-app .ntc120-toast-progress{animation:none}#ntc-hr-app .ntc-hr-toast{transition:none}}
+</style></head><body><section id="ntc-hr-app" aria-label="논산 인사행정정보체계">
+  <div class="ntc-hr-wrap">
+    <header class="ntc-hr-top">
+      <div class="ntc-hr-brand"><span class="ntc-hr-logo" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/><path d="M17.5 16.5v2.5m-1.25-1.25h2.5"/></svg></span><span><strong>Nonsan HRIS</strong><small>논산 인사행정정보체계</small></span></div>
+      <nav class="ntc-hr-menu" aria-label="인사행정 메뉴"><button type="button" id="ntc-hr-records-tab" aria-current="page">인사 기록</button><button type="button" id="ntc-hr-backups-tab">데이터 관리</button></nav>
+      <div class="ntc-hr-account"><div class="ntc119-notice-anchor"><button type="button" id="ntc119-bell" class="ntc119-bell" aria-label="알림" aria-expanded="false" title="알림"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="ntc119-bell-dot" hidden></span></button><section id="ntc119-notice-panel" class="ntc119-notice-panel" aria-label="논산 알림 및 문의" hidden><div class="ntc119-notice-tabs"><button type="button" class="active" data-ntc-notice-tab="alerts">알림</button><button type="button" data-ntc-notice-tab="inquiries">문의</button></div><div id="ntc119-notice-list" class="ntc119-notice-list"></div><div id="ntc119-inquiry" class="ntc119-inquiry" hidden><p>개인 메모를 저장할 수 있습니다. 이 내용은 다른 사용자에게 전송되지 않습니다.</p><textarea id="ntc119-inquiry-input" placeholder="문의 또는 메모 내용"></textarea><button type="button" id="ntc119-inquiry-save">메모 저장</button></div><div class="ntc119-notice-foot"><button type="button" id="ntc119-notice-all">알림 전체 보기</button><button type="button" id="ntc119-notice-settings">⚙ 알림 설정</button></div></section></div><span class="ntc-hr-user" id="ntc-hr-user">-</span><button type="button" class="ntc-hr-outline" id="ntc-hr-switch">시스템 선택</button></div>
+    <a class="ntc-hr-back-pes" href="../">PES 포털로 돌아가기</a></header>
+    <div id="ntc-hr-records-view" class="ntc-hr-view">
+      <div class="ntc-hr-heading"><div><h1>인사 기록</h1><p class="ntc-hr-intro">임명·진급·지원·전입·퇴출·전역 사항과 관련 문서를 등록하고 관리합니다.</p></div><div class="ntc-hr-actions"><button type="button" class="ntc-hr-solid" id="ntc-hr-new">＋ 기록 등록</button></div></div>
+      <div class="ntc-hr-stats"><div class="ntc-hr-stat"><small>전체 기록</small><div><strong id="ntc-hr-total">0</strong><span class="ntc-hr-stat-note">건</span></div></div><div class="ntc-hr-stat"><small>올해 기록</small><div><strong id="ntc-hr-this-year">0</strong><span class="ntc-hr-stat-note">건</span></div></div><div class="ntc-hr-stat"><small>연결 문서</small><div><strong id="ntc-hr-files">0</strong><span class="ntc-hr-stat-note">건</span></div></div></div>
+      <section class="ntc-hr-card"><div class="ntc-hr-card-head"><div><h2>인사행정 기록 목록</h2><p>연도별로 구분해 기록을 조회하고 관리합니다.</p></div><span id="ntc-hr-found" class="ntc-hr-user">0건</span></div>
+        <div class="ntc-hr-filters"><input type="search" id="ntc-hr-search" aria-label="인사 기록 검색" placeholder="직책·계급·보직·보고서명·비고 검색"><select id="ntc-hr-year" aria-label="연도 필터"><option value="">모든 연도</option></select><select id="ntc-hr-kind" aria-label="구분 필터"><option value="">모든 구분</option><option>부임</option><option>진급</option><option>지원</option><option>전입</option><option>퇴출</option><option>전역</option><option>기타</option></select><select id="ntc-hr-sort" aria-label="정렬 방식"><option value="desc">최근 날짜순</option><option value="asc">오래된 날짜순</option></select></div>
+        <div class="ntc-hr-table-wrap"><table class="ntc120-record-table"><colgroup><col style="width:82px"><col style="width:140px"><col style="width:90px"><col style="width:98px"><col style="width:87px"><col style="width:125px"><col style="width:136px"><col style="width:218px"><col style="width:168px"><col style="width:88px"></colgroup><thead><tr><th>연도</th><th>일시</th><th>구분</th><th>직책</th><th>계급</th><th>보직</th><th>소속</th><th>보고서명</th><th>비고</th><th>열람</th></tr></thead><tbody id="ntc-hr-rows"><tr><td class="ntc-hr-empty" colspan="10">아직 등록된 인사기록이 없습니다.</td></tr></tbody></table></div>
+        <div class="ntc-hr-foot"><span id="ntc-hr-count">0건 표시</span><span>등록된 자료는 현재 브라우저에 저장됩니다.</span></div>
+      </section><p class="ntc-hr-subtle">개인정보나 민감한 인사문서는 공유 컴퓨터에 저장하지 마세요. 중요한 기록은 데이터 관리에서 JSON으로 별도 백업해 두세요.</p>
+    </div>
+    <div id="ntc-hr-backups-view" class="ntc-hr-view" hidden><div class="ntc-hr-heading"><div><h1>데이터 관리</h1><p class="ntc-hr-intro">논산 인사기록만 독립적으로 백업하고 복원합니다.</p></div></div><section class="ntc-hr-card" style="padding:26px"><div class="ntc-hr-card-head" style="padding:0 0 17px"><div><h2>논산 인사기록 백업·복구</h2><p>JSON은 인사기록·문서 링크·기존 첨부파일을 보존합니다. CSV는 표 정보만 내보냅니다.</p></div></div><div class="ntc-hr-actions"><button class="ntc-hr-solid" type="button" id="ntc-hr-export-json">JSON 전체 백업</button><button class="ntc-hr-outline" type="button" id="ntc-hr-import-json">JSON 복구</button><button class="ntc-hr-outline" type="button" id="ntc-hr-export-csv">CSV 목록 저장</button></div><p class="ntc-hr-subtle">복구하기 전에 현재 자료를 백업하세요. JSON 복구는 논산 기록만 교체하며 수도방위사령부 자료에는 영향을 주지 않습니다.</p></section>
+<section class="ntc-hr-card ntc119-config-card"><div class="ntc-hr-card-head"><div><h2>등록 항목 관리</h2><p>구분·직책·보직·소속을 추가하거나 삭제합니다. 삭제해도 기존 인사기록은 유지됩니다.</p></div></div><div class="ntc119-config-body"><div class="ntc119-config-form"><label>관리 항목<select id="ntc119-config-type"><option value="kinds">구분</option><option value="positions">직책</option><option value="assignments">보직</option><option value="units">소속</option></select></label><label id="ntc119-unit-parent-wrap" hidden>연결할 보직<select id="ntc119-unit-parent"></select></label><label>추가할 이름<input type="text" id="ntc119-config-input" maxlength="100" placeholder="추가할 항목 입력"></label><button type="button" class="ntc-hr-solid" id="ntc119-config-add">＋ 항목 추가</button></div><div id="ntc119-config-list" class="ntc119-config-list" aria-live="polite"></div></div></section>
+<section class="ntc-hr-card ntc119-manage-card"><div class="ntc-hr-card-head"><div><h2>인사기록 관리</h2><p>기록 수정과 삭제는 이곳에서 진행합니다. 목록의 열람 버튼은 문서 링크만 엽니다.</p></div><span id="ntc119-manage-count" class="ntc-hr-user"></span></div><div class="ntc119-manage-filter"><input id="ntc119-manage-query" type="search" placeholder="보고서명·직책·계급으로 기록 찾기" aria-label="관리 기록 검색"></div><div class="ntc119-manage-table-wrap"><table><thead><tr><th>일시</th><th>구분</th><th>보고서명</th><th>직책 / 계급</th><th>관리</th></tr></thead><tbody id="ntc119-manage-rows"></tbody></table></div></section>
+<section class="ntc-hr-card ntc119-log-card" id="ntc119-log-card"><div class="ntc-hr-card-head"><div><h2>최근 작업 기록</h2><p>논산 HRIS에서 처리한 기록 변경 내역입니다.</p></div></div><div id="ntc119-log-list" class="ntc119-log-list"></div></section>
+<section class="ntc-hr-card ntc-hr-reference-card" aria-label="인사행정기록 백업문서">
+  <div class="ntc-hr-card-head"><div><h2>인사행정기록 백업문서</h2><p>Google 문서에 보관된 인사행정기록 백업문서를 엽니다. 문서 열람 권한과 인터넷 연결이 필요합니다.</p></div>
+    <a class="ntc-hr-doc-link" href="https://docs.google.com/document/d/1VhknZZthyRm3xSRTgVrOxn88Ukz8k1oc2V3U67HysfI/edit?tab=t.0" target="_blank" rel="noopener noreferrer" id="ntc-hr-reference-open"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14 20 4"/><path d="M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6"/></svg>문서 열람</a>
+  </div>
+</section></div>
+    <div id="ntc-hr-modal-root"></div><div class="ntc-hr-toast" id="ntc-hr-toast" role="status" aria-live="polite"></div>
+    <input type="file" accept=".json,application/json" id="ntc-hr-import-file" hidden>
+  </div>
+</section><script id="v117-nonsan-hr-js">
+(function(){'use strict';
+const get=id=>document.getElementById(id), STORAGE='ntc_hr_personnel_records_v1', CFG='ntc_hr_record_options_v119', LOG='ntc_hr_activity_v119';
+const defaults={kinds:['부임','진급','지원','전입','퇴출','전역','기타'],positions:['병사','부사관','장교','행정보급관','부중대장','중대장','대대주임원사','부대대장','대대장'],assignments:['군사경찰단'],units:{'군사경찰단':[]}};
+const ranks=['훈련병','이등병','일등병','상등병','병장','하사','중사','상사','원사','준위','소위','중위','대위','소령','중령','대령','준장','소장','중장','대장'];
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let rows=[],config={},logs=[],editingId=null,undoState=null,toastTimer=null,noticeClosing=null,activeNoticeTab='alerts',ready=false,noticeSetting=true;
+function getJSON(k,fallback){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch(_){return fallback}}
+function storeJSON(k,data){try{localStorage.setItem(k,JSON.stringify(data));return true}catch(e){console.error('HRIS store',e);plainToast('저장 공간을 확인해 주세요.');return false}}
+function safeRead(){const x=getJSON(STORAGE,[]);return Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[]}
+function loadConfig(){let saved=getJSON(CFG,{});if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};config={kinds:validateList(saved.kinds,defaults.kinds),positions:validateList(saved.positions,defaults.positions),assignments:validateList(saved.assignments,defaults.assignments),units:{}};const old=saved.units&&typeof saved.units==='object'?saved.units:{};for(const k of config.assignments)config.units[k]=validateList(old[k],[]);}
+function validateList(src,fallback){return Array.isArray(src)?[...new Set(src.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,300):[...fallback]}
+function addLog(title,description){const e={id:'log-'+Date.now()+Math.random().toString(36).slice(2),title,description,time:Date.now()};logs.unshift(e);logs=logs.slice(0,100);storeJSON(LOG,logs);renderNotice();renderLogs()}
+function dateDisplay(d){let m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[1]+'. '+m[2]+'. '+m[3]:'—'}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function noticeText(str){const el=get('ntc-hr-toast');if(!el)return;const warning=/(오류|실패|없습니다|확인해|선택해|아닙니다|초과|유효|입력해)/.test(String(str));el.classList.remove('show');el.innerHTML='<span class="ntc120-toast-mark'+(warning?' is-warning':'')+'" aria-hidden="true">'+(warning?'!':'✓')+'</span><span class="ntc120-toast-message">'+escapeHTML(str)+'</span>'+(undoState?'<button type="button" id="ntc119-undo">실행취소</button>':'')+'<button type="button" class="ntc119-toast-close" id="ntc119-toast-close" aria-label="알림 닫기">×</button><span class="ntc120-toast-progress-bg" aria-hidden="true"><span class="ntc120-toast-progress"></span></span>';void el.offsetWidth;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.classList.remove('show');undoState=null},7600)}
+function plainToast(str){undoState=null;noticeText(str)}
+function commit(nextRows,nextCfg,summary){const before={rows:structuredCloneSafe(rows),config:structuredCloneSafe(config)};if(!storeJSON(STORAGE,nextRows)||!storeJSON(CFG,nextCfg))return false;rows=nextRows;config=nextCfg;undoState=before;addLog(summary, '인사행정정보체계 · '+new Date().toLocaleString('ko-KR'));update();noticeText(summary+' · 저장 완료');return true}
+function structuredCloneSafe(value){return JSON.parse(JSON.stringify(value))}
+function undo(){if(!undoState)return;const back=undoState;undoState=null;if(!storeJSON(STORAGE,back.rows)||!storeJSON(CFG,back.config))return;rows=back.rows;config=back.config;closeModal();update();addLog('실행취소', '직전 작업이 복원되었습니다.');plainToast('이전 상태로 복원했습니다.')}
+function openNotice(){clearTimeout(noticeClosing);const el=get('ntc119-notice-panel');el.hidden=false;el.classList.remove('ntc119-leaving');get('ntc119-bell').setAttribute('aria-expanded','true');renderNotice()}
+function closeNotice(){const el=get('ntc119-notice-panel');if(el.hidden)return;el.classList.add('ntc119-leaving');get('ntc119-bell').setAttribute('aria-expanded','false');clearTimeout(noticeClosing);noticeClosing=setTimeout(()=>{el.hidden=true;el.classList.remove('ntc119-leaving')},190)}
+function renderNotice(){const panel=get('ntc119-notice-list');if(!panel)return;get('ntc119-bell-dot').hidden=logs.length===0;for(const b of document.querySelectorAll('[data-ntc-notice-tab]'))b.classList.toggle('active',b.dataset.ntcNoticeTab===activeNoticeTab);panel.hidden=activeNoticeTab!=='alerts';get('ntc119-inquiry').hidden=activeNoticeTab!=='inquiries';panel.innerHTML=logs.length?logs.slice(0,8).map((r,i)=>'<div class="ntc119-notice-item"><div class="ntc119-notice-icon">'+(r.title.includes('삭제')?'−':r.title.includes('복구')?'↶':r.title.includes('수정')?'✎':'▤')+'</div><div class="ntc119-notice-text"><strong>'+escapeHTML(r.title)+'</strong><small>'+escapeHTML(r.description||'')+' · '+escapeHTML(new Date(r.time).toLocaleString('ko-KR'))+'</small></div></div>').join(''):'<div class="ntc119-notice-item"><div class="ntc119-notice-text">아직 알림이 없습니다.</div></div>'}
+function renderLogs(){const el=get('ntc119-log-list');if(!el)return;el.innerHTML=logs.length?logs.slice(0,25).map(x=>'<div class="ntc119-log-entry"><span>'+escapeHTML(x.title)+'</span><small>'+escapeHTML(new Date(x.time).toLocaleString('ko-KR'))+'</small></div>').join(''):'<p class="ntc-hr-intro" style="padding:8px 0 12px">작업 기록이 없습니다.</p>'}
+function noticeInit(){get('ntc119-bell').addEventListener('click',()=>get('ntc119-notice-panel').hidden?openNotice():closeNotice());document.querySelectorAll('[data-ntc-notice-tab]').forEach(b=>b.addEventListener('click',()=>{activeNoticeTab=b.dataset.ntcNoticeTab;renderNotice()}));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ntc119-notice-anchor'))closeNotice()},true);get('ntc119-notice-all').addEventListener('click',()=>{closeNotice();setTab('backups');get('ntc119-log-card').scrollIntoView({behavior:'smooth',block:'start'})});get('ntc119-notice-settings').addEventListener('click',()=>{closeNotice();simpleModal('알림 설정','작업 결과 알림 표시를 선택합니다.','<label class="ntc119-setting-check"><input type="checkbox" id="ntc119-notice-toggle" '+(noticeSetting?'checked':'')+'> 기록 변경 시 알림 표시</label>','설정 저장',()=>{noticeSetting=get('ntc119-notice-toggle').checked;storeJSON('ntc_hr_notice_settings_v119',{on:noticeSetting});closeModal();plainToast('알림 설정을 저장했습니다.')})});get('ntc119-inquiry-input').value=String(getJSON('ntc_hr_inquiry_v119',''));get('ntc119-inquiry-save').addEventListener('click',()=>{storeJSON('ntc_hr_inquiry_v119',get('ntc119-inquiry-input').value);plainToast('개인 메모를 저장했습니다.')});const last=getJSON('ntc_hr_notice_settings_v119',{});noticeSetting=last.on!==false;renderNotice()}
+function setTab(mode){let backup=mode==='backups';const bar=document.querySelector('#ntc-hr-app .ntc-hr-menu');bar?.classList.toggle('is-backups',backup);get('ntc-hr-records-view').hidden=backup;get('ntc-hr-backups-view').hidden=!backup;get('ntc-hr-records-tab').setAttribute('aria-current',backup?'false':'page');get('ntc-hr-backups-tab').setAttribute('aria-current',backup?'page':'false');if(backup){renderConfig();renderManage();renderLogs()}}
+function yearOptions(){const sel=get('ntc-hr-year'),prev=sel.value;const arr=[...new Set(rows.map(r=>String(r.year||'')).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));sel.innerHTML='<option value="">모든 연도</option>'+arr.map(y=>'<option value="'+escapeHTML(y)+'">'+escapeHTML(y)+'년</option>').join('');sel.value=arr.includes(prev)?prev:''}
+function kindOptions(){const sel=get('ntc-hr-kind'),prev=sel.value;const all=[...new Set([...config.kinds,...rows.map(r=>r.category).filter(Boolean)])];sel.innerHTML='<option value="">모든 구분</option>'+all.map(k=>'<option value="'+escapeHTML(k)+'">'+escapeHTML(k)+'</option>').join('');sel.value=all.includes(prev)?prev:''}
+function displayedRows(){const q=get('ntc-hr-search').value.trim().toLocaleLowerCase(),year=get('ntc-hr-year').value,kind=get('ntc-hr-kind').value,asc=get('ntc-hr-sort').value==='asc';return rows.filter(r=>(!year||String(r.year)===year)&&(!kind||r.category===kind)&&(!q||[r.year,r.category,r.position,r.date,r.rank,r.assignment,r.unit,r.reportTitle,r.note,r.documentName,r.documentUrl].join(' ').toLocaleLowerCase().includes(q))).sort((a,b)=>{const y=Number(b.year||0)-Number(a.year||0);if(y)return y;if(!a.date&&b.date)return 1;if(a.date&&!b.date)return -1;return (asc?1:-1)*(String(a.date||'').localeCompare(String(b.date||''))||String(a.createdAt||'').localeCompare(String(b.createdAt||'')))});}
+function render(animate=true){get('ntc-hr-total').textContent=String(rows.length);get('ntc-hr-this-year').textContent=String(rows.filter(r=>String(r.year)===String(new Date().getFullYear())).length);get('ntc-hr-files').textContent=String(rows.filter(r=>r.documentUrl||r.documentData).length);const list=displayedRows();get('ntc-hr-found').textContent=list.length+'건';get('ntc-hr-count').textContent=list.length+'건 표시 / 전체 '+rows.length+'건';if(!list.length){get('ntc-hr-rows').innerHTML='<tr><td colspan="10" class="ntc-hr-empty"><strong>'+(rows.length?'검색 결과가 없습니다.':'등록된 인사기록이 없습니다.')+'</strong></td></tr>';return}
+const counts={};for(const r of list){const y=String(r.year||'연도 미지정');counts[y]=(counts[y]||0)+1}let last='',seq=0,out='';for(const r of list){const y=String(r.year||'연도 미지정');if(last!==y){out+='<tr class="ntc-hr-year-row"><td colspan="10"><span class="ntc-hr-year-name">'+escapeHTML(y)+(y==='연도 미지정'?'':'년')+'</span><span class="ntc-hr-year-count">기록 '+counts[y]+'건</span></td></tr>';last=y}const delay=Math.min(seq*70,1600);out+='<tr class="ntc-hr-person-row'+(animate?' ntc-hr-stagger':'')+'" style="--ntc119-delay:'+delay+'ms"><td>'+escapeHTML(r.year)+'년</td><td style="white-space:nowrap">'+escapeHTML(dateDisplay(r.date))+'</td><td><span class="ntc-hr-label">'+escapeHTML(r.category)+'</span></td><td>'+escapeHTML(r.position||'—')+'</td><td>'+escapeHTML(r.rank||'—')+'</td><td>'+escapeHTML(r.assignment||'—')+'</td><td>'+escapeHTML(r.unit||'—')+'</td><td class="ntc-hr-title-cell">'+escapeHTML(r.reportTitle||'—')+'</td><td class="ntc-hr-note-cell" title="'+escapeHTML(r.note)+'">'+escapeHTML(r.note||'—')+'</td><td>'+(r.documentUrl||r.documentData?'<button type="button" class="ntc-hr-doc" data-open="'+escapeHTML(r.id)+'">열람</button>':'<span class="ntc-hr-no-doc">—</span>')+'</td></tr>';seq++}get('ntc-hr-rows').innerHTML=out}
+function update(){yearOptions();kindOptions();render(true);renderManage();renderConfig()}
+function chooseOptions(items,selected,placeholder){const list=[...items];if(selected&&!list.includes(selected))list.push(selected);return '<option value="">'+placeholder+'</option>'+list.map(x=>'<option value="'+escapeHTML(x)+'" '+(selected===x?'selected':'')+'>'+escapeHTML(x)+'</option>').join('')}
+function unitOptions(assignment,selected){const vals=[...(config.units[assignment]||[])];if(selected&&!vals.includes(selected))vals.push(selected);get('ntc-field-unit').innerHTML=chooseOptions(vals,selected,'소속 선택 (선택 입력)')}
+function openForm(id){editingId=id||null;const r=rows.find(x=>x.id===id)||{year:String(new Date().getFullYear()),category:'진급',position:'',date:'',rank:'',assignment:'',unit:'',reportTitle:'',note:'',documentUrl:''};const years=[];for(let y=new Date().getFullYear()+2;y>=2000;y--)years.push(y);const html='<div class="ntc-hr-modal-overlay" id="ntc-hr-modal-overlay"><section class="ntc-hr-modal" role="dialog" aria-modal="true" aria-labelledby="ntc-hr-dialog-title"><h2 id="ntc-hr-dialog-title">'+(id?'인사기록 수정':'인사기록 등록')+'</h2><p>구분·직책·보직·소속은 데이터 관리에서 추가할 수 있습니다.</p><form id="ntc-hr-form"><div class="ntc-hr-fields">'+
+'<div class="ntc-hr-field"><label for="ntc-field-year">연도</label><select id="ntc-field-year">'+years.map(y=>'<option value="'+y+'" '+(String(r.year)===String(y)?'selected':'')+'>'+y+'년</option>').join('')+'</select></div>'+
+'<div class="ntc-hr-field"><label for="ntc-field-category">구분</label><select id="ntc-field-category">'+chooseOptions(config.kinds,r.category,'구분 선택')+'</select></div>'+
+'<div class="ntc-hr-field"><label for="ntc-field-position">직책</label><select id="ntc-field-position">'+chooseOptions(config.positions,r.position,'직책 선택')+'</select></div>'+
+'<div class="ntc-hr-field"><label for="ntc-field-date">일시</label><input id="ntc-field-date" type="date" value="'+escapeHTML(r.date||'')+'"><span class="ntc-hr-file-hint">선택 입력 · 표시 예: 2026. 11. 04</span></div>'+
+'<div class="ntc-hr-field"><label for="ntc-field-rank">계급</label><select id="ntc-field-rank">'+chooseOptions(ranks,r.rank,'계급 선택')+'</select></div>'+
+'<div class="ntc-hr-field"><label for="ntc-field-assignment">보직</label><select id="ntc-field-assignment">'+chooseOptions(config.assignments,r.assignment,'보직 선택')+'</select></div>'+
+'<div class="ntc-hr-field wide"><label for="ntc-field-unit">소속 (선택한 보직에 연결)</label><select id="ntc-field-unit"></select><span class="ntc-hr-file-hint">예: 보직 군사경찰단 → 소속 1대대 2중대</span></div>'+
+'<div class="ntc-hr-field wide"><label for="ntc-field-report">보고서명</label><input id="ntc-field-report" maxlength="180" value="'+escapeHTML(r.reportTitle||'')+'" placeholder="예: 하사 진급보고서"></div>'+
+'<div class="ntc-hr-field wide"><label for="ntc-field-note">비고</label><textarea id="ntc-field-note" maxlength="2000" placeholder="특이사항">'+escapeHTML(r.note||'')+'</textarea></div>'+
+'<div class="ntc-hr-field wide"><label for="ntc-field-document-url">문서 링크</label><input id="ntc-field-document-url" type="url" maxlength="2000" value="'+escapeHTML(r.documentUrl||'')+'" placeholder="https://docs.google.com/document/d/..."></div></div><div class="ntc-hr-modal-actions"><button type="button" class="ntc-hr-outline" id="ntc-hr-cancel">취소</button><button type="submit" class="ntc-hr-solid" id="ntc-hr-submit">저장</button></div></form></section></div>';get('ntc-hr-modal-root').innerHTML=html;unitOptions(r.assignment,r.unit||'');get('ntc-field-assignment').addEventListener('change',e=>unitOptions(e.target.value,''));get('ntc-hr-cancel').addEventListener('click',closeModal);get('ntc-hr-modal-overlay').addEventListener('click',e=>{if(e.target.id==='ntc-hr-modal-overlay')closeModal()});get('ntc-hr-form').addEventListener('submit',saveForm);get('ntc-field-position').focus()}
+function closeModal(){get('ntc-hr-modal-root').replaceChildren();editingId=null}
+function simpleModal(title,description,body,actionLabel,action){get('ntc-hr-modal-root').innerHTML='<div class="ntc-hr-modal-overlay" id="ntc-hr-modal-overlay"><section class="ntc-hr-modal" role="dialog" aria-modal="true"><h2>'+escapeHTML(title)+'</h2><p>'+escapeHTML(description)+'</p>'+body+'<div class="ntc-hr-modal-actions"><button type="button" class="ntc-hr-outline" id="ntc119-modal-cancel">취소</button><button type="button" class="ntc-hr-solid" id="ntc119-modal-action">'+escapeHTML(actionLabel)+'</button></div></section></div>';get('ntc119-modal-cancel').addEventListener('click',closeModal);get('ntc119-modal-action').addEventListener('click',action)}
+function saveForm(e){e.preventDefault();const old=rows.find(r=>r.id===editingId);const url=get('ntc-field-document-url').value.trim(),date=get('ntc-field-date').value;if(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw Error()}catch(_){plainToast('http 또는 https 문서 주소를 입력해 주세요.');return}}if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date)){plainToast('일시를 확인해 주세요.');return}const item={id:old?.id||'ntc-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),year:get('ntc-field-year').value,category:get('ntc-field-category').value,position:get('ntc-field-position').value,date,rank:get('ntc-field-rank').value,assignment:get('ntc-field-assignment').value,unit:get('ntc-field-unit').value,reportTitle:get('ntc-field-report').value.trim(),note:get('ntc-field-note').value.trim(),documentUrl:url,documentData:old?.documentData||'',documentName:old?.documentName||'',documentMime:old?.documentMime||'',createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};const next=old?rows.map(r=>r.id===old.id?item:r):[item,...rows];if(!commit(next,config,(old?'인사기록 수정: ':'인사기록 등록: ')+(item.reportTitle||item.category)))return;closeModal()}
+function confirmDelete(id){const r=rows.find(x=>x.id===id);if(!r)return;simpleModal('인사기록 삭제','해당 기록을 삭제합니다. 취소하지 않으면 즉시 목록에서 제거됩니다.','<p style="font-weight:800">'+escapeHTML(r.reportTitle||r.category)+'</p>','삭제 실행',()=>{if(commit(rows.filter(x=>x.id!==id),config,'인사기록 삭제: '+(r.reportTitle||r.category)))closeModal()})}
+function configType(){return get('ntc119-config-type').value}
+function currentConfigItems(){let type=configType();return type==='units'?config.units[get('ntc119-unit-parent').value]||[]:config[type]||[]}
+function renderConfig(){const kind=get('ntc119-config-type');if(!kind)return;const type=kind.value;const parent=get('ntc119-unit-parent'),prev=parent.value;parent.innerHTML=chooseOptions(config.assignments,prev,'보직 선택');if(!parent.value&&config.assignments.length)parent.value=config.assignments[0];get('ntc119-unit-parent-wrap').hidden=type!=='units';const list=currentConfigItems();get('ntc119-config-list').innerHTML=list.length?list.map(x=>'<span class="ntc119-config-chip">'+(type==='units'?'<span class="ntc120-unit-parent">'+escapeHTML(parent.value)+'</span><span class="ntc120-unit-arrow">→</span><span class="ntc120-unit-name">'+escapeHTML(x)+'</span>':escapeHTML(x))+'<button type="button" data-ntc-remove="'+escapeHTML(x)+'" aria-label="'+escapeHTML(x)+' 삭제"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>').join(''):'<span class="ntc-hr-intro">등록된 항목이 없습니다.</span>'}
+function addConfig(){const name=get('ntc119-config-input').value.trim(),type=configType();if(!name){plainToast('추가할 항목 이름을 입력하세요.');return}const next=structuredCloneSafe(config);let parent=get('ntc119-unit-parent').value;if(type==='units'){if(!parent){plainToast('보직을 먼저 선택해 주세요.');return}next.units[parent]??=[];if(next.units[parent].includes(name)){plainToast('이미 등록된 소속입니다.');return}next.units[parent].push(name)}else{if(next[type].includes(name)){plainToast('이미 등록된 항목입니다.');return}next[type].push(name);if(type==='assignments')next.units[name]??=[]}if(commit(rows,next,'등록 항목 추가: '+name)){get('ntc119-config-input').value='';renderConfig()}}
+function removeConfig(name){const type=configType(),parent=get('ntc119-unit-parent').value;simpleModal('선택 항목 삭제','기존 인사기록은 변경하지 않으며 선택 목록에서만 제거합니다.','<p style="font-weight:850">'+escapeHTML(name)+'</p>','삭제',()=>{const next=structuredCloneSafe(config);if(type==='units')next.units[parent]=(next.units[parent]||[]).filter(x=>x!==name);else next[type]=next[type].filter(x=>x!==name);if(commit(rows,next,'등록 항목 삭제: '+name))closeModal()})}
+function renderManage(){const body=get('ntc119-manage-rows');if(!body)return;const q=get('ntc119-manage-query').value.trim().toLowerCase(),list=rows.filter(r=>!q||[r.year,r.category,r.position,r.rank,r.assignment,r.unit,r.reportTitle].join(' ').toLowerCase().includes(q));get('ntc119-manage-count').textContent=list.length+'건';body.innerHTML=list.length?list.map(r=>'<tr><td>'+escapeHTML(dateDisplay(r.date))+'</td><td>'+escapeHTML(r.category)+'</td><td>'+escapeHTML(r.reportTitle||'—')+'</td><td>'+escapeHTML([r.position,r.rank].filter(Boolean).join(' / ')||'—')+'</td><td><button type="button" data-ntc-edit="'+escapeHTML(r.id)+'">수정</button><button type="button" class="ntc119-delete" data-ntc-delete="'+escapeHTML(r.id)+'">삭제</button></td></tr>').join(''):'<tr><td colspan="5">관리할 기록이 없습니다.</td></tr>'}
+function openDocument(id){const r=rows.find(x=>x.id===id);if(!r)return;if(r.documentUrl){try{const u=new URL(r.documentUrl);if(!['https:','http:'].includes(u.protocol))throw Error();window.open(u.href,'_blank','noopener,noreferrer');return}catch(_){plainToast('문서 링크를 확인해 주세요.');return}}if(!r.documentData){plainToast('등록된 문서가 없습니다.');return}try{const ix=r.documentData.indexOf(',');if(ix<0)throw Error();const raw=atob(r.documentData.slice(ix+1));const buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);const u=URL.createObjectURL(new Blob([buf],{type:r.documentMime||'application/octet-stream'}));const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';if(!/pdf|image\//i.test(r.documentMime||''))a.download=r.documentName||'첨부문서';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(e){plainToast('첨부 문서를 열 수 없습니다.')}}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function exportJSON(){downloadBlob(new Blob([JSON.stringify({system:'nonsan-hr-v1',exportedAt:new Date().toISOString(),records:rows,settings:config},null,2)],{type:'application/json'}),'논산_인사기록_'+today()+'.json');plainToast('JSON 백업을 저장했습니다.')}function exportCSV(){const head=['연도','구분','직책','일시','계급','보직','소속','보고서명','문서 링크','비고'];const data=rows.map(r=>[r.year,r.category,r.position,r.date,r.rank,r.assignment,r.unit||'',r.reportTitle,r.documentUrl||r.documentName,r.note]);const csv='\ufeff'+[head,...data].map(x=>x.map(y=>'"'+String(y??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'논산_인사기록_'+today()+'.csv');plainToast('CSV 기록을 저장했습니다.')}
+async function importJSON(file){if(!file)return;if(file.size>40*1024*1024){plainToast('40MB 이하 JSON 파일을 사용해 주세요.');return}let d;try{d=JSON.parse(await file.text())}catch(e){plainToast('올바른 JSON 파일을 선택해 주세요.');return}if(d?.system!=='nonsan-hr-v1'||!Array.isArray(d.records)||d.records.some(r=>!r||typeof r!=='object'||!String(r.id||'').startsWith('ntc-'))){plainToast('논산 HRIS 전용 JSON이 아닙니다.');return}const imported=d.records.map(r=>({id:String(r.id),year:String(r.year||''),category:String(r.category||''),position:String(r.position||''),date:String(r.date||''),rank:String(r.rank||''),assignment:String(r.assignment||''),unit:String(r.unit||''),reportTitle:String(r.reportTitle||''),note:String(r.note||''),documentUrl:String(r.documentUrl||''),documentData:String(r.documentData||''),documentName:String(r.documentName||''),documentMime:String(r.documentMime||''),createdAt:String(r.createdAt||''),updatedAt:String(r.updatedAt||'')}));const restored=structuredCloneSafe(config);if(d.settings&&typeof d.settings==='object'){for(const key of ['kinds','positions','assignments'])restored[key]=validateList(d.settings[key],restored[key]);if(d.settings.units&&typeof d.settings.units==='object'){restored.units={};for(const a of restored.assignments)restored.units[a]=validateList(d.settings.units[a],[])}}simpleModal('JSON 데이터 복구','현재 '+rows.length+'건을 파일의 '+imported.length+'건으로 교체합니다. 수도방위사령부 자료는 영향받지 않습니다.','<p>기록과 등록 항목 설정이 복원됩니다. 실행취소는 작업 직후 가능합니다.</p>','복구 실행',()=>{if(commit(imported,restored,'인사행정기록 '+imported.length+'건 복구')){closeModal();setTab('records')}})}
+function switchOut(){closeNotice();closeModal();get('ntc-hr-app').hidden=true;if(typeof window.ntcShowSelector==='function')window.ntcShowSelector()}
+function setup(){if(ready)return;ready=true;const head=get('v49-head'),unit=get('v49-head-unit');if(head&&!get('v118-guard-switch')){const button=document.createElement('button');button.id='v118-guard-switch';button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="4.5" width="8.5" height="8.5" rx="1.5"/><path d="M15 5.5h5.5m0 0-2-2m2 2-2 2"/><path d="M9 18.5h11.5m0 0-2-2m2 2-2 2"/><path d="M6.75 13v4.75h5"/></svg>';button.className='v118-guard-switch v49-head-action';button.type='button';button.setAttribute('aria-label','시스템 변경');button.setAttribute('title','시스템 변경');button.addEventListener('click',()=>window.ntcShowSelector?.());const search=get('v49-head-search');if(search&&search.parentNode===head)search.after(button);else head.append(button)}rows=safeRead();loadConfig();const ll=getJSON(LOG,[]);logs=Array.isArray(ll)?ll:[];noticeInit();
+get('ntc-hr-new').addEventListener('click',()=>openForm());for(const id of ['ntc-hr-search','ntc-hr-year','ntc-hr-kind','ntc-hr-sort'])get(id).addEventListener(id==='ntc-hr-search'?'input':'change',()=>render(id!=='ntc-hr-search'));get('ntc-hr-rows').addEventListener('click',e=>{const b=e.target.closest('button[data-open]');if(b)openDocument(b.dataset.open)});get('ntc-hr-records-tab').addEventListener('click',()=>setTab('records'));get('ntc-hr-backups-tab').addEventListener('click',()=>setTab('backups'));get('ntc-hr-switch').addEventListener('click',switchOut);get('ntc-hr-export-json').addEventListener('click',exportJSON);get('ntc-hr-export-csv').addEventListener('click',exportCSV);get('ntc-hr-import-json').addEventListener('click',()=>{const f=get('ntc-hr-import-file');f.value='';f.click()});get('ntc-hr-import-file').addEventListener('change',e=>importJSON(e.target.files?.[0]));get('ntc119-config-type').addEventListener('change',renderConfig);get('ntc119-unit-parent').addEventListener('change',renderConfig);get('ntc119-config-add').addEventListener('click',addConfig);get('ntc119-config-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addConfig()}});get('ntc119-config-list').addEventListener('click',e=>{const b=e.target.closest('button[data-ntc-remove]');if(b)removeConfig(b.dataset.ntcRemove)});get('ntc119-manage-query').addEventListener('input',renderManage);get('ntc119-manage-rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ntcEdit)openForm(b.dataset.ntcEdit);else if(b.dataset.ntcDelete)confirmDelete(b.dataset.ntcDelete)});get('ntc-hr-toast').addEventListener('click',e=>{if(e.target.closest('#ntc119-undo'))undo();else if(e.target.closest('#ntc119-toast-close')){get('ntc-hr-toast').classList.remove('show');undoState=null}});document.addEventListener('keydown',e=>{if(e.key!=='Escape'||get('ntc-hr-app').hidden)return;if(get('ntc-hr-modal-root').children.length)closeModal();else closeNotice()});update()}
+window.ntcHrOpen=function(name){if(!ready)setup();const root=get('ntc-hr-app');if(!root)return;get('ntc-hr-user').textContent=String(name||'');rows=safeRead();loadConfig();update();setTab('records');root.hidden=false;root.scrollTop=0;closeNotice()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+
+</script></body></html>
