@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>VAS | 대대행정시스템</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--text:#20242b;--muted:#737b87;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:720px;margin:auto;padding:26px 16px 48px}h1{font-size:23px;margin:0 0 6px}.sub{font-size:14px;color:var(--muted);margin:0 0 20px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #17203308}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:13px 0 7px}textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:12px;font:inherit}textarea{min-height:125px;resize:vertical}button{border:0;border-radius:10px;padding:12px 14px;background:var(--blue);color:white;font-weight:650;font-size:15px;cursor:pointer}button.secondary{background:#eef1f5;color:#303846}.hint{font-size:13px;color:var(--muted);line-height:1.55}.status{font-size:14px;font-weight:600;color:#166534;margin-top:10px}.output{min-height:170px}.pill{display:inline-block;padding:5px 9px;background:#eff6ff;color:#1d4ed8;border-radius:99px;font-size:12px;font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:130px}
+/* Responsive layouts: compact mobile, wide desktop */
+@media(min-width:900px){
+ body{background:#eef1f5}
+ main{max-width:1240px;padding:38px 32px 64px}
+ h1{font-size:30px;letter-spacing:-.6px}
+ .sub{font-size:15px;margin-bottom:26px}
+ main>.panel{max-width:560px;margin:0 0 22px auto;padding:18px 22px}
+ .tabs{max-width:460px;margin:0 0 22px auto}
+ .tabs button{flex:1}
+ #reportPage,#rosterPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+ #reportPage>.panel,#rosterPage>.panel{margin:0;min-width:0;padding:24px;border-radius:20px;box-shadow:0 8px 28px #1720330b}
+ #reportPage textarea,#rosterPage textarea{min-height:260px}
+ #reportPage .output,#rosterPage .output{min-height:340px}
+ label{font-size:14px}
+ .actions button{flex:0 1 auto;min-width:150px}
+}
+@media(min-width:481px) and (max-width:899px){
+ main{max-width:820px;padding:28px 24px 48px}
+ #reportPage,#rosterPage{display:block}
+ .panel{padding:20px}
+ textarea{min-height:160px}
+}
+@media(max-width:480px){
+ main{padding:20px 13px 36px}
+ h1{font-size:22px}
+ .panel{padding:14px;border-radius:14px}
+ .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+ .tabs button{padding:12px 8px;font-size:14px}
+ textarea{font-size:15px;min-height:145px}
+ input,select{font-size:16px}
+ .actions{gap:7px}
+ .actions button{min-width:0;padding:12px 9px;font-size:14px}
+}
+
+/* Entry flow: demo-only login and system selection */
+.entry-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,#eef3fb,#f8fafc)}
+.entry-wrap.pes-active{display:block;padding:0;background:#f3f5f9}
+.entry-card{width:min(100%,430px);background:#fff;border:1px solid #e5eaf1;border-radius:22px;padding:28px;box-shadow:0 18px 50px #182b4a12}
+.entry-brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#2563eb;margin-bottom:14px}
+.entry-card h1{font-size:26px;margin:0 0 8px}
+.entry-card .sub{margin:0 0 22px;line-height:1.6}
+.entry-card input{margin-bottom:12px}
+.entry-card button{width:100%;margin-top:8px;min-height:48px}
+.entry-note{font-size:12px;line-height:1.6;color:#7b8492;margin:16px 0 0}
+.system-choice{display:grid;gap:12px;margin-top:22px}
+.system-choice button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:18px 16px;background:#f7f9fc;color:#20242b;border:1px solid #e4e9f0}
+.system-choice button strong{font-size:19px;letter-spacing:.5px}
+.system-choice button span{font-size:12px;color:#737b87;font-weight:500}
+.system-choice button:active{background:#edf3ff;border-color:#9bb9f5}
+@media(min-width:900px){.entry-card{padding:36px}.entry-card h1{font-size:29px}}
+
+/* VAS portal responsive redesign */
+#appShell{max-width:none;width:100%;min-height:100vh;margin:0;padding:0;display:flex;gap:0;background:#f3f5f9}
+#appShell.hidden{display:none!important}.desktop-sidebar{display:none}
+.app-content{width:100%;min-width:0;max-width:1440px;margin:0 auto;padding:22px 16px 100px}
+.app-header{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px;padding:4px 2px}
+.app-header h1{font-size:38px;font-weight:850;letter-spacing:-1.5px;color:#155eef;margin:0;line-height:1}
+.app-header .sub{font-size:13px;font-weight:650;letter-spacing:.2px;color:#657084;margin:7px 0 0}
+.header-mark{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#8993a4}
+#appShell .tabs{position:fixed;z-index:20;left:12px;right:12px;bottom:12px;margin:0;padding:8px;display:flex;gap:8px;background:#fff;border:1px solid #e6eaf0;border-radius:18px;box-shadow:0 8px 28px #1720331a}
+#appShell .tabs button{flex:1;background:transparent;color:#657084;border-radius:12px;padding:13px 8px;font-size:14px}
+#appShell .tabs button:not(.secondary){background:#155eef;color:#fff}
+#appShell .panel{margin:12px 0;border-radius:18px;border:1px solid #e8ecf2;box-shadow:0 5px 18px #17203308;padding:17px}
+#appShell textarea,#appShell input,#appShell select{border-color:#e1e6ee;background:#fbfcfe}
+#appShell .pill{background:#eaf1ff;color:#155eef}
+@media(min-width:900px){
+ #appShell{display:flex;min-height:100vh;background:#f3f5f9}
+ .desktop-sidebar{display:flex;flex:0 0 224px;min-height:100vh;flex-direction:column;padding:34px 18px;background:#1764ed;color:#fff;position:sticky;top:0;height:100vh}
+ .sidebar-brand{font-size:27px;font-weight:900;letter-spacing:1px;padding:0 12px}
+ .sidebar-caption{font-size:11px;color:#dce8ff;font-weight:600;padding:4px 12px 38px}
+ .sidebar-menu{display:grid;gap:8px}.sidebar-menu button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;color:#dce8ff;padding:14px 13px;border-radius:11px;font-size:15px}
+ .sidebar-menu button.active{background:#fff;color:#1764ed}.sidebar-menu button span{font-size:14px}
+ .sidebar-footer{margin-top:auto;padding:14px 12px;color:#dce8ff;font-size:10px;letter-spacing:1.4px;font-weight:800}
+ .app-content{padding:36px 42px 60px;max-width:none;overflow:hidden}
+ .app-header{margin:0 0 30px;padding:0 0 20px;border-bottom:1px solid #e5e9f0}
+ .app-header h1{font-size:43px}.app-header .sub{font-size:14px;margin-top:9px}
+ #appShell .tabs{display:none}
+ #appShell .panel{margin:0;padding:24px;border-radius:16px;box-shadow:0 5px 20px #17203309}
+ #reportPage,#rosterPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+ #reportPage textarea,#rosterPage textarea{min-height:280px}
+ #reportPage .output,#rosterPage .output{min-height:340px}
+}
+@media(max-width:899px){#appShell .app-content{padding-top:24px}}
+@media(max-width:480px){#appShell .app-content{padding:22px 13px 104px}.app-header{margin-bottom:20px}.app-header h1{font-size:36px}.header-mark{font-size:9px}#appShell .panel{padding:15px;border-radius:16px}#appShell .tabs button{min-height:48px}}
+
+/* Reference-inspired dashboard layout */
+.mobile-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 0 18px;border-bottom:1px solid #e9edf3;margin-bottom:20px}
+.mobile-brand{display:flex;align-items:center;gap:9px;color:#111827;letter-spacing:-.5px}.mobile-brand-text{display:flex;flex-direction:column;gap:1px}.mobile-brand-text strong{font-size:20px;line-height:1;font-weight:900}.mobile-brand-text small{font-size:10px;line-height:1.2;color:#778295;font-weight:650;letter-spacing:0}
+.brand-symbol{display:grid;place-items:center;width:26px;height:26px;background:#1764ed;color:white;border-radius:8px;font-weight:900;font-size:17px;transform:skew(-8deg)}
+.top-actions{display:flex;align-items:center;gap:9px}.top-icon{width:36px;height:36px;padding:0;border:1px solid #edf0f4;border-radius:12px;background:#fff;color:#526071;font-size:17px}.user-dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8efff;color:#155eef;font-weight:800;font-size:13px}
+.app-header{display:none}.welcome-row{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 18px}.welcome-row h2{font-size:23px;letter-spacing:-.7px;margin:3px 0 5px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#8a94a5;font-weight:800;margin:0}.welcome-row .hint{margin:0}.date-chip{background:#fff;border:1px solid #e9edf3;padding:8px 10px;border-radius:10px;font-size:10px;color:#778295;font-weight:800;white-space:nowrap}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dash-card{position:relative;min-height:168px;text-align:left;padding:17px 15px;background:#fff;color:#1c2430;border:1px solid #e8edf4;border-radius:17px;box-shadow:0 4px 15px #182b4a08}.dash-card.primary-card{border-top:3px solid #1764ed}.dash-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#edf3ff;color:#1764ed;font-size:20px;margin-bottom:18px}.dash-title{display:block;font-size:16px;font-weight:800;margin-bottom:6px}.dash-desc{display:block;font-size:11px;line-height:1.45;color:#818b9a;font-weight:500;max-width:155px}.dash-arrow{position:absolute;right:14px;bottom:15px;color:#1764ed;font-size:20px}.dashboard-lower{display:grid;gap:12px;margin-top:14px}.dash-info{padding:18px;border-radius:17px;background:#fff;border:1px solid #e8edf4}.dash-info.pale{background:#f1f5fc}.dash-info h3{font-size:16px;margin:8px 0 5px}.dash-info p:not(.eyebrow){font-size:12px;line-height:1.5;color:#7a8494;margin:0 0 12px}.dash-info button{background:#edf3ff;color:#1764ed;padding:10px 12px;font-size:12px}.dash-info button span{margin-left:10px}
+#appShell .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#737e8e}.tabs button span{font-size:20px;line-height:1.1}.tabs button small{font-size:9px;font-weight:700}.tabs button.selected{color:#1764ed;background:#eef4ff}
+#appShell .tabs button:not(.selected){background:transparent}
+@media(min-width:900px){
+ .mobile-topbar{display:none}.app-header{display:flex}.welcome-row{margin:4px 0 24px}.welcome-row h2{font-size:27px}.dashboard-grid{grid-template-columns:repeat(2,minmax(220px,1fr));max-width:760px;gap:18px}.dash-card{min-height:205px;padding:23px;border-radius:16px}.dash-icon{margin-bottom:28px}.dash-title{font-size:18px}.dash-desc{font-size:13px}.dashboard-lower{grid-template-columns:1fr 1fr;max-width:1000px;margin-top:20px;gap:18px}.dash-info{padding:22px;border-radius:16px}.sidebar-menu button.active{background:#fff;color:#1764ed}.sidebar-menu button:not(.active){background:transparent;color:#dce8ff}.sidebar-menu button{cursor:pointer}
+ #appShell .tabs{display:none}
+}
+@media(max-width:480px){.welcome-row h2{font-size:21px}.date-chip{font-size:9px;padding:7px 8px}.dash-card{min-height:158px;padding:14px 12px}.dash-icon{width:32px;height:32px;margin-bottom:15px}.dash-title{font-size:14px}.dash-desc{font-size:10px}.dashboard-lower{margin-top:12px}.dash-info{padding:16px}}
+
+/* Responsive mode follows viewport width, allowing Safari desktop-site requests to show the desktop layout. */
+
+/* PES evaluation workspace */
+.pes-shell{width:100%;min-height:100vh;padding:26px clamp(14px,3vw,42px) 50px;background:#f3f5f9;color:#202938}
+.pes-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #e1e7ef}
+.pes-brand{font-size:38px;line-height:1;font-weight:950;letter-spacing:-1.8px;color:#1764ed}.pes-subtitle{font-size:13px;font-weight:700;color:#657084;margin-top:7px}
+.pes-back{background:#e8eef8;color:#42516a;font-size:12px;padding:10px 13px}
+.pes-summary{max-width:1450px;margin:28px auto 20px}.pes-summary-title{display:flex;align-items:center;justify-content:space-between;gap:15px}.pes-summary h1{font-size:26px;margin:5px 0}.pes-export{background:#1764ed;font-size:12px}
+.pes-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.pes-stats>div{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:15px}.pes-stats small{display:block;color:#7c8797;font-size:11px}.pes-stats strong{display:block;font-size:23px;margin-top:6px;color:#1c2b42}
+.pes-layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:18px;align-items:start}.pes-card{background:#fff;border:1px solid #e5eaf1;border-radius:17px;padding:20px;min-width:0;box-shadow:0 5px 20px #17203308}
+.pes-card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.pes-card-heading h2{font-size:18px;margin:5px 0 0}.pes-step{font-size:12px;font-weight:800;color:#1764ed;background:#edf3ff;padding:8px 10px;border-radius:9px}
+.pes-card label{font-size:12px;margin:12px 0 6px;color:#465367}.pes-card input:not([type=checkbox]),.pes-card select{width:100%;padding:11px;border:1px solid #dfe5ed;border-radius:9px;background:#fbfcfe;font-size:14px;color:#202938}
+.pes-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pes-section-label{font-size:12px;font-weight:800;color:#1764ed;margin-top:18px;padding-top:15px;border-top:1px solid #edf0f4}
+.pes-checks{display:grid;gap:2px}.pes-checks label{display:flex;align-items:center;gap:8px;margin:8px 0}.pes-checks input{width:17px;height:17px;accent-color:#1764ed}
+.pes-form-actions{display:flex;gap:8px;margin-top:17px}.pes-form-actions button{flex:1;font-size:13px}.pes-form-actions .secondary{background:#eef1f5;color:#455064}
+.pes-table-wrap{width:100%;overflow:auto}.pes-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.pes-table th{background:#eef3fa;color:#58667b;font-weight:750;padding:11px 9px;text-align:left;border-bottom:1px solid #e1e7ef}.pes-table td{padding:11px 9px;border-bottom:1px solid #edf0f4}.pes-table td:first-child{font-weight:750}.pes-empty{text-align:center;color:#8993a2;padding:30px!important}.pes-score{font-weight:850;color:#1764ed}.pes-grade{display:inline-block;border-radius:7px;padding:5px 8px;background:#eaf2ff;color:#155eef;font-weight:850}.pes-row-actions{display:flex;gap:5px}.pes-row-actions button{padding:6px 8px;font-size:10px;background:#edf2fa;color:#475569}.pes-row-actions .delete{background:#fff0f0;color:#c24141}
+.pes-grade-key{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.pes-grade-key strong{width:100%;font-size:12px}.pes-grade-key span{padding:6px 8px;border-radius:7px;background:#f2f5f9;color:#596579;font-size:10px}
+@media(max-width:950px){.pes-layout{grid-template-columns:1fr}.pes-roster-card{order:2}}
+@media(max-width:520px){.pes-shell{padding:18px 12px 35px}.pes-brand{font-size:34px}.pes-summary{margin:22px auto 15px}.pes-summary h1{font-size:22px}.pes-stats{gap:7px}.pes-stats>div{padding:11px 9px}.pes-stats strong{font-size:19px}.pes-layout{gap:12px}.pes-card{padding:15px;border-radius:14px}.pes-table{font-size:11px}.pes-table th,.pes-table td{padding:9px 7px}.pes-grade-key{gap:5px}}
+#desktopDashboard{display:none!important}#dashboardPage{display:block}@media(min-width:900px){#dashboardPage{display:none!important}#desktopDashboard{display:block!important;max-width:1600px;margin:0 auto}#appShell .app-content{background:#f5f6fa;padding:34px 38px 55px}.pc-welcome{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.pc-welcome h2{font-size:27px;margin:7px 0}.pc-welcome p:not(.pc-eyebrow){font-size:13px;color:#8a93a2;margin:0}.pc-eyebrow{font-size:10px;letter-spacing:1.4px;color:#9aa3b1;font-weight:850;margin:0}.pc-date{padding:10px 14px;background:#fff;border:1px solid #edf0f4;border-radius:10px;color:#7c8796;font-size:10px;font-weight:800}.pc-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.pc-metric{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;padding:18px;background:#fff;border:1px solid #edf0f4;border-radius:14px;color:#202938;min-height:115px}.pc-metric-icon{grid-row:1/4;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf3ff;color:#1764ed;font-size:20px;font-weight:900}.pc-metric-icon.orange,.pc-shortcut-icon.orange{background:#fff4e8;color:#e99a27}.pc-metric-icon.green,.pc-shortcut-icon.green{background:#e9f8f1;color:#24a875}.pc-metric-icon.violet{background:#f2edff;color:#8761db}.pc-metric-label{font-size:11px;color:#8993a2}.pc-metric strong{font-size:17px;margin-top:3px}.pc-metric small{font-size:10px;color:#a1a9b5;margin-top:3px}.pc-main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.85fr);gap:18px}.pc-panel{background:#fff;border:1px solid #edf0f4;border-radius:15px;padding:21px;box-shadow:0 4px 18px #1c2b4208;min-width:0}.pc-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.pc-panel-heading h3{font-size:17px;margin:5px 0}.pc-more{color:#a7afbb;letter-spacing:2px}.pc-shortcuts{display:grid;gap:8px}.pc-shortcuts button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:#273246;border:1px solid #f0f2f6;padding:12px;border-radius:11px}.pc-shortcut-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#edf3ff;color:#1764ed;font-size:18px}.pc-shortcuts button span:nth-child(2){display:grid;gap:4px}.pc-shortcuts b{font-size:12px}.pc-shortcuts small{font-size:10px;color:#9aa3b1}.pc-shortcuts i{margin-left:auto;color:#1764ed;font-style:normal}.pc-chart-area{position:relative;overflow:hidden;margin-top:17px;padding:18px;border-radius:12px;background:linear-gradient(110deg,#f7f9fd,#eef4ff);min-height:160px}.pc-chart-area h3{font-size:15px;margin:5px 0}.pc-chart-area p{font-size:11px;color:#8b95a4;margin:0}.pc-chart-bars{position:absolute;left:44%;right:18px;bottom:23px;height:82px;display:flex;align-items:end;gap:7px}.pc-chart-bars span{flex:1;min-width:5px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#3180f7,#9dc1ff)}.pc-chart-caption{display:block;margin-top:15px;font-size:9px;color:#a2aab6}.pc-side-panel{display:flex;flex-direction:column}.pc-donut-wrap{display:grid;place-items:center;padding:10px 0 17px}.pc-donut{width:174px;height:174px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1764ed 0 68%,#eaf0f7 68% 100%);position:relative}.pc-donut:before{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff}.pc-donut>div{position:relative;display:grid;text-align:center}.pc-donut strong{font-size:29px}.pc-donut small{font-size:10px;color:#929baa}.pc-grade-summary{display:grid;gap:10px}.pc-grade-summary>div{display:flex;justify-content:space-between;font-size:11px;color:#737f90}.pc-grade-summary b{color:#263247}.grade-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:#1764ed}.grade-a{background:#38b889}.grade-b{background:#f2b34b}.pc-outline-button{width:100%;margin-top:auto;background:#f0f5ff;color:#1764ed;font-size:11px;padding:11px}.pc-bottom-panel{margin-top:18px!important}.pc-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pc-feature-grid button{display:grid;gap:8px;text-align:left;background:#fbfcfe;border:1px solid #edf0f4;color:#263247;border-radius:11px;padding:15px}.pc-feature-grid b{font-size:12px}.pc-feature-grid small{font-size:10px;color:#929baa}.pc-feature-grid span{font-size:10px;color:#1764ed;font-weight:800}.desktop-sidebar{background:#1764ed!important;flex-basis:220px!important;padding:30px 16px!important}.sidebar-brand{font-size:31px!important}.sidebar-caption{padding-bottom:40px!important}.sidebar-menu{gap:9px!important}.sidebar-menu button{padding:14px 12px!important;border-radius:10px!important;font-size:13px!important}}
+/* Unified responsive dashboard visibility */
+#appShell.hidden{display:none!important}
+#appShell:not(.hidden){display:flex!important;width:100%;min-height:100vh}
+#dashboardPage{display:block}
+#desktopDashboard{display:none}
+#reportPage.hidden,#rosterPage.hidden,#dashboardPage.hidden,#desktopDashboard.hidden{display:none!important}
+@media(min-width:900px){
+  #dashboardPage{display:none!important}
+  #desktopDashboard{display:block!important;max-width:1600px;margin:0 auto}
+  #appShell .app-content{width:calc(100% - 224px);max-width:none;background:#f5f6fa;padding:34px 38px 55px}
+}
+@media(max-width:899px){
+  #dashboardPage:not(.hidden){display:block!important}
+  #desktopDashboard{display:none!important}
+  #appShell .app-content{width:100%;min-width:0;padding:22px 13px 104px}
+}
+body.force-desktop #dashboardPage{display:none!important}
+body.force-desktop #desktopDashboard{display:block!important}
+body.force-desktop #appShell:not(.hidden){min-width:1100px!important}
+
+/* PHONE ONLY LAYOUT */
+body.force-mobile{background:#eef1f5!important}
+body.force-mobile #appShell:not(.hidden){display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:100vh!important}
+body.force-mobile .desktop-sidebar{display:none!important}
+body.force-mobile #appShell .app-content{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:20px 13px 100px!important;background:#f3f5f9!important}
+body.force-mobile #dashboardPage:not(.hidden){display:block!important}
+body.force-mobile #desktopDashboard{display:none!important}
+body.force-mobile #reportPage.hidden,body.force-mobile #rosterPage.hidden{display:none!important}
+body.force-mobile .mobile-topbar{display:flex!important}
+body.force-mobile .tabs{display:flex!important;position:sticky;bottom:0;z-index:20;width:100%;max-width:none!important;margin:20px 0 0!important}
+body.force-mobile .tabs button{flex:1;min-width:0}
+body.force-mobile .dashboard-grid{grid-template-columns:1fr!important}
+body.force-mobile .dashboard-lower{grid-template-columns:1fr!important}
+body.force-mobile .panel{min-width:0!important}
+
+/* MOBILE BOTTOM NAV POSITION FIX */
+@media(max-width:899px){
+  body.force-mobile #appShell{display:block!important;min-height:100vh!important;height:auto!important}
+  body.force-mobile #appShell .app-content{display:block!important;min-height:100vh!important;height:auto!important;padding:20px 13px calc(112px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+  body.force-mobile #appShell .tabs{
+    position:fixed!important;
+    top:auto!important;
+    bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    left:12px!important;
+    right:12px!important;
+    width:auto!important;
+    height:66px!important;
+    min-height:66px!important;
+    margin:0!important;
+    padding:7px 8px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-around!important;
+    background:#fff!important;
+    border:1px solid #e6eaf0!important;
+    border-radius:18px!important;
+    box-shadow:0 8px 28px #1720331a!important;
+    z-index:9999!important;
+  }
+  body.force-mobile #appShell .tabs button{
+    position:static!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    height:50px!important;
+    min-height:50px!important;
+    margin:0!important;
+    padding:6px 4px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-direction:column!important;
+  }
+  body.force-mobile #appShell .tabs button span{font-size:20px!important}
+  body.force-mobile #appShell .tabs button small{font-size:10px!important}
+}
+</style></head><body>
+<section id="entryGate" class="entry-wrap">
+  <div id="loginPanel" class="entry-card">
+    <div class="entry-brand">VAS PORTAL</div>
+    <h1>로그인</h1>
+    <p class="sub">시스템 이용을 위해 접속 정보를 입력해 주세요.</p>
+    <label for="demoUser">아이디</label>
+    <input id="demoUser" autocomplete="username" placeholder="아이디 입력">
+    <label for="demoPass">비밀번호</label>
+    <input id="demoPass" type="password" autocomplete="off" placeholder="비밀번호 입력">
+    <button id="demoLogin" type="button">로그인</button>
+    <p class="entry-note">현재는 화면 확인을 위한 시범 로그인입니다. 입력한 정보는 확인하거나 저장하지 않으며, 실제 계정 인증 기능은 아직 연결되지 않았습니다. 실제 비밀번호를 입력하지 마세요.</p>
+    <p id="loginMessage" class="hint" role="status"></p>
+  </div>
+  <div id="systemPanel" class="entry-card hidden">
+    <div class="entry-brand">VAS PORTAL</div>
+    <h1>시스템 선택</h1>
+    <p class="sub">접속할 시스템을 선택해 주세요.</p>
+    <div class="system-choice">
+      <button id="openPES" type="button"><strong>PES</strong><span>Personnel &amp; Evaluation System →</span></button>
+      <button id="openVAS" type="button"><strong>VAS</strong><span>Administration System →</span></button>
+    </div>
+  </div>
+  <div id="pesPanel" class="pes-shell hidden">
+    <header class="pes-header"><div><div class="pes-brand">PES</div><div class="pes-subtitle">근무성적평정시스템</div></div><button id="backToSystems" class="pes-back" type="button">시스템 선택</button></header>
+    <section class="pes-summary">
+      <div class="pes-summary-title"><div><p class="eyebrow">PERSONNEL EVALUATION</p><h1>근무성적평정</h1><p class="hint">간부별 실적을 입력하고 종합 점수와 평어를 관리합니다.</p></div><button id="pesExport" type="button" class="pes-export">명부 내보내기</button></div>
+      <div class="pes-stats"><div><small>평정 인원</small><strong id="pesCount">0명</strong></div><div><small>평균 점수</small><strong id="pesAverage">0점</strong></div><div><small>수 등급</small><strong id="pesTopCount">0명</strong></div></div>
+    </section>
+    <section class="pes-layout">
+      <form id="pesForm" class="pes-card">
+        <div class="pes-card-heading"><div><p class="eyebrow">MEMBER RECORD</p><h2 id="pesFormTitle">인원 등록</h2></div><span class="pes-step">01</span></div>
+        <label for="pesName">닉네임</label><input id="pesName" required placeholder="간부 닉네임">
+        <div class="pes-two"><div><label for="pesRank">계급</label><input id="pesRank" required placeholder="예: 중사"></div><div><label for="pesRole">직책 / 소속</label><input id="pesRole" placeholder="예: 3중대 분대장"></div></div>
+        <label for="pesDuty">국방인사정보체계 점수</label><input id="pesDuty" type="number" min="0" max="100" step="1" value="0" required>
+        <label for="pesWorkStatus">20점 미만일 때 업무 상태</label><select id="pesWorkStatus"><option value="minimum">최소업무량 충족 (10점)</option><option value="below">최소업무량 미충족 (5점)</option><option value="none">업무 미수행 (0점)</option></select>
+        <label for="pesRecruit">모병 인원</label><input id="pesRecruit" type="number" min="0" step="1" value="0" required>
+        <div class="pes-section-label">가산점 항목</div>
+        <label for="pesRecommend">중대본부 추천 점수 (대대본부 허가 필요)</label><input id="pesRecommend" type="number" min="0" max="25" step="1" value="0">
+        <div class="pes-checks"><label><input id="pesRecruiter" type="checkbox"> 모병관 (+10점)</label><label><input id="pesPromotion" type="checkbox"> 평정 당일 주간 진급 (+20점)</label><label><input id="pesNewcomer" type="checkbox"> 신규 전입 기간 대상자 (+10점)</label></div>
+        <label for="pesDeduction">감점 (강도에 따라 직접 입력)</label><input id="pesDeduction" type="number" min="0" step="1" value="0">
+        <p class="hint">가산점 합계는 최대 25점으로 제한됩니다. 감점은 제한 없이 반영됩니다.</p>
+        <div class="pes-form-actions"><button type="submit" id="pesSave">인원 등록</button><button type="button" id="pesCancel" class="secondary hidden">수정 취소</button></div>
+        <p class="hint" id="pesFormMessage" role="status"></p>
+      </form>
+      <section class="pes-card pes-roster-card">
+        <div class="pes-card-heading"><div><p class="eyebrow">EVALUATION ROSTER</p><h2>평정 인원명부</h2></div><span class="pes-step">02</span></div>
+        <div class="pes-table-wrap"><table class="pes-table"><thead><tr><th>닉네임 / 계급</th><th>직무</th><th>모병</th><th>가산</th><th>감점</th><th>총점</th><th>평어</th><th>관리</th></tr></thead><tbody id="pesRows"><tr><td colspan="8" class="pes-empty">등록된 인원이 없습니다.</td></tr></tbody></table></div>
+        <div class="pes-grade-key"><strong>평어제 기준</strong><span>수 75점 이상</span><span>우 55점 이상</span><span>미 35점 이상</span><span>양 15점 이상</span><span>가 15점 미만</span></div>
+        <p class="hint">자료는 현재 사용 중인 브라우저에만 저장됩니다. 다른 기기와 공유하거나 장기간 보관하려면 추후 서버 연결이 필요합니다.</p>
+      </section>
+    </section>
+  </div>
+</section>
+<main id="appShell" class="hidden">
+<aside class="desktop-sidebar"><div class="sidebar-brand">VAS</div><div class="sidebar-caption">대대행정시스템</div><div class="sidebar-menu"><button id="sideHome" type="button" class="active">⌂ <span>대시보드</span></button><button id="sideReport" type="button">▤ <span>본부보고</span></button><button id="sideRoster" type="button">⇄ <span>전출입 관리</span></button><button type="button" onclick="backToSystems()">◈ <span>시스템 선택</span></button></div><div class="sidebar-footer">ADMIN PORTAL</div></aside>
+<div class="app-content">
+<header class="mobile-topbar"><div class="mobile-brand"><span class="brand-symbol">V</span><div class="mobile-brand-text"><strong>VAS</strong><small>대대행정시스템</small></div></div><div class="top-actions"><button type="button" aria-label="알림" class="top-icon">♧</button><button type="button" aria-label="메뉴" class="top-icon">☰</button><span class="user-dot">A</span></div></header>
+<header class="app-header"><div><h1 id="siteHeading">VAS</h1><p class="sub">대대행정시스템</p></div><span class="header-mark">ADMIN PORTAL</span></header>
+<section id="dashboardPage"><div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h2>대대 행정 대시보드</h2><p class="hint">필요한 행정 업무를 선택해 주세요.</p></div><span class="date-chip">VAS PORTAL</span></div><div class="dashboard-grid"><button class="dash-card primary-card" type="button" onclick="tab('report')"><span class="dash-icon">▤</span><span class="dash-title">본부보고</span><span class="dash-desc">각종 보고서 자동 작성 및 복사</span><span class="dash-arrow">→</span></button><button class="dash-card" type="button" onclick="tab('roster')"><span class="dash-icon">⇄</span><span class="dash-title">전출입 관리</span><span class="dash-desc">인원 변동 자료 정리 및 변환</span><span class="dash-arrow">→</span></button></div><div class="dashboard-lower"><div class="dash-info"><p class="eyebrow">QUICK ACCESS</p><h3>빠른 업무 시작</h3><p>보고 내용을 붙여넣고 자동으로 정리해 보세요.</p><button type="button" onclick="tab('report')">본부보고 열기 <span>→</span></button></div><div class="dash-info pale"><p class="eyebrow">WORKSPACE</p><h3>전출입 워크스페이스</h3><p>중대별 인원 변동을 스프레드시트 형식으로 변환합니다.</p><button type="button" onclick="tab('roster')">전출입 관리 열기 <span>→</span></button></div></div></section>
+<section id="desktopDashboard">
+<div class="pc-welcome"><div><p class="pc-eyebrow">VAS ADMINISTRATION PORTAL</p><h2>대대 행정 대시보드</h2><p>오늘의 주요 업무와 시스템 현황을 확인하세요.</p></div><div class="pc-date">ADMIN WORKSPACE</div></div>
+<div class="pc-metrics">
+<button class="pc-metric" onclick="tab('report')" type="button"><span class="pc-metric-icon blue">▤</span><span class="pc-metric-label">본부보고</span><strong>보고서 작성</strong><small>자동 분석 및 복사</small></button>
+<button class="pc-metric" onclick="tab('roster')" type="button"><span class="pc-metric-icon orange">⇄</span><span class="pc-metric-label">전출입 관리</span><strong>인원 변동 정리</strong><small>시트 데이터 자동 변환</small></button>
+<button class="pc-metric" onclick="backToSystems()" type="button"><span class="pc-metric-icon green">P</span><span class="pc-metric-label">PES 시스템</span><strong id="pcPesCount">0명</strong><small>등록된 평정 인원</small></button>
+<button class="pc-metric" onclick="backToSystems()" type="button"><span class="pc-metric-icon violet">★</span><span class="pc-metric-label">평균 평정 점수</span><strong id="pcPesAverage">—</strong><small>등록 인원 기준</small></button>
+</div>
+<div class="pc-main-grid">
+<section class="pc-panel"><div class="pc-panel-heading"><div><span class="pc-eyebrow">WORKSPACE</span><h3>업무 바로가기</h3></div><span class="pc-more">•••</span></div>
+<div class="pc-shortcuts">
+<button onclick="tab('report')" type="button"><span class="pc-shortcut-icon">▤</span><span><b>본부보고 작성</b><small>보고 원문을 분석해 본부보고 생성</small></span><i>↗</i></button>
+<button onclick="tab('roster')" type="button"><span class="pc-shortcut-icon orange">⇄</span><span><b>전출입 워크스페이스</b><small>전입·퇴출 명단을 시트 형식으로 변환</small></span><i>↗</i></button>
+<button onclick="backToSystems()" type="button"><span class="pc-shortcut-icon green">P</span><span><b>근무성적평정시스템</b><small>PES에서 간부 실적과 평어 관리</small></span><i>↗</i></button>
+</div>
+<div class="pc-chart-area"><div><span class="pc-eyebrow">ADMIN TOOLS</span><h3>행정 업무 관리</h3><p>필요한 메뉴를 선택해 작업을 시작할 수 있습니다.</p></div><div class="pc-chart-bars" aria-hidden="true"><span style="height:38%"></span><span style="height:55%"></span><span style="height:46%"></span><span style="height:72%"></span><span style="height:61%"></span><span style="height:88%"></span><span style="height:70%"></span><span style="height:96%"></span><span style="height:78%"></span><span style="height:100%"></span><span style="height:84%"></span><span style="height:92%"></span></div><small class="pc-chart-caption">장식용 그래픽 · 실제 업무 통계가 아닙니다.</small></div>
+</section>
+<section class="pc-panel pc-side-panel"><div class="pc-panel-heading"><div><span class="pc-eyebrow">EVALUATION</span><h3>PES 평정 현황</h3></div><span class="pc-more">•••</span></div><div class="pc-donut-wrap"><div class="pc-donut"><div><strong id="pcPesDonutCount">0</strong><small>등록 인원</small></div></div></div><div class="pc-grade-summary"><div><span><i class="grade-dot"></i>수 등급</span><b id="pcGradeS">0명</b></div><div><span><i class="grade-dot grade-a"></i>우 등급</span><b id="pcGradeA">0명</b></div><div><span><i class="grade-dot grade-b"></i>미·양·가</span><b id="pcGradeEtc">0명</b></div></div><button class="pc-outline-button" onclick="backToSystems()" type="button">PES 시스템 열기 →</button></section>
+</div>
+<section class="pc-panel pc-bottom-panel"><div class="pc-panel-heading"><div><span class="pc-eyebrow">QUICK OVERVIEW</span><h3>주요 기능</h3></div><span class="pc-more">•••</span></div><div class="pc-feature-grid"><button onclick="tab('report')" type="button"><b>본부보고</b><small>전역 · 휴가 · 전출 · 겸직 · 표창 등</small><span>업무 열기 →</span></button><button onclick="tab('roster')" type="button"><b>전출입 관리</b><small>3중대·4중대 인원 변동 자료 정리</small><span>업무 열기 →</span></button><button onclick="backToSystems()" type="button"><b>PES 근무성적평정</b><small>간부별 점수 및 평어 확인</small><span>시스템 열기 →</span></button></div></section>
+</section>
+<div class="tabs"><button id="homeTab" class="secondary" type="button" onclick="tab('home')"><span>⌂</span><small>홈</small></button><button id="reportTab" type="button" onclick="tab('report')"><span>▤</span><small>본부보고</small></button><button id="rosterTab" class="secondary" type="button" onclick="tab('roster')"><span>⇄</span><small>전출입</small></button><button id="systemTab" class="secondary" type="button" onclick="backToSystems()"><span>◈</span><small>시스템</small></button></div>
+<section id="reportPage" class="hidden">
+<div class="panel"><span class="pill">자동 인식</span><label for="reportRaw">중대 보고 원문 붙여넣기</label><textarea id="reportRaw" placeholder="보고 내용을 그대로 붙여넣으세요. 보고 종류를 따로 선택할 필요가 없습니다."></textarea><div class="status" id="reportStatus">원문을 붙여넣으면 자동으로 분석합니다.</div></div>
+<div class="panel"><label for="reportTitle">본부보고 제목</label><input id="reportTitle" placeholder="보고종류 - 닉네임"><label for="reportBody">본부보고 내용</label><textarea id="reportBody" class="output" placeholder="분석된 본부보고가 여기에 표시됩니다."></textarea><div class="actions"><button id="makeReport" type="button">본부보고 생성</button><button id="copyReport" class="secondary" type="button">제목 및 내용 복사</button></div><p class="hint">전출은 영관급 장교 이상 승인 사진, 표창은 증빙 사진을 별도로 첨부하세요.</p></div>
+</section>
+<section id="rosterPage" class="hidden">
+<div class="panel"><span class="pill">워크스페이스 자동 변환</span><label for="rosterRaw">중대 전출입 보고 원문 붙여넣기</label><textarea id="rosterRaw" placeholder="[3중대 전출입 인원 보고]&#10;날짜 : 2026-12-06&#10;전입 : 2 [donsiu5 (이등병), dlgusgml1212 (이등병)]&#10;퇴출 : 0"></textarea><div class="actions"><button id="pasteRoster" type="button">원문 붙여넣기</button><button id="clearRosterRaw" class="secondary" type="button">원문 초기화</button></div><label for="rosterUnit">중대 선택</label><select id="rosterUnit" required><option value="">중대를 선택하세요</option><option value="3중대">3중대</option><option value="4중대">4중대</option></select><div class="status" id="rosterStatus">원문을 붙여넣으면 아래 양식이 자동으로 채워집니다.</div></div>
+<div class="panel">
+<span class="pill">시트 붙여넣기 데이터</span>
+<p class="hint">분석 결과는 보고서 모양이 아니라 스프레드시트에 바로 붙여넣는 행 데이터로만 표시됩니다.</p>
+<label for="rosterOutput">시트에 붙여넣을 데이터 (B~G열)</label><textarea id="rosterOutput" class="output" placeholder="닉네임\t중대\t계급\t날짜\t변동 종류\t비고" readonly></textarea>
+<div class="actions"><button id="copyRoster" type="button">시트용 데이터 복사</button><button id="clearRoster" class="secondary" type="button">초기화</button></div>
+<p class="hint">복사한 데이터는 탭으로 구분된 6개 열입니다: B 닉네임, C 중대, D 계급, E 날짜, F 변동 종류, G 비고. 스프레드시트에서 A열을 비워두고 B열의 첫 빈 행을 선택해 붙여넣으세요.</p></div>
+</section></div></main>
+<script>
+(function(){try{const q=new URLSearchParams(location.search);if(q.has("desktop")){document.body.classList.add("force-desktop");const v=document.querySelector('meta[name="viewport"]');if(v)v.setAttribute("content","width=1100,initial-scale=1,viewport-fit=cover");}}catch(e){}})();
+
+
+const $=id=>document.getElementById(id);
+function showEntryPanel(panel){["loginPanel","systemPanel","pesPanel"].forEach(id=>$(id).classList.toggle("hidden",id!==panel));}
+$("demoLogin").addEventListener("click",()=>{
+  const user=$("demoUser").value.trim(), pass=$("demoPass").value;
+  if(user!=="test"||pass.split("").map(ch=>ch.charCodeAt(0)).join(",")!=="49,48,49,57"){$("loginMessage").textContent="아이디 또는 비밀번호가 올바르지 않습니다.";return;}
+  $("demoPass").value="";
+  $("loginMessage").textContent="";
+  showEntryPanel("systemPanel");
+});
+$("openVAS").addEventListener("click",()=>{
+  const entry=$("entryGate"),app=$("appShell");
+  document.body.classList.add("force-mobile");
+  entry.classList.add("hidden");
+  app.classList.remove("hidden");
+  app.style.setProperty("display","flex","important");
+  $("dashboardPage").classList.remove("hidden");
+  $("desktopDashboard").style.setProperty("display","none","important");
+  $("reportPage").classList.add("hidden");
+  $("rosterPage").classList.add("hidden");
+  $("homeTab").classList.add("selected");
+  $("reportTab").classList.remove("selected");
+  $("rosterTab").classList.remove("selected");
+  window.scrollTo(0,0);
+});
+$("openPES").addEventListener("click",()=>{$("entryGate").classList.add("pes-active");showEntryPanel("pesPanel");renderPES();});
+$("backToSystems").addEventListener("click",()=>{$("entryGate").classList.remove("pes-active");showEntryPanel("systemPanel");});
+
+document.title="VAS | 대대행정시스템";
+const mentions="<@&1318388232282701855>\n<@&1376846176175001600>";
+function tab(which){const home=which==="home",report=which==="report",roster=which==="roster";$("dashboardPage").classList.toggle("hidden",!home);$("reportPage").classList.toggle("hidden",!report);$("rosterPage").classList.toggle("hidden",!roster);["homeTab","reportTab","rosterTab"].forEach((id,i)=>$(id).classList.toggle("selected",[home,report,roster][i]));$("sideHome").classList.toggle("active",home);$("sideReport").classList.toggle("active",report);$("sideRoster").classList.toggle("active",roster);}
+function updateDesktopPESummary(){try{const list=JSON.parse(localStorage.getItem("vasPesRoster")||"[]");const score=x=>{const d=Number(x.duty)||0;const duty=d>=80?60:d>=60?50:d>=40?40:d>=30?30:d>=20?20:x.workStatus==="minimum"?10:x.workStatus==="below"?5:0;const n=Number(x.recruit)||0;const rec=n>=5?40:n>=3?30:n===2?10:n===1?5:0;const bonus=Math.min(25,(Number(x.recommend)||0)+(x.recruiter?10:0)+(x.promotion?20:0)+(x.newcomer?10:0));return Math.max(0,duty+rec+bonus-(Number(x.deduction)||0));};const scores=list.map(score),grades=scores.map(s=>s>=75?"수":s>=55?"우":s>=35?"미":s>=15?"양":"가");const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};set("pcPesCount",list.length+"명");set("pcPesDonutCount",list.length);set("pcPesAverage",scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"점":"—");set("pcGradeS",grades.filter(x=>x==="수").length+"명");set("pcGradeA",grades.filter(x=>x==="우").length+"명");set("pcGradeEtc",grades.filter(x=>!["수","우"].includes(x)).length+"명");}catch(e){}}
+function backToSystems(){$("entryGate").classList.remove("hidden","pes-active");showEntryPanel("systemPanel");$("appShell").classList.add("hidden");}
+$("homeTab").addEventListener("click",()=>tab("home"));$("reportTab").addEventListener("click",()=>tab("report"));$("rosterTab").addEventListener("click",()=>tab("roster"));$("sideHome").addEventListener("click",()=>tab("home"));$("sideReport").addEventListener("click",()=>tab("report"));$("sideRoster").addEventListener("click",()=>tab("roster"));
+function clean(s){return s.replace(/<@&\d+>/g,"").trim()}
+function getLine(raw,labels){for(const line of raw.split(/\r?\n/)){const m=line.match(/^\s*([^:：]+)\s*[:：]\s*(.*)$/);if(m&&labels.some(x=>m[1].trim().includes(x)))return clean(m[2]);}return ""}
+function detectReport(raw){
+ const low=raw.toLowerCase();
+ const types=[["전역",/전역사유|보고 종류\s*[:：]\s*전역/],["휴가",/휴가 사유|보고 종류\s*[:：]\s*휴가/],["전출",/전출 부대|전출 사유|보고 종류\s*[:：]\s*전출/],["겸직",/겸직 사유|겸직 부대|겸직요청/],["표창",/표창 사유|표창 종류|보고 종류\s*[:：]\s*표창/],["닉네임 변경",/닉네임 변동|변경전/],["계정 변경",/변동 할 계정/]];
+ for(const [n,re] of types)if(re.test(raw))return n;
+ const kind=getLine(raw,["보고 종류"]);return kind||"보고";
+}
+function parseReport(){
+ const raw=$("reportRaw").value.trim();if(!raw)return;
+ const kind=detectReport(raw), identity=getLine(raw,["닉네임 및 계급","이름 및 계급","이름 & 계급","닉네임"]);
+ const nick=identity.split(/[\/|]/)[0].trim()||"대상자";
+ const title=kind+" - "+nick;
+ const body=raw.split(/\r?\n/).map(clean).filter(x=>x&&!/^\s*<@&\d+>\s*$/.test(x)).join("\n");
+ $("reportTitle").value=title;$("reportBody").value=body+"\n\n"+mentions;
+ $("reportStatus").textContent="자동 인식 완료 · "+kind+" · "+nick;
+}
+$("reportRaw").addEventListener("input",parseReport);
+$("makeReport").addEventListener("click",()=>{parseReport();if(!$("reportRaw").value.trim())alert("보고 원문을 먼저 붙여넣어 주세요.")});
+async function copyText(text,area){try{await navigator.clipboard.writeText(text);alert("복사했습니다.")}catch(e){area.focus();area.select();alert("자동 복사가 제한됐어요. 선택된 내용을 길게 눌러 복사해 주세요.")}}
+$("copyReport").addEventListener("click",()=>{const title=$("reportTitle").value,body=$("reportBody").value;if(!body){alert("먼저 원문을 붙여넣어 주세요.");return}copyText(title+"\n"+body,$("reportBody"))});
+function parseRoster(){
+ const raw=$("rosterRaw").value.trim();
+ if(!raw){$("rosterOutput").value="";$("rosterStatus").textContent="전출입 보고를 붙여넣어 주세요.";return}
+ const unitM=raw.match(/\[\s*(\d+)\s*중대\s*전출입\s*인원\s*보고\s*\]/);
+ const unit=unitM?unitM[1]+"중대":$("rosterUnit").value;
+ const dateM=raw.match(/날짜\s*[:：]\s*(\d{4}-\d{1,2}-\d{1,2})/);
+ const date=dateM?dateM[1]:"";
+ function extract(label){
+  const lines=raw.split(/\r?\n/);
+  const idx=lines.findIndex(x=>new RegExp("^\\s*"+label+"\\s*[:：]").test(x));
+  if(idx<0)return [];
+  let body=lines[idx].replace(/^.*?[:：]/,"").trim();
+  body=body.replace(/<@&\d+>/g,"").replace(/<@!?\d+>/g,"").trim();
+  const bracket=body.match(/\d+\s*\[([\s\S]*?)\](.*)$/);
+  let trailingStatus="";
+  if(bracket){
+   body=bracket[1];
+   const tail=bracket[2].trim().match(/^[-–—]\s*(.+)$/);
+   if(tail)trailingStatus=tail[1].trim();
+  }else body=body.replace(/^\d+\s*/,"").replace(/^\(/,"").replace(/\)$/,"");
+  const found=[];
+  for(const part0 of body.split(",")){
+   const part=part0.trim().replace(/^\[/,"").replace(/\]$/,"").trim();
+   if(!part)continue;
+   const m=part.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+   if(!m)continue;
+   let before=m[1].trim(),status=trailingStatus||(label==="전입"?"전입":"퇴출"),name=before;
+   const dash=before.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+   if(dash){status=dash[1].trim();name=dash[2].trim();}
+   if(name&&m[2].trim())found.push({name,rank:m[2].trim(),status});
+  }
+  return found;
+ }
+ const incoming=extract("전입"),outgoing=extract("퇴출");
+ const rows=[...incoming,...outgoing].map(x=>[x.name,unit,x.rank,date,x.status,"N/A"].join("\t"));
+ $("rosterOutput").value=rows.join("\n");
+ $("rosterStatus").textContent=rows.length
+  ?"분석 완료 · "+rows.length+"행 생성 · 전입 "+incoming.length+"명 / 퇴출 "+outgoing.length+"명"+(!unit?" · 중대를 선택해 주세요":"")
+  :"인원을 찾지 못했습니다. 날짜, 전입, 퇴출 항목과 '[닉네임 (계급)]' 형식을 확인해 주세요.";
+}
+$("rosterRaw").addEventListener("input",parseRoster);
+$("rosterUnit").addEventListener("change",parseRoster);
+$("pasteRoster").addEventListener("click",async()=>{try{$("rosterRaw").value=await navigator.clipboard.readText();parseRoster();}catch(e){$("rosterRaw").focus();alert("자동 붙여넣기가 제한됐어요. 입력칸을 길게 눌러 '붙여넣기'를 선택해 주세요.");}});
+$("clearRosterRaw").addEventListener("click",()=>{$("rosterRaw").value="";parseRoster();$("rosterStatus").textContent="원문을 초기화했습니다.";});
+$("copyRoster").addEventListener("click",()=>{parseRoster();if(!$("rosterOutput").value){alert("복사할 인원이 없습니다.");return}copyText($("rosterOutput").value,$("rosterOutput"))});
+$("clearRoster").addEventListener("click",()=>{$("rosterRaw").value="";$("rosterOutput").value="";$("rosterStatus").textContent="붙여넣으면 자동으로 분석합니다.";});
+
+/* PES scoring and roster */
+let pesRecords=[],pesEditingId=null;
+try{pesRecords=JSON.parse(localStorage.getItem("vasPesRoster")||"[]");if(!Array.isArray(pesRecords))pesRecords=[];}catch(e){pesRecords=[];}
+function pesDutyPoints(score,status){score=Number(score)||0;if(score>=80)return 60;if(score>=60)return 50;if(score>=40)return 40;if(score>=30)return 30;if(score>=20)return 20;return status==="minimum"?10:status==="below"?5:0;}
+function pesRecruitPoints(n){n=Math.max(0,Number(n)||0);return n>=5?40:n===4?30:n===3?30:n===2?10:n===1?5:0;}
+function pesCalculate(x){const duty=pesDutyPoints(x.duty,x.workStatus),recruit=pesRecruitPoints(x.recruit),bonusRaw=(Number(x.recommend)||0)+(x.recruiter?10:0)+(x.promotion?20:0)+(x.newcomer?10:0),bonus=Math.min(25,bonusRaw),deduction=Math.max(0,Number(x.deduction)||0),total=Math.max(0,duty+recruit+bonus-deduction),grade=total>=75?"수":total>=55?"우":total>=35?"미":total>=15?"양":"가";return{duty,recruit,bonus,deduction,total,grade};}
+function pesSave(){try{localStorage.setItem("vasPesRoster",JSON.stringify(pesRecords));}catch(e){$("pesFormMessage").textContent="브라우저 저장 공간에 저장하지 못했습니다.";}}
+function pesEscape(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderPES(){const rows=$("pesRows");if(!rows)return;const scored=pesRecords.map(x=>({...x,...pesCalculate(x)}));$("pesCount").textContent=scored.length+"명";$("pesAverage").textContent=(scored.length?Math.round(scored.reduce((a,x)=>a+x.total,0)/scored.length):0)+"점";$("pesTopCount").textContent=scored.filter(x=>x.grade==="수").length+"명";rows.innerHTML=scored.length?scored.map(x=>'<tr><td>'+pesEscape(x.name)+'<br><span style="font-weight:500;color:#8993a2">'+pesEscape(x.rank)+' · '+pesEscape(x.role||"미지정")+'</span></td><td>'+x.duty+'</td><td>'+x.recruit+'</td><td>'+x.bonus+'</td><td>'+x.deduction+'</td><td class="pes-score">'+x.total+'</td><td><span class="pes-grade">'+x.grade+'</span></td><td><div class="pes-row-actions"><button type="button" data-edit="'+pesEscape(x.id)+'">수정</button><button type="button" class="delete" data-delete="'+pesEscape(x.id)+'">삭제</button></div></td></tr>').join(""):'<tr><td colspan="8" class="pes-empty">등록된 인원이 없습니다.</td></tr>';rows.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>pesEdit(b.dataset.edit)));rows.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>pesDelete(b.dataset.delete)));}
+function pesResetForm(){pesEditingId=null;$("pesForm").reset();$("pesDuty").value=0;$("pesRecruit").value=0;$("pesRecommend").value=0;$("pesDeduction").value=0;$("pesFormTitle").textContent="인원 등록";$("pesSave").textContent="인원 등록";$("pesCancel").classList.add("hidden");}
+function pesEdit(id){const x=pesRecords.find(r=>r.id===id);if(!x)return;pesEditingId=id;$("pesName").value=x.name;$("pesRank").value=x.rank;$("pesRole").value=x.role||"";$("pesDuty").value=x.duty;$("pesWorkStatus").value=x.workStatus;$("pesRecruit").value=x.recruit;$("pesRecommend").value=x.recommend;$("pesRecruiter").checked=x.recruiter;$("pesPromotion").checked=x.promotion;$("pesNewcomer").checked=x.newcomer;$("pesDeduction").value=x.deduction;$("pesFormTitle").textContent="인원 정보 수정";$("pesSave").textContent="수정 내용 저장";$("pesCancel").classList.remove("hidden");$("pesForm").scrollIntoView({behavior:"smooth",block:"start"});}
+function pesDelete(id){if(!confirm("이 인원 기록을 삭제할까요?"))return;pesRecords=pesRecords.filter(x=>x.id!==id);pesSave();renderPES();}
+$("pesForm").addEventListener("submit",e=>{e.preventDefault();const x={id:pesEditingId||("p"+Date.now()+Math.random().toString(16).slice(2)),name:$("pesName").value.trim(),rank:$("pesRank").value.trim(),role:$("pesRole").value.trim(),duty:Number($("pesDuty").value),workStatus:$("pesWorkStatus").value,recruit:Number($("pesRecruit").value),recommend:Number($("pesRecommend").value),recruiter:$("pesRecruiter").checked,promotion:$("pesPromotion").checked,newcomer:$("pesNewcomer").checked,deduction:Number($("pesDeduction").value)};if(!x.name||!x.rank)return;if(pesEditingId)pesRecords=pesRecords.map(r=>r.id===pesEditingId?x:r);else pesRecords.push(x);pesSave();pesResetForm();renderPES();$("pesFormMessage").textContent="인원 정보가 저장되었습니다.";});
+$("pesCancel").addEventListener("click",pesResetForm);
+$("pesExport").addEventListener("click",()=>{const head=["닉네임","계급","직책/소속","직무수행능력","모병인원","가산점","감점","총점","평어"];const lines=pesRecords.map(x=>{const s=pesCalculate(x);return[x.name,x.rank,x.role,s.duty,s.recruit,s.bonus,s.deduction,s.total,s.grade].join("\t")});const blob=new Blob(["\uFEFF"+[head.join("\t"),...lines].join("\n")],{type:"text/tab-separated-values;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PES_근무성적평정_인원명부.tsv";a.click();URL.revokeObjectURL(url);});
+</script></body></html>
