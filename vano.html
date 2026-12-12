@@ -14376,3 +14376,38 @@ html body.portal-approved #v49-roster .v49-table tbody tr:last-child > td:last-c
   }
 }
 </style>
+
+<!-- VANO entry correction: show the PES login page first; keep the gateway for post-login system switching. -->
+<style id="vano-pes-first-entry">
+  body:not(.portal-approved) #ntc-gateway { display: none !important; }
+  body:not(.portal-approved) #login-overlay:not(.v117-authorized) {
+    display: flex !important;
+  }
+  body.portal-approved #login-overlay { display: none !important; }
+  #login-overlay .portal-login-shell:before { display: none !important; content: none !important; }
+</style>
+<script id="vano-pes-first-entry-js">
+(function () {
+  'use strict';
+  function applyPesFirstEntry() {
+    const gate = document.getElementById('ntc-gateway');
+    const login = document.getElementById('login-overlay');
+    if (!document.body.classList.contains('portal-approved')) {
+      if (gate) gate.hidden = true;
+      if (login) {
+        login.classList.remove('v117-authorized');
+        login.style.display = 'flex';
+      }
+    }
+    const subtitle = document.querySelector('#login-overlay .portal-brand h1 span');
+    if (subtitle) subtitle.textContent = 'PES';
+    const submit = document.querySelector('#login-overlay .portal-login-submit');
+    if (submit) submit.textContent = 'PES 로그인';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyPesFirstEntry, { once: true });
+  } else {
+    applyPesFirstEntry();
+  }
+})();
+</script>
