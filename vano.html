@@ -3972,6 +3972,28 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
  window.addEventListener('pageshow',()=>{if($('ntc-gateway')?.dataset.nonsanMode==='true')showNonsanLogin()});
 })();
 </script>
+
+<style id="vano-first-entry-screen-fix">
+#login-overlay:not(.v117-authorized){display:none!important}
+#login-overlay.v117-authorized{display:flex!important}
+#ntc-gateway:not([hidden]){display:grid!important;z-index:2147483000!important}
+#ntc-gateway .ntc-entry{width:min(100%,520px);padding:28px 22px 34px}
+#ntc-gateway .ntc-heading{color:#15191e!important;font-size:clamp(34px,5vw,48px)!important;letter-spacing:-1.4px;text-shadow:none!important}
+#ntc-gateway .ntc-subheading{margin:7px 0 25px;color:#747d86!important;font-size:14px!important;letter-spacing:.015em!important;text-shadow:none!important}
+#ntc-gateway .ntc-gateway-shade{background:linear-gradient(155deg,rgba(247,247,245,.72),rgba(247,247,245,.83) 55%,rgba(247,247,245,.9))!important}
+#ntc-gateway .ntc-panel{max-width:410px;padding:27px 28px 22px;border-radius:13px;box-shadow:0 14px 40px rgba(20,28,36,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ntc-gateway .ntc-panel h2{text-align:center;font-size:20px!important;margin-bottom:19px!important}
+#ntc-gateway .ntc-panel>p:not(.ntc-error){display:none}
+#ntc-gateway .ntc-field{margin-bottom:14px}
+#ntc-gateway .ntc-field input{border-radius:10px;min-height:43px}
+#ntc-gateway .ntc-primary{border-radius:9px;background:#6b8298!important;min-height:44px}
+#ntc-gateway .ntc-primary:hover{background:#526b83!important}
+#ntc-gateway .ntc-help{display:none}
+#ntc-gateway #ntc-open-nonsan-login{display:block;margin:12px auto 0;padding:7px 12px;min-height:0;background:transparent;border:0;box-shadow:none;color:#68727c;font-size:11px;font-weight:650;text-decoration:underline}
+#ntc-gateway #ntc-open-nonsan-login:hover{color:#202a35}
+#ntc-gateway .ntc-footer-note{color:#858b91}
+@media(max-width:600px){#ntc-gateway .ntc-entry{padding:22px 16px}#ntc-gateway .ntc-panel{padding:23px 20px 19px}}
+</style>
 </head>
 <body>
 
