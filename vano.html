@@ -3936,7 +3936,7 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
    const gate=$('ntc-gateway'); if(!gate)return;
    gate.dataset.nonsanMode='true';
    $('ntc-login-screen').hidden=false;$('ntc-select-screen').hidden=true;$('ntc-construction-screen').hidden=true;
-   $('ntc-heading')?.replaceChildren(document.createTextNode('논산인사행정시스템'));
+   gate.querySelector('.ntc-heading')?.replaceChildren(document.createTextNode('논산인사행정시스템'));
    const h=gate.querySelector('.ntc-panel h2'); if(h)h.textContent='논산인사행정시스템 로그인';
    const p=gate.querySelector('.ntc-panel form > p'); if(p)p.textContent='논산 인사행정시스템에 접속하려면 계정으로 로그인해 주세요.';
    const help=gate.querySelector('.ntc-help'); if(help)help.textContent='군사경찰단 계정을 사용합니다.';
@@ -3948,7 +3948,7 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
    const h=gate.querySelector('.ntc-panel h2');if(h)h.textContent='수도방위사령부 통합로그인';
    const p=gate.querySelector('.ntc-panel form > p');if(p)p.textContent='군사경찰단 계정으로 로그인해 주세요.';
    const help=gate.querySelector('.ntc-help');if(help)help.textContent='VANO · 통합행정시스템';
-   $('ntc-heading')?.replaceChildren(document.createTextNode('VANO'));
+   gate.querySelector('.ntc-heading')?.replaceChildren(document.createTextNode('VANO'));
    gate.hidden=false;$('ntc-login-screen').hidden=false;$('ntc-select-screen').hidden=true;$('ntc-construction-screen').hidden=true;
  }
  document.addEventListener('DOMContentLoaded',()=>{
@@ -3958,7 +3958,7 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
      if($('ntc-gateway')?.dataset.nonsanMode!=='true')return;
      e.preventDefault();e.stopImmediatePropagation();
      const name=$('ntc-gateway-name').value.trim(),pw=$('ntc-gateway-password').value;
-     const rows=Array.isArray(window.accounts)?window.accounts:[];
+     const rows=typeof accounts!=='undefined'&&Array.isArray(accounts)?accounts:[];
      const matches=rows.filter(a=>String(a.name||'').trim().toLowerCase()===name.toLowerCase());
      const acc=matches.length===1&&String(matches[0].password)===pw&&matches[0].approved!==false?matches[0]:null;
      $('ntc-gateway-password').value='';
@@ -3998,8 +3998,8 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
         <h2>이용할 시스템을 선택해 주세요</h2>
         <p id="ntc-welcome">이용할 행정 시스템을 선택해 주세요.</p>
         <div class="ntc-system-list">
-          <button type="button" class="ntc-system" id="ntc-open-guard"><span class="ntc-system-icon" aria-hidden="true">▣</span><span class="ntc-system-text"><strong>PES</strong><small>인사평정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
-          <button type="button" class="ntc-system" id="ntc-open-nonsan"><span class="ntc-system-icon" aria-hidden="true">⌂</span><span class="ntc-system-text"><strong>VAS</strong><small>대대 통합행정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="ntc-system" id="ntc-open-guard"><span class="ntc-system-icon" aria-hidden="true">▣</span><span class="ntc-system-text"><strong>VAS</strong><small>대대 통합행정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="ntc-system" id="ntc-open-nonsan"><span class="ntc-system-icon" aria-hidden="true">⌂</span><span class="ntc-system-text"><strong>PES</strong><small>인사평정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
         </div>
         <button type="button" class="ntc-step-back" id="ntc-gateway-signout">← 다른 계정으로 로그인</button>
       </div>
