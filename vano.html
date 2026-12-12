@@ -3918,6 +3918,60 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
 #login-overlay .portal-login-shell:before{content:"VANO";display:block;color:#fff;font-size:27px;font-weight:900;letter-spacing:5px;text-align:center;margin:0 auto 14px;text-shadow:0 2px 12px rgba(0,0,0,.2)}
 </style>
 
+
+<style id="vano-brand-flow-patch">
+#ntc-gateway .ntc-heading{font-size:clamp(38px,6vw,58px)!important;font-weight:950!important;letter-spacing:2px!important;color:#17191d!important}
+#ntc-gateway .ntc-subheading{font-size:17px!important;font-weight:700!important;letter-spacing:1px!important;color:#7c8289!important}
+#ntc-gateway .ntc-panel h2{font-size:23px!important;color:#1c2b3d!important}
+#ntc-gateway #ntc-open-nonsan-login{display:block;margin:12px auto 0;padding:7px 12px;min-height:0;background:transparent;border:0;box-shadow:none;color:#7b838c;font-size:11px;font-weight:650;text-decoration:underline}
+#ntc-gateway #ntc-open-nonsan-login:hover{color:#202a35}
+#ntc-gateway .ntc-system strong{font-size:16px}
+#ntc-gateway .ntc-step-back{cursor:pointer}
+#ntc-gateway[data-nonsan-mode="true"] .ntc-heading:after{content:" 논산";font-size:18px;letter-spacing:0;color:#7c8289}
+</style>
+<script id="vano-brand-flow-patch-js">
+(function(){
+ const $=id=>document.getElementById(id);
+ function showNonsanLogin(){
+   const gate=$('ntc-gateway'); if(!gate)return;
+   gate.dataset.nonsanMode='true';
+   $('ntc-login-screen').hidden=false;$('ntc-select-screen').hidden=true;$('ntc-construction-screen').hidden=true;
+   $('ntc-heading')?.replaceChildren(document.createTextNode('논산인사행정시스템'));
+   const h=gate.querySelector('.ntc-panel h2'); if(h)h.textContent='논산인사행정시스템 로그인';
+   const p=gate.querySelector('.ntc-panel form > p'); if(p)p.textContent='논산 인사행정시스템에 접속하려면 계정으로 로그인해 주세요.';
+   const help=gate.querySelector('.ntc-help'); if(help)help.textContent='군사경찰단 계정을 사용합니다.';
+   gate.hidden=false;gate.dataset.step='login';$('ntc-gateway-name')?.focus();
+ }
+ function showVanoLogin(){
+   const gate=$('ntc-gateway');if(!gate)return;
+   delete gate.dataset.nonsanMode;
+   const h=gate.querySelector('.ntc-panel h2');if(h)h.textContent='수도방위사령부 통합로그인';
+   const p=gate.querySelector('.ntc-panel form > p');if(p)p.textContent='군사경찰단 계정으로 로그인해 주세요.';
+   const help=gate.querySelector('.ntc-help');if(help)help.textContent='VANO · 통합행정시스템';
+   $('ntc-heading')?.replaceChildren(document.createTextNode('VANO'));
+   gate.hidden=false;$('ntc-login-screen').hidden=false;$('ntc-select-screen').hidden=true;$('ntc-construction-screen').hidden=true;
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+   $('ntc-open-nonsan-login')?.addEventListener('click',showNonsanLogin);
+   const form=$('ntc-login-form');
+   form?.addEventListener('submit',e=>{
+     if($('ntc-gateway')?.dataset.nonsanMode!=='true')return;
+     e.preventDefault();e.stopImmediatePropagation();
+     const name=$('ntc-gateway-name').value.trim(),pw=$('ntc-gateway-password').value;
+     const rows=Array.isArray(window.accounts)?window.accounts:[];
+     const matches=rows.filter(a=>String(a.name||'').trim().toLowerCase()===name.toLowerCase());
+     const acc=matches.length===1&&String(matches[0].password)===pw&&matches[0].approved!==false?matches[0]:null;
+     $('ntc-gateway-password').value='';
+     if(!acc){const err=$('ntc-login-error');err.textContent='닉네임 또는 비밀번호를 확인해 주세요.';err.hidden=false;return}
+     $('ntc-login-error').hidden=true;
+     $('ntc-gateway').hidden=true;
+     $('ntc-hr-app').hidden=false;
+     if(typeof window.ntcHrOpen==='function')window.ntcHrOpen(String(acc.name||name));
+   },true);
+ });
+ window.addEventListener('pageshow',()=>{if($('ntc-gateway')?.dataset.nonsanMode==='true')showNonsanLogin()});
+})();
+</script>
 </head>
 <body>
 
@@ -3925,26 +3979,27 @@ html body.portal-approved #v49-head #v118-guard-switch svg {
 <section id="ntc-gateway" role="main" aria-label="Nonsan Training Center 통합 로그인">
   <div class="ntc-gateway-art" aria-hidden="true"></div><div class="ntc-gateway-shade" aria-hidden="true"></div>
   <div class="ntc-entry">
-    <h1 class="ntc-heading">Nonsan Training Center</h1>
-    <p class="ntc-subheading">Republic of Korea Army <sup>™</sup></p>
+    <h1 class="ntc-heading">VANO</h1>
+    <p class="ntc-subheading">수도방위사령부 군사경찰단</p>
     <section class="ntc-screen" data-screen="login" id="ntc-login-screen">
       <form class="ntc-panel" id="ntc-login-form" autocomplete="on">
-        <h2>통합 로그인</h2>
-        <p>기존 군사경찰단 계정으로 로그인한 후 사용할 시스템을 선택하세요.</p>
+        <h2>수도방위사령부 통합로그인</h2>
+        <p>군사경찰단 계정으로 로그인해 주세요.</p>
         <label class="ntc-field"><span>닉네임</span><input id="ntc-gateway-name" type="text" autocomplete="username" placeholder="닉네임 입력" required></label>
         <label class="ntc-field"><span>비밀번호</span><input id="ntc-gateway-password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required></label>
         <p class="ntc-error" id="ntc-login-error" role="alert" hidden></p>
         <button class="ntc-primary" type="submit">로그인</button>
-        <div class="ntc-help">군사경찰단 통합행정포털과 동일한 계정을 사용합니다.</div>
+        <div class="ntc-help">VANO · 통합행정시스템</div>
+        <button type="button" class="ntc-step-back" id="ntc-open-nonsan-login">논산인사행정시스템 바로가기</button>
       </form>
     </section>
     <section class="ntc-screen" data-screen="selector" id="ntc-select-screen" hidden>
       <div class="ntc-panel">
-        <h2>시스템 선택</h2>
+        <h2>이용할 시스템을 선택해 주세요</h2>
         <p id="ntc-welcome">이용할 행정 시스템을 선택해 주세요.</p>
         <div class="ntc-system-list">
-          <button type="button" class="ntc-system" id="ntc-open-guard"><span class="ntc-system-icon" aria-hidden="true">▣</span><span class="ntc-system-text"><strong>수도경비사령부 통합행정시스템</strong><small>추가 로그인 없이 시스템으로 이동</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
-          <button type="button" class="ntc-system" id="ntc-open-nonsan"><span class="ntc-system-icon" aria-hidden="true">⌂</span><span class="ntc-system-text"><strong>논산 인사행정정보체계</strong><small>인사기록 등록·검색·문서 관리</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="ntc-system" id="ntc-open-guard"><span class="ntc-system-icon" aria-hidden="true">▣</span><span class="ntc-system-text"><strong>PES</strong><small>인사평정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="ntc-system" id="ntc-open-nonsan"><span class="ntc-system-icon" aria-hidden="true">⌂</span><span class="ntc-system-text"><strong>VAS</strong><small>대대 통합행정 시스템</small></span><span class="ntc-arrow" aria-hidden="true">›</span></button>
         </div>
         <button type="button" class="ntc-step-back" id="ntc-gateway-signout">← 다른 계정으로 로그인</button>
       </div>
@@ -11950,7 +12005,7 @@ function setup(){
  const gate=get('ntc-gateway');if(!gate)return;
  get('ntc-login-form').addEventListener('submit',e=>{e.preventDefault();const name=get('ntc-gateway-name').value.trim(),pw=get('ntc-gateway-password').value;const acc=name&&pw?verify(name,pw):null;get('ntc-gateway-password').value='';if(!acc){const t=get('ntc-login-error');t.textContent='닉네임 또는 비밀번호를 확인해 주세요.';t.hidden=false;get('ntc-gateway-password').focus();return}gatewayAccount={id:acc.id,name:acc.name,type:acc.type,position:acc.position};gatewayUserName=String(acc.name||name);get('ntc-login-error').hidden=true;get('ntc-welcome').textContent=gatewayUserName+'님, 사용할 행정 시스템을 선택하세요.';switchGateway('selector')});
  get('ntc-open-guard').addEventListener('click',showGuardAccess);
- get('ntc-open-nonsan').addEventListener('click',()=>{if(!gatewayAccount){resetSession();return}gate.hidden=true;get('login-overlay').style.display='none';if(typeof window.ntcHrOpen==='function')window.ntcHrOpen(gatewayUserName)});
+ get('ntc-open-nonsan').addEventListener('click',()=>{switchGateway('construction');get('ntc-construction-screen').querySelector('h2').textContent='PES · 인사평정시스템';get('ntc-construction-screen').querySelector('.ntc-construction-caption').textContent='PES 시스템은 현재 준비 중입니다.'});
  get('ntc-gateway-signout').addEventListener('click',resetSession);
  get('ntc-return-from-construction')?.addEventListener('click',()=>switchGateway('selector'));
  let back=get('ntc-return-to-selector');if(!back){const card=get('login-overlay')?.querySelector('.login-card');if(card){back=document.createElement('button');back.type='button';back.id='ntc-return-to-selector';back.textContent='← 시스템 선택으로 돌아가기';card.append(back)}}
